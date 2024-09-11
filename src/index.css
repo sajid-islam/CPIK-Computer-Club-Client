@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=SUSE:wght@100..800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    font-family: "SUSE", sans-serif;
+}
+
+.primary-btn {
+    background-color: #002340;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #001b36;
+
+}
