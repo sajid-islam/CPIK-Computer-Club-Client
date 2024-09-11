@@ -1,9 +1,11 @@
+import { NavLink } from "react-router-dom";
+import "./Navbar.css"
 
 const Navbar = () => {
     const navLinks = <>
-        <li><a>Home</a></li>
-        <li><a>Courses</a></li>
-        <li><a>Blog</a></li>
+        <li><NavLink to="/">Home</NavLink></li>
+        <li><NavLink to="/courses">Courses</NavLink></li>
+        <li><NavLink to="/blog">Blog</NavLink></li>
     </>
     return (
         <>
@@ -33,7 +35,7 @@ const Navbar = () => {
                     <a className="btn btn-ghost p-0 text-xl font-Protest-Guerrilla font-normal">CPIK Computer Club</a>
                 </div>
                 <div className="navbar-center hidden lg:flex">
-                    <ul className="menu menu-horizontal px-1">
+                    <ul className="flex gap-5 px-1">
                         {navLinks}
                     </ul>
                 </div>
