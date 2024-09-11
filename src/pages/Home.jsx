@@ -1,5 +1,6 @@
 import AboutClub from "../components/AboutClub/AboutClub";
 import Banner from "../components/Banner/Banner";
+import CoursesSection from "../components/CoursesSection/CoursesSection";
 
 const Home = () => {
     return (
@@ -7,7 +8,8 @@ const Home = () => {
             <header>
                 <Banner />
             </header>
-            <AboutClub/>
+            <AboutClub />
+            <CoursesSection />
         </div>
     );
 };
