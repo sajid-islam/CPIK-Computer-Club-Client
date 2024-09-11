@@ -1,16 +1,16 @@
 import Lottie from "lottie-react";
-import aboutAnimation from "../../assets/Animation - 1726062359877.json"
+import aboutAnimation from "../../assets/Animation - 1726069901932.json"
 
 const AboutClub = () => {
     return (
         <>
             <section className="mt-20">
                 <div className="flex flex-col lg:flex-row justify-between items-center gap-10 mt-10">
-                    <div className="w-96 hidden lg:block">
+                    <div className="w-96">
                         <Lottie animationData={aboutAnimation} />
                     </div>
                     <div className="lg:w-2/3">
-                        <h3 className="responsive-title font-bold mb-6">About CPIK Computer Club</h3>
+                        <h3 className="responsive-title font-bold mb-6">CPIK Computer Club</h3>
                         <div className="text-[#737373]">
                             <p className="text-lg mb-4">
                                 At CPIK Computer Club, our mission is to empower students with the knowledge and skills to excel in the field of technology and computer science. We foster a collaborative environment where innovation thrives.
