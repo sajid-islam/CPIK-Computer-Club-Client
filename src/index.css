@@ -16,3 +16,7 @@
     background-color: #001b36;
 
 }
+
+.responsive-title{
+    font-size: clamp(30px,2.2vw,100px);
+}
