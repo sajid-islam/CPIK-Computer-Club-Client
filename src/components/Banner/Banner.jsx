@@ -38,7 +38,7 @@ const Banner = () => {
 
                                 <button onClick={handleHideModal} className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
                             </div>
-                            <h3 className="font-bold text-2xl mt-5 text-center">New Courses Launched!</h3>
+                            <h3 className="font-bold text-2xl mt-5 text-center">New Courses Launched 😃!</h3>
                             <ul className="list-disc pl-5 mt-4 text-lg space-y-2">
                                 <li><span className="font-semibold">Frontend Development </span>- Learn how to build beautiful, responsive websites using HTML, CSS, and JavaScript.</li>
                                 <li><span className="font-semibold">Web Design </span>- Master the art of creating visually appealing and user-friendly web interfaces.</li>
