@@ -1,3 +1,4 @@
+import AboutClub from "../components/AboutClub/AboutClub";
 import Banner from "../components/Banner/Banner";
 
 const Home = () => {
@@ -6,6 +7,7 @@ const Home = () => {
             <header>
                 <Banner />
             </header>
+            <AboutClub/>
         </>
     );
 };
