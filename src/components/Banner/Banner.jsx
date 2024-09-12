@@ -43,11 +43,7 @@ const Banner = () => {
                                 <li><span className="font-semibold">Frontend Development </span>- Learn how to build beautiful, responsive websites using HTML, CSS, and JavaScript.</li>
                                 <li><span className="font-semibold">Web Design </span>- Master the art of creating visually appealing and user-friendly web interfaces.</li>
                             </ul>
-                            <button className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]">Enroll Now</button>
-                            <button className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]">Enroll Now</button>
-                            <button className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]">Enroll Now</button>
-                            <button className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]">Enroll Now</button>
-                            <button className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]">Enroll Now</button>
+                            <button className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]">Sajid </button>
                         </div>
                     </dialog>
                 </section>
