@@ -3,12 +3,12 @@ import {
 } from "react-router-dom";
 import Root from "../layout/Root";
 import Home from "../pages/Home";
-import ErrorPages from "../components/ErrorPages";
+import ErrorPage from "../pages/ErrorPage";
 const router = createBrowserRouter([
     {
         path: "/",
         element: <Root />,
-        errorElement: <ErrorPages/>,
+        errorElement: <ErrorPage/>,
         children:[
             {
                 path:"/",
