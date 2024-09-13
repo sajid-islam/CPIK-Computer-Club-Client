@@ -1,0 +1,45 @@
+[
+    {
+      "course_id": 1,
+      "name": "Front-End Development",
+      "title": "Learn HTML, CSS, JavaScript and ReactJs.",
+      "short_description": "Master the basics of web development with HTML, CSS, and JavaScript.",
+      "description": "This beginner-friendly course covers everything from the basics of HTML and CSS to advanced JavaScript concepts. You'll learn to create responsive websites that look great on any device. By the end of the course, you'll have several real-world projects in your portfolio and a solid foundation in front-end development.",
+      "instructor": ["Sajid Islam", "Masum"],
+      "price": 500,
+      "duration": "12-14 weeks",
+      "lessons":12,
+      "level": "Beginner",
+      "category": "Front-End",
+      "rating": 0,
+      "image": "https://i.postimg.cc/DfCFkBr9/person-front-computer-working-html.jpg",
+      "features": [
+        "HTML, CSS, JavaScript and React",
+        "Responsive design techniques",
+        "Hands-on projects",
+        "Low cost"
+      ]
+    },
+    {
+      "course_id": 2,
+      "name": "Web Design with Figma",
+      "title": "Create professional web designs.",
+      "short_description": "Design high-quality websites with Figma, from wireframes to mockups.",
+      "description": "This course is focused on helping you create high-quality web designs using Figma. You’ll learn to design websites from scratch, starting with wireframes and progressing to detailed mockups. The course also covers the use of design systems and components to ensure consistency and efficiency in your designs.",
+      "instructor": ["Joy Kumar Mondol"],
+      "price": 500,
+      "duration": "10-12 weeks",
+      "lessons":11,
+      "level": "Beginner",
+      "category": "Web Design",
+      "rating": 0,
+      "image": "https://i.postimg.cc/T2NCg4vY/pexels-designecologist-1779487.jpg",
+      "features": [
+        "Figma basics and interface",
+        "Design systems and components",
+        "Creating wireframes and mockups",
+        "Exporting assets for developers"
+      ]
+    }
+  ]
+  

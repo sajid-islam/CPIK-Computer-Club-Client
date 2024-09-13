@@ -3,8 +3,11 @@ import coursesImg from "../assets/images/cropped-Logo-Long-Text.png"
 import useWindowSize from "@rooks/use-window-size";
 import { SiBookstack } from "react-icons/si";
 import { BsCalendarWeekFill } from "react-icons/bs";
+import useCoursesData from '../hooks/useCoursesData';
 
 const Courses = () => {
+    const { courses } = useCoursesData()
+    console.log(courses);
     const particleOptions = {
         filter: ({ x, y, image }) => {
             // Get pixel
@@ -29,7 +32,7 @@ const Courses = () => {
                     src={coursesImg}
                     scale={.55}
                     entropy={20}
-                    maxParticles={5000}
+                    maxParticles={4200}
                     particleOptions={particleOptions}
                     backgroundColor="#ffff"
                     mouseMoveForce={motionForce}
@@ -40,32 +43,37 @@ const Courses = () => {
             </header>
             <main className="px-5 md:px-10 lg:px-28">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-10">
-                    <div className="transition duration-100 border hover:shadow-xl">
-                        <figure>
-                            <img
-                                src="https://i.postimg.cc/DfCFkBr9/person-front-computer-working-html.jpg"
-                                alt="Shoes" />
-                        </figure>
-                        <div className="p-5 space-y-3">
-                            <h4 className="text-[16px] text-[#747474] font-semibold flex items-center gap-2">
-                                Front-End Development
-                                <div className="text-xs px-2 bg-[#00a8e8] text-white">NEW</div>
-                            </h4>
-                            <h2 className="card-title text-[22px]">Front-End Basics</h2>
-                            <p>Master the basics of web development with HTML, CSS, JavaScript and ReactJs</p>
-                            <div className="card-actions pt-5 flex justify-around text-[#747474]">
+                    {courses &&
+                        courses.map(course => <div key={course.course_id} className="transition duration-100 border hover:shadow-xl min-h-[550px] flex flex-col">
+                            <figure>
+                                <img
+                                    src={course.image}
+                                    alt={course.name + "image"} />
+                            </figure>
+                            <div className="p-5 space-y-3 flex-grow">
+                                <h4 className="text-[16px] text-[#747474] font-semibold flex items-center gap-2">
+                                    {course.name}
+                                    <div className="text-xs px-2 bg-[#00a8e8] text-white">NEW</div>
+                                </h4>
+                                <h2 className="card-title text-[22px]">{course.title}</h2>
+                                <p>{course.short_description}</p>
+                                <div className="flex-grow" /> {/* This spacer ensures content area grows */}
+
+
+                            </div>
+                            <div className="card-actions pt-5 flex justify-around -mt-0 text-[#747474] mb-5">
                                 <div className="flex items-center gap-2">
                                     <SiBookstack size={23} className="text-[#00a8e8]" />
-                                    12 Lessons
+                                    {course.lessons} Lessons
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <BsCalendarWeekFill size={20} className="text-[#00a8e8]" />
-                                    12-14 Weeks
+                                    {course.duration}
                                 </div>
                             </div>
                         </div>
-                    </div>
-
+                        )
+                    }
                 </div>
             </main>
         </>
