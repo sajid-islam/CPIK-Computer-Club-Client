@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 
 const CoursesSection = () => {
     return (
@@ -15,7 +16,7 @@ const CoursesSection = () => {
                 </div>
             </div>
             <div className="flex justify-center mt-10 ">
-                <button className="btn primary-btn px-10 w-full md:w-auto">View All Course</button>
+                <Link to="/courses" className="btn primary-btn px-10 w-full md:w-auto">View All Course</Link>
             </div>
         </section>
     );
