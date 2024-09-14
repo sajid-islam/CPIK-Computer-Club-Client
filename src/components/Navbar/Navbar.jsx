@@ -40,7 +40,7 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <a className="btn-primarypy-1 px-3 rounded-md hover:cursor-pointer">Sign In</a>
+                    <a className="primary-btn py-1 px-3 rounded-md hover:cursor-pointer">Sign In</a>
                 </div>
             </nav>
         </>

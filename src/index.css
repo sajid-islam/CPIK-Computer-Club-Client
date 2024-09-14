@@ -7,13 +7,13 @@
     font-family: "SUSE", sans-serif;
 }
 
-.btn-primary{
+.primary-btn {
     background-color: #002340;
     color: white;
 }
 
-.btn-primary:hover {
-    background-color: #00477a;
+.primary-btn:hover {
+    background-color: #001b36;
 
 }
 
