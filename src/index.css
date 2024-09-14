@@ -7,15 +7,16 @@
     font-family: "SUSE", sans-serif;
 }
 
-.primary-btn {
+.btn-primary{
     background-color: #002340;
     color: white;
 }
 
-.primary-btn:hover {
-    background-color: #001b36;
+.btn-primary:hover {
+    background-color: #00477a;
 
 }
+
 
 .responsive-title{
     font-size: clamp(30px,2.2vw,100px);

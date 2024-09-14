@@ -16,7 +16,7 @@ const CoursesSection = () => {
                 </div>
             </div>
             <div className="flex justify-center mt-10 ">
-                <Link to="/courses" className="btn primary-btn px-10 w-full md:w-auto">View All Course</Link>
+                <Link to="/courses" className="btn btn-primary px-10 w-full md:w-auto">View All Course</Link>
             </div>
         </section>
     );

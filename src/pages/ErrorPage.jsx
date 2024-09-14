@@ -7,7 +7,7 @@ const ErrorPages = () => {
     <div>
       <div className="w-full h-[70vh] md:h-screen flex flex-col justify-center items-center space-y-5">
         <Lottie animationData={ErrorAnimation} />
-        <button className="primary-btn text-white font-bold py-2 px-4 rounded">
+        <button className="btn-primary text-white font-bold py-2 px-4 rounded">
           <Link to="/">Back to Home</Link>
         </button>
       </div>
