@@ -17,7 +17,14 @@
 
 }
 
+.secondary-btn{
+    background-color: #00a8e8;
+    color: white;
+}
 
+.secondary-btn:hover{
+    background-color: #2cc9ff;
+}
 .responsive-title{
     font-size: clamp(30px,2.2vw,100px);
 }
