@@ -5,6 +5,7 @@ import Root from "../layout/Root";
 import Home from "../pages/Home";
 import ErrorPage from "../pages/ErrorPage";
 import Courses from "../pages/Courses";
+import CourseDetails from "../pages/CourseDetails";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
             {
                 path: "/courses",
                 element: <Courses />
+            },
+            {
+                path: "/courseDetails/:id",
+                element: <CourseDetails />
             }
         ]
     }

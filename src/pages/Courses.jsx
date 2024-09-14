@@ -4,6 +4,7 @@ import useWindowSize from "@rooks/use-window-size";
 import { SiBookstack } from "react-icons/si";
 import { BsCalendarWeekFill } from "react-icons/bs";
 import useCoursesData from '../hooks/useCoursesData';
+import { Link } from "react-router-dom";
 
 const Courses = () => {
     const { courses } = useCoursesData()
@@ -44,7 +45,11 @@ const Courses = () => {
             <main className="px-5 md:px-10 lg:px-28">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-10">
                     {courses &&
-                        courses.map(course => <div key={course.course_id} className="transition duration-100 border hover:shadow-xl min-h-[550px] flex flex-col">
+                        courses.map(course => <Link
+                        to={`/courseDetails/${course.course_id}`}
+                            key={course.course_id}
+                            className="transition duration-100 border hover:shadow-xl min-h-[550px] flex flex-col"
+                        >
                             <figure>
                                 <img
                                     src={course.image}
@@ -71,7 +76,7 @@ const Courses = () => {
                                     {course.duration}
                                 </div>
                             </div>
-                        </div>
+                        </Link>
                         )
                     }
                 </div>
