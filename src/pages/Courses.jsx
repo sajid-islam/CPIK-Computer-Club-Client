@@ -61,7 +61,7 @@ const Courses = () => {
 
 
                             </div>
-                            <div className="card-actions pt-5 flex justify-around -mt-0 text-[#747474] mb-5">
+                            <div className="card-actions pt-5 flex justify-around -mt-0 text-[#747474] mb-10">
                                 <div className="flex items-center gap-2">
                                     <SiBookstack size={23} className="text-[#00a8e8]" />
                                     {course.lessons} Lessons
