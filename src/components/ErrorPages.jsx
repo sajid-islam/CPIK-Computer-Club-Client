@@ -11,6 +11,7 @@ const ErrorPages = () => {
           <Link to="/">Back to Home</Link>
         </button>
       </div>
+      <img src="" alt="" />
     </div>
   );
 };
