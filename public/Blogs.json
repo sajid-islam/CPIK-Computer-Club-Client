@@ -11,7 +11,7 @@
       "comments": [
       {
         "comment_id": 1,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Alice Cooper",
         "time": "10:30 AM",
         "date": "2024-09-11",
@@ -19,7 +19,7 @@
       },
       {
         "comment_id": 2,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Bob Smith",
         "time": "1:45 PM",
         "date": "2024-09-11",
@@ -27,11 +27,19 @@
       },
       {
         "comment_id": 3,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Bob Smith",
         "time": "1:45 PM",
         "date": "2024-09-11",
         "comment": "Informative read. How do you think React will evolve in the coming years?"
+      },
+      {
+        "comment_id": 4,
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
+        "user_name": "Bob Smith",
+        "time": "1:45 PM",
+        "date": "2024-09-11",
+        "comment": "Informative read. How do you think React will evolve in the coming years? Informative read. How do you think React will evolve in the coming years? Informative read. How do you think React will evolve in the coming years? Informative read. How do you think React will evolve in the coming years? Informative read. How do you think React will evolve in the coming years? Informative read. How do you think React will evolve in the coming years?"
       }
     ]
     },
@@ -47,7 +55,7 @@
       "comments": [
       {
         "comment_id": 1,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Alice Cooper",
         "time": "10:30 AM",
         "date": "2024-09-11",
@@ -55,7 +63,7 @@
       },
       {
         "comment_id": 2,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Bob Smith",
         "time": "1:45 PM",
         "date": "2024-09-11",
@@ -75,7 +83,7 @@
       "comments": [
       {
         "comment_id": 1,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Alice Cooper",
         "time": "10:30 AM",
         "date": "2024-09-11",
@@ -86,7 +94,7 @@
     {
       "id": 4,
       "banner": "https://www.shutterstock.com/image-illustration/c-code-on-dark-background-600nw-1896170293.jpg",
-      "profile_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVwOe_VXIjMRKJB947bMpY3pQPy6_nqoIAflGsh8uB1_SNqptWmDrgFYHRZHtIdvqqwjw&usqp=CAU",
+      "profile_img": "https://codeguppy.com/site/images/codeguppy.jpg",
       "user_name": "Emily Johnson",
       "date": "2024-09-11",
       "title": "How Firebase Simplifies Web Application Development",
@@ -95,7 +103,7 @@
       "comments": [
       {
         "comment_id": 1,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Alice Cooper",
         "time": "10:30 AM",
         "date": "2024-09-11",
@@ -103,7 +111,7 @@
       },
       {
         "comment_id": 2,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Bob Smith",
         "time": "1:45 PM",
         "date": "2024-09-11",
@@ -111,7 +119,7 @@
       },
       {
         "comment_id": 3,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Bob Smith",
         "time": "1:45 PM",
         "date": "2024-09-11",
@@ -131,7 +139,7 @@
       "comments": [
       {
         "comment_id": 1,
-        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_img": "https://codeguppy.com/site/images/codeguppy.jpg",
         "user_name": "Alice Cooper",
         "time": "10:30 AM",
         "date": "2024-09-11",
