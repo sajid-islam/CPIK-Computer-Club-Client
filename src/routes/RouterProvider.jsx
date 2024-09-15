@@ -9,6 +9,7 @@ import CourseDetails from "../pages/CourseDetails";
 import Blog from "../pages/Blog";
 import BlogDescription from "../components/BlogSection/BlogDescription";
 import SignIn from "../pages/auth/SignIn";
+import Register from "../pages/auth/Register";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -38,7 +39,11 @@ const router = createBrowserRouter([
             {
                 path: "/signIn",
                 element: <SignIn />
-            }
+            },
+            {
+                path: "/register",
+                element: <Register />
+            },
         ]
     }
 ])
