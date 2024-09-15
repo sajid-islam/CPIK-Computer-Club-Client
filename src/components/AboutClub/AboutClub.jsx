@@ -6,7 +6,7 @@ const AboutClub = () => {
         <>
             <section className="mt-20">
                 <div className="flex flex-col lg:flex-row justify-between items-center gap-10 mt-10">
-                    <div className="w-96">
+                    <div className="w-full md:w-96">
                         <Lottie animationData={aboutAnimation} />
                     </div>
                     <div className="lg:w-2/3">
