@@ -9,6 +9,7 @@ const useCoursesData = () => {
             return res.data
         }
     })
+    
     return { courses, isPending }
 };
 

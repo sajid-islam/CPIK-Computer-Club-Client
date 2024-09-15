@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const BlogCard = ({ blog }) => {
   return (
     <div className="">
-      <div className="rounded-md shadow-md sm:w-96 dark:bg-gray-50 dark:text-gray-800 hover:scale-105 transition duration-300 ease-in transform hover:-translate-y-1 hover:shadow-lg">
+      <div className="rounded-md shadow-md sm:w-full dark:bg-gray-50 dark:text-gray-800 hover:scale-105 transition duration-300 ease-in transform hover:-translate-y-1 hover:shadow-lg flex flex-col">
         <div className="flex items-center justify-between p-3">
           <div className="flex items-center space-x-2">
             <img
