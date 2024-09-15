@@ -80,25 +80,28 @@ const BlogDescription = () => {
       <hr className="my-4 border-gray-200 dark:border-gray-700" />
 
       {/* Comments */}
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {blog.comments.map((comment) => (
-          <div key={comment.comment_id} className="bg-white dark:bg-gray-800 rounded-md shadow-md p-4">
-            <div className="flex items-center space-x-3">
-              <img
-                src={comment.user_img}
-                alt=""
-                className="w-10 h-10 rounded-full object-cover"
-              />
-              <div>
-                <h4 className="text-lg font-semibold dark:text-gray-200">
+          <div
+            key={comment.comment_id}
+            className="bg-white"
+          >
+            <div className="flex space-x-3">
+              <div className="flex-shrink-0">
+                <img
+                  src={comment.user_img}
+                  alt=""
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+              </div>
+              <div className="dark:bg-gray-200 text-black rounded-md shadow-md p-4">
+                <h4 className="text-lg font-semibold ">
                   {comment.user_name}
                 </h4>
-                <span className="text-sm text-gray-500 dark:text-gray-400">
+                <span className="text-xs text-gray-600 ">
                   {comment.date} at {comment.time}
                 </span>
-                <p className="mt-2 dark:text-gray-300">
-                  {comment.comment}
-                </p>
+                <p className="mt-2 text-gray-950">{comment.comment}</p>
               </div>
             </div>
           </div>
