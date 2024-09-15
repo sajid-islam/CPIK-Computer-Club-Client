@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import sideImg from '../../assets/images/undraw_my_app_re_gxtj.svg'
 const SignIn = () => {
     return (
@@ -123,17 +124,12 @@ const SignIn = () => {
                         </button>
                     </div>
 
-                    <div className="flex items-center justify-between mt-4">
-                        <span className="w-1/5 border-b md:w-1/4"></span>
+                    <div className="text-center mt-4">
 
-                        <a
-                            href="#"
-                            className="text-xs text-gray-500 uppercase hover:underline"
-                        >
-                            or sign up
-                        </a>
+                        <p className="text-sm font-light text-gray-500">
+                            {"Don't have an account? "}<Link to="/register" className="font-medium text-primary-600 hover:underline">Register Here</Link>
+                        </p>
 
-                        <span className="w-1/5 border-b md:w-1/4"></span>
                     </div>
                 </div>
             </div>
