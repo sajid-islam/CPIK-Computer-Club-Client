@@ -12,7 +12,7 @@ const CoursesSection = () => {
                     <h2 className="responsive-title font-bold mt-4">Beginner-Friendly Course by <span className="text-[#00a8e8]">Sinor Brothers </span>at an Affordable Price</h2>
                 </div>
                 <div className="w-full lg:w-auto">
-                    <button className="btn secondary-btn w-full lg:w-auto ">Uncover the Course</button>
+                    <Link to="/courseDetails/1" className="btn secondary-btn w-full lg:w-auto ">Uncover the Course</Link>
                 </div>
             </div>
             <div className="flex justify-center mt-10 ">

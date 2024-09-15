@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import BreadCrumbs from "../components/BreadCrumbs/BreadCrumbs";
 
 const CourseDetails = () => {
@@ -16,6 +17,21 @@ const CourseDetails = () => {
         "Hands-on projects",
         "Low cost"
     ]
+
+    const instructors =
+        [
+            {
+                "name": "Sajid Islam",
+                "image": "https://i.postimg.cc/rFQvdVfq/profile-pic-4.png",
+                "portfolio": "https://personal-portfolio-two-rose.vercel.app/"
+            },
+            {
+                "name": "Masum",
+                "image": "https://i.postimg.cc/ZqKkpxTP/455259444-1978722289244802-9136111614916996373-n.jpg",
+                "portfolio": "https://66e2a2dcfd67e4251b3086c6--glittering-rabanadas-c4bcfc.netlify.app/"
+            }
+        ]
+
     return (
         <section className="px-5 md:px-10 lg:px-28 mt-10">
             <div className="w-full bg-[#f6f6f6] py-10 px-5 md:px-20 rounded-md flex flex-col lg:flex-row items-center gap-10 ">
@@ -39,6 +55,17 @@ const CourseDetails = () => {
                                 <button key={idx} className="badge font-medium px-2  bg-[#151515] text-white rounded-full">
                                     {feature}
                                 </button>
+                            ))
+                        }
+                    </div>
+                    <div className="">
+                        <h6 className="font-bold">Instructors: </h6>
+                        {
+                            instructors.map((instructor, idx) => (
+                                <Link to={instructor?.portfolio ? instructor.portfolio : ""} target="_blank" key={idx} className="btn mr-4 mt-3">
+                                    <img className="w-8 h-8 object-cover rounded-full" src={instructor.image} alt="" />
+                                    <p>{instructor.name}</p>
+                                </Link>
                             ))
                         }
                     </div>
