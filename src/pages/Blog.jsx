@@ -1,4 +1,3 @@
-import BlogBanner from "../components/Banner/BlogBanner";
 import BlogCard from "../components/BlogSection/BlogCard";
 import useBlogsData from "../hooks/useBlogsData";
 
@@ -16,8 +15,6 @@ const Blog = () => {
 
   return (
     <div className="">
-      <BlogBanner />
-
       <div className="px-5 md:px-10 lg:px-28  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-16 justify-center items-center">
         {blogs.map((blog) => (
           <div key={blog.id} className="">
