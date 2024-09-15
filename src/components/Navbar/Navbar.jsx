@@ -3,9 +3,9 @@ import "./Navbar.css"
 
 const Navbar = () => {
     const navLinks = <>
-        <li><NavLink to="/">Home</NavLink></li>
-        <li><NavLink to="/courses">Courses</NavLink></li>
-        <li><NavLink to="/blog">Blog</NavLink></li>
+        <li><NavLink className="nav-link" to="/">Home</NavLink></li>
+        <li><NavLink className="nav-link" to="/courses">Courses</NavLink></li>
+        <li><NavLink className="nav-link" to="/blog">Blog</NavLink></li>
     </>
     return (
         <>
