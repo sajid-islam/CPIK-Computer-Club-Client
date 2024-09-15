@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css"
 
 const Navbar = () => {
@@ -40,7 +40,7 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <a className="primary-btn py-1 px-3 rounded-md hover:cursor-pointer">Sign In</a>
+                    <Link to="/signIn" className="primary-btn py-1 px-3 rounded-md hover:cursor-pointer">Sign In</Link>
                 </div>
             </nav>
         </>

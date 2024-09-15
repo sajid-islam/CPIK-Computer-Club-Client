@@ -8,6 +8,7 @@ import Courses from "../pages/Courses";
 import CourseDetails from "../pages/CourseDetails";
 import Blog from "../pages/Blog";
 import BlogDescription from "../components/BlogSection/BlogDescription";
+import SignIn from "../pages/auth/SignIn";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -27,12 +28,16 @@ const router = createBrowserRouter([
                 element: <CourseDetails />
             },
             {
-                path:"/blog",
-                element:<Blog/>
+                path: "/blog",
+                element: <Blog />
             },
             {
-                path:"/blog/:id",
-                element:<BlogDescription/>
+                path: "/blog/:id",
+                element: <BlogDescription />
+            },
+            {
+                path: "/signIn",
+                element: <SignIn />
             }
         ]
     }

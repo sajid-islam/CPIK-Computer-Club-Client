@@ -1,10 +1,28 @@
-import { createContext } from "react";
+import { createContext, useEffect, useState } from "react";
 import PropTypes from 'prop-types'
+import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged } from "firebase/auth";
+import app from "../services/firebase.config";
 
-export const  AuthContext= createContext()
+export const AuthContext = createContext()
 
-const AuthProvider = ({children}) => {
-    const authInfo ={}
+const auth = getAuth(app)
+
+const AuthProvider = ({ children }) => {
+    const [user, setUser] = useState("")
+    const createUser = (email, password) => {
+        return createUserWithEmailAndPassword(auth, email, password)
+    }
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+            setUser(currentUser)
+            return () => unsubscribe()
+        })
+    }, [])
+    const authInfo = {
+        createUser,
+        user
+    }
+
     return (
         <AuthContext.Provider value={authInfo}>
             {children}
@@ -14,6 +32,6 @@ const AuthProvider = ({children}) => {
 
 export default AuthProvider;
 
-AuthProvider.propTypes={
-    children:PropTypes.node
+AuthProvider.propTypes = {
+    children: PropTypes.node
 }
