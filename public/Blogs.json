@@ -1,0 +1,143 @@
+[
+    {
+      "id": 1,
+      "banner": "https://media.istockphoto.com/id/1218905862/vector/laptop-with-a-code-computer-language-python.jpg?s=612x612&w=0&k=20&c=UWjdcu84QE6rer9qygrY1aegBFCvkVBAUeqq9Qz2gl8=",
+      "profile_img": "https://codeguppy.com/site/images/codeguppy.jpg",
+      "user_name": "John Doe",
+      "date": "2024-09-10",
+      "title": "The Rise of React.js in Modern Web Development",
+      "category": "Web Development, Cloud Services, Database, Frontend, Backend",
+      "long_description": "React.js has taken the web development world by storm, offering developers a flexible and efficient way to build interactive user interfaces. Its component-based architecture allows for reusable UI elements, which significantly reduces development time and increases maintainability. With support for a virtual DOM and JSX, React enables faster rendering and more predictable code. Companies like Facebook, Netflix, and Airbnb have adopted React, making it one of the most in-demand frameworks today. Whether you're building a simple website or a complex web app, React.js provides the tools you need to succeed.",
+      "comments": [
+      {
+        "comment_id": 1,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_name": "Alice Cooper",
+        "time": "10:30 AM",
+        "date": "2024-09-11",
+        "comment": "Great article! React.js has indeed transformed how we approach web development."
+      },
+      {
+        "comment_id": 2,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_name": "Bob Smith",
+        "time": "1:45 PM",
+        "date": "2024-09-11",
+        "comment": "Informative read. How do you think React will evolve in the coming years?"
+      },
+      {
+        "comment_id": 3,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_name": "Bob Smith",
+        "time": "1:45 PM",
+        "date": "2024-09-11",
+        "comment": "Informative read. How do you think React will evolve in the coming years?"
+      }
+    ]
+    },
+    {     
+      "id": 2,
+      "banner": "https://www.infoworld.com/wp-content/uploads/2024/06/java_binary_code_gears_programming_coding_development_by_bluebay2014_gettyimages-1040871468_2400x1600-100795798-orig.jpg?quality=50&strip=all",
+      "profile_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMdIYrbIeV7EB9VyVlUttrv7TezTsRmLkFTc1kskHt9zyCBS45f3DRG3E_kFLUEcPvL4U&usqp=CAU",
+      "user_name": "Jane Smith",
+      "date": "2024-09-12",
+      "title": "Understanding Node.js for Backend Development",
+      "category": "Cloud Services, Database, Frontend, Backend",
+      "long_description": "Node.js revolutionized backend development by allowing JavaScript to be used on the server side. This event-driven, non-blocking runtime environment is ideal for building scalable and high-performance applications. With a massive ecosystem of libraries and frameworks like Express.js, Node.js enables developers to create APIs, microservices, and even real-time applications such as chat apps or collaborative tools. Its ability to handle multiple requests simultaneously without compromising performance makes Node.js a popular choice for startups and large enterprises alike.",
+      "comments": [
+      {
+        "comment_id": 1,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_name": "Alice Cooper",
+        "time": "10:30 AM",
+        "date": "2024-09-11",
+        "comment": "Great article! React.js has indeed transformed how we approach web development."
+      },
+      {
+        "comment_id": 2,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_name": "Bob Smith",
+        "time": "1:45 PM",
+        "date": "2024-09-11",
+        "comment": "Informative read. How do you think React will evolve in the coming years?"
+      }
+    ]
+    },
+    {   
+      "id": 3,
+      "banner": "https://media.licdn.com/dms/image/D4D12AQGvWHFDSOhMCg/article-cover_image-shrink_600_2000/0/1679804058550?e=2147483647&v=beta&t=79sIbe7ddYz70rldXsyxVdBUfAn--qK6yeMmRY77ZQY",
+      "profile_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnSFgsTF9RjsEixInjZbKOfVy2CM_xx-ui-oeEa8DFjPAco9ognkHhJjDmSGD8JVvRZVw&usqp=CAU",
+      "user_name": "Michael Brown",
+      "date": "2024-09-08",
+      "title": "Tailwind CSS: A Utility-First Framework for Rapid UI Development",
+      "category": "Cloud Services, Database, Frontend, Backend",
+      "long_description": "Tailwind CSS has gained popularity among frontend developers due to its utility-first approach. Unlike traditional CSS frameworks, Tailwind provides low-level utility classes that make it easy to build custom designs without writing custom CSS. This speeds up development and ensures consistency across the UI. Developers can quickly prototype responsive layouts, tweak designs in real-time, and avoid the complexity of managing large CSS files. With features like theming, dark mode, and an active community, Tailwind CSS is becoming the go-to framework for modern web design.",
+      "comments": [
+      {
+        "comment_id": 1,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_name": "Alice Cooper",
+        "time": "10:30 AM",
+        "date": "2024-09-11",
+        "comment": "Great article! React.js has indeed transformed how we approach web development."
+      }
+    ]
+    },
+    {
+      "id": 4,
+      "banner": "https://www.shutterstock.com/image-illustration/c-code-on-dark-background-600nw-1896170293.jpg",
+      "profile_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVwOe_VXIjMRKJB947bMpY3pQPy6_nqoIAflGsh8uB1_SNqptWmDrgFYHRZHtIdvqqwjw&usqp=CAU",
+      "user_name": "Emily Johnson",
+      "date": "2024-09-11",
+      "title": "How Firebase Simplifies Web Application Development",
+      "category": "Cloud Services, Database, Frontend, Backend",
+      "long_description": "Firebase offers a range of tools that simplify web and mobile app development. With its real-time database, authentication services, and hosting solutions, Firebase eliminates the need for complex server-side infrastructure. Developers can focus on building features while Firebase handles the backend tasks like data synchronization, cloud functions, and security. Its seamless integration with other Google services and real-time capabilities make Firebase a popular choice for building scalable applications with minimal setup.",
+      "comments": [
+      {
+        "comment_id": 1,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_name": "Alice Cooper",
+        "time": "10:30 AM",
+        "date": "2024-09-11",
+        "comment": "Great article! React.js has indeed transformed how we approach web development."
+      },
+      {
+        "comment_id": 2,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_name": "Bob Smith",
+        "time": "1:45 PM",
+        "date": "2024-09-11",
+        "comment": "Informative read. How do you think React will evolve in the coming years?"
+      },
+      {
+        "comment_id": 3,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3iVHE0BOpIfbyzTWyQtvGyQLzVo5HL6ywTsLVcJ2IMoCwUq9B22qVxEYJhS2UVjsIg&usqp=CAU",
+        "user_name": "Bob Smith",
+        "time": "1:45 PM",
+        "date": "2024-09-11",
+        "comment": "Informative read. How do you think React will evolve in the coming years?"
+      }
+    ]
+    },
+    {  
+      "id": 5,
+      "banner": "https://miro.medium.com/v2/resize:fit:836/1*dbggYEdKfBg-4SqRqrkFow.png",
+      "profile_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVwOe_VXIjMRKJB947bMpY3pQPy6_nqoIAflGsh8uB1_SNqptWmDrgFYHRZHtIdvqqwjw&usqp=CAU",
+      "user_name": "Sarah Lee",
+      "date": "2024-09-09",
+      "title": "Exploring MongoDB: The NoSQL Database for Modern Applications",
+      "category": "Database, Frontend, Backend",
+      "long_description": "MongoDB, a NoSQL database, offers flexibility and scalability for modern web applications. Unlike traditional relational databases, MongoDB stores data in flexible, JSON-like documents, making it ideal for handling large amounts of unstructured data. Its ability to scale horizontally across distributed environments ensures high availability and performance, even as data grows. MongoDB is widely used in big data applications, real-time analytics, and cloud-based architectures, making it a critical tool for developers working on modern web and mobile apps.",
+      "comments": [
+      {
+        "comment_id": 1,
+        "user_img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlR8EbihQ1yHkX4dLUizJivdnF6Vlb8CsUS1c22Lztu1HjU4J8f2J0yXzRF3wLGZpwg&usqp=CAU",
+        "user_name": "Alice Cooper",
+        "time": "10:30 AM",
+        "date": "2024-09-11",
+        "comment": "Great article! React.js has indeed transformed how we approach web development."
+      }
+    ]
+    }
+  ]
+  
