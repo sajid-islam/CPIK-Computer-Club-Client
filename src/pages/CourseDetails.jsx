@@ -27,8 +27,8 @@ const CourseDetails = () => {
             },
             {
                 "name": "Masum",
-                "image": "https://i.postimg.cc/ZqKkpxTP/455259444-1978722289244802-9136111614916996373-n.jpg",
-                "portfolio": "https://66e2a2dcfd67e4251b3086c6--glittering-rabanadas-c4bcfc.netlify.app/"
+                "image": "https://i.postimg.cc/BnC83RX8/Masum-2.png",
+                "portfolio": "https://portfolio-sand-eta-27.vercel.app/"
             }
         ]
 
@@ -63,7 +63,7 @@ const CourseDetails = () => {
                         {
                             instructors.map((instructor, idx) => (
                                 <Link to={instructor?.portfolio ? instructor.portfolio : ""} target="_blank" key={idx} className="btn mr-4 mt-3">
-                                    <img className="w-8 h-8 object-cover rounded-full" src={instructor.image} alt="" />
+                                    <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
                                     <p>{instructor.name}</p>
                                 </Link>
                             ))
