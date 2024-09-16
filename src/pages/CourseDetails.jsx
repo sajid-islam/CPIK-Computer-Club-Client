@@ -23,7 +23,7 @@ const CourseDetails = () => {
             {
                 "name": "Sajid Islam",
                 "image": "https://i.postimg.cc/rFQvdVfq/profile-pic-4.png",
-                "portfolio": "https://personal-portfolio-two-rose.vercel.app/"
+                "portfolio": "https://sajid-islam.vercel.app/"
             },
             {
                 "name": "Masum",
