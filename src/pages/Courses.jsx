@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 
 const Courses = () => {
     const { courses } = useCoursesData()
-    console.log(courses);
+
     const particleOptions = {
         filter: ({ x, y, image }) => {
             // Get pixel
@@ -46,7 +46,7 @@ const Courses = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-10">
                     {courses &&
                         courses.map(course => <Link
-                        to={`/courseDetails/${course.course_id}`}
+                        to={`/courseDetails/${course._id}`}
                             key={course.course_id}
                             className="transition duration-100 border hover:shadow-xl min-h-[550px] flex flex-col"
                         >
