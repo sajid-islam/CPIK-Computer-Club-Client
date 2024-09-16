@@ -32,7 +32,7 @@ const Navbar = () => {
                             {navLinks}
                         </ul>
                     </div>
-                    <a className="btn btn-ghost p-0 text-xl font-Protest-Guerrilla font-normal">CPIK Computer Club</a>
+                    <Link to="/" className="btn btn-ghost p-0 md:px-2 text-xl font-Protest-Guerrilla font-normal">CPIK Computer Club</Link>
                 </div>
                 <div className="navbar-center hidden lg:flex">
                     <ul className="flex gap-5 px-1">
