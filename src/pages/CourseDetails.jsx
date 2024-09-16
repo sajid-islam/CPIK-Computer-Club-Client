@@ -3,6 +3,7 @@ import BreadCrumbs from "../components/BreadCrumbs/BreadCrumbs";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "../hooks/useAxiosPublic";
 import Loading from "../components/Loading/Loading";
+import { useEffect, useState } from "react";
 
 const CourseDetails = () => {
     const { id } = useParams()
@@ -16,16 +17,25 @@ const CourseDetails = () => {
 
     ]
 
+    const [waitData, setWaitData] = useState(true)
+
+    useEffect(() => {
+        const timeOut = setTimeout(() => {
+            setWaitData(false)
+        }, 2000)
+        return () => clearTimeout(timeOut)
+    }, [])
+
     const AxiosPublic = useAxiosPublic()
     const { data: course = [], isPending } = useQuery({
-        queryKey: ["details"],
+        queryKey: ["coursesDetails"],
         queryFn: async () => {
             const res = await AxiosPublic(`/courses/${id}`)
             return res.data
         }
     })
     console.log(course.instructors);
-    if (isPending) {
+    if (isPending || waitData) {
         return <Loading />
     }
     return (
@@ -89,9 +99,9 @@ const CourseDetails = () => {
                     </div>
                 </div>
 
-                <div className="w-1/3 bg-[#00a8e8] rounded-sm  hidden lg:block">
+                <div className="w-1/3 bg-[#00a8e8] rounded-sm  hidden lg:block course-details-img">
                     <img
-                        className="rounded-sm relative right-3 bottom-3"
+                        className="rounded-sm relative right-2 bottom-2 border-4 border-black course-details-img"
                         src={course.image} alt="" />
                 </div>
             </div>
