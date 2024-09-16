@@ -1,37 +1,32 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import BreadCrumbs from "../components/BreadCrumbs/BreadCrumbs";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosPublic from "../hooks/useAxiosPublic";
 
 const CourseDetails = () => {
+    const { id } = useParams()
+    const { pathname } = useLocation()
+
+
     const breadcrumbData = [
         { path: "/", label: "Home" },
         { path: "/courses", label: "Courses" },
         { label: "Course Details" },
 
     ]
-    const feats = [
-        "HTML",
-        "TailwindCSS",
-        "NodeJs",
-        "React",
-        "Responsive design techniques",
-        "Hands-on projects",
-        "Low cost"
-    ]
 
-    const instructors =
-        [
-            {
-                "name": "Sajid Islam",
-                "image": "https://i.postimg.cc/rFQvdVfq/profile-pic-4.png",
-                "portfolio": "https://sajid-islam.vercel.app/"
-            },
-            {
-                "name": "Masum",
-                "image": "https://i.postimg.cc/BnC83RX8/Masum-2.png",
-                "portfolio": "https://portfolio-sand-eta-27.vercel.app/"
-            }
-        ]
-
+    const AxiosPublic = useAxiosPublic()
+    const { data: course = [], isPending } = useQuery({
+        queryKey: ["details"],
+        queryFn: async () => {
+            const res = await AxiosPublic(`/courses/${id}`)
+            return res.data
+        }
+    })
+    console.log(course.instructors);
+    if (isPending) {
+        return <div>Loading</div>
+    }
     return (
         <section className="px-5 md:px-10 lg:px-28 mt-10">
             <div className="w-full bg-[#f6f6f6] py-10 px-5 md:px-20 rounded-md flex flex-col lg:flex-row items-center gap-10 ">
@@ -41,17 +36,17 @@ const CourseDetails = () => {
                     {/* Title */}
                     <div className="space-y-3">
                         <h1 className="text-4xl font-bold">
-                            Front-End Development
+                            {course.name}
                         </h1>
                         <p className="text-[#747474]">
-                            {"This beginner-friendly course covers everything from the basics of HTML and CSS to advanced JavaScript concepts. You'll learn to create responsive websites that look great on any device. By the end of the course, you'll have several real-world projects in your portfolio and a solid foundation in front-end development."}
+                            {course.description}
                         </p>
                     </div>
                     {/* Features */}
                     <div className="flex flex-wrap gap-2">
                         <h6 className="font-bold">Feature: </h6>
                         {
-                            feats.map((feature, idx) => (
+                            course.features?.map((feature, idx) => (
                                 <button key={idx} className="badge font-medium px-2  bg-[#151515] text-white rounded-full">
                                     {feature}
                                 </button>
@@ -61,30 +56,40 @@ const CourseDetails = () => {
                     <div className="">
                         <h6 className="font-bold">Instructors: </h6>
                         {
-                            instructors.map((instructor, idx) => (
-                                <Link to={instructor?.portfolio ? instructor.portfolio : ""} target="_blank" key={idx} className="btn mr-4 mt-3">
-                                    <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
-                                    <p>{instructor.name}</p>
-                                </Link>
+                            course?.instructors?.map((instructor, idx) => (
+                                <div key={idx}>
+                                    {
+                                        instructor.portfolio ?
+                                            <Link to={instructor?.portfolio ? instructor.portfolio : pathname} target="_blank" key={idx} className="btn mr-4 mt-3">
+                                                <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
+                                                <p>{instructor.name}</p>
+                                            </Link> :
+                                            <Link className="btn mr-4 mt-3">
+                                                <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
+                                                <p>{instructor.name}</p>
+                                            </Link>
+                                    }
+                                </div>
                             ))
                         }
                     </div>
                     {/* Info */}
                     <div className="flex flex-wrap gap-3 md:gap-5">
-                        <p><span className="font-bold">Level: </span>Beginner</p>
-                        <p><span className="font-bold">Lessons: </span>12</p>
-                        <p><span className="font-bold">Duration: </span>15-20 Weeks</p>
-                        <p><span className="font-bold">Fee: </span>500 Tk</p>
+                        <p><span className="font-bold">Level: </span>{course.level}</p>
+                        <p><span className="font-bold">Lessons: </span>{course.lessons}</p>
+                        <p><span className="font-bold">Duration: </span>{course.duration} Weeks</p>
+                        <p><span className="font-bold">Fee: </span>{course.fee} Tk</p>
                     </div>
 
                     <div >
-                        <button className="btn secondary-btn w-full lg:w-auto">Enroll To Frontend Development</button>
+                        <button className="btn secondary-btn w-full lg:w-auto">Enroll To {course.name}</button>
                     </div>
                 </div>
+
                 <div className="w-1/3 bg-[#00a8e8] rounded-sm  hidden lg:block">
                     <img
                         className="rounded-sm relative right-3 bottom-3"
-                        src="https://i.postimg.cc/DfCFkBr9/person-front-computer-working-html.jpg" alt="" />
+                        src={course.image} alt="" />
                 </div>
             </div>
         </section>
