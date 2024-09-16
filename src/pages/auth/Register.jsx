@@ -12,8 +12,8 @@ const Register = () => {
 
     return (
         <div>
-            <section className="bg-gray-50">
-                <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
+            <section className="">
+                <div className="flex flex-col items-center mt-10 px-6 py-8 mx-auto md:h-screen lg:py-0">
                     <a href="#" className="flex items-center mb-6 text-2xl font-semibold text-gray-900">
                         <img className="w-10 h-10 mr-2 rounded-full" src="https://i.postimg.cc/50H1ZSQ5/Blue-White-Modern-Technology-Logo.png" alt="logo" />
                         CPIK Computer Club
