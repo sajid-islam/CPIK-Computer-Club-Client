@@ -28,3 +28,7 @@
 .responsive-title{
     font-size: clamp(30px,2.2vw,100px);
 }
+
+.course-details-img{
+    border-radius: 50% 10% 50% 5% / 10% 50% 10% 50%;
+}
