@@ -3,7 +3,7 @@ import { FaRegComment, FaShare } from "react-icons/fa";
 import { HiOutlineDotsVertical } from "react-icons/hi";
 import { IoBookmarkOutline } from "react-icons/io5";
 import { Link } from "react-router-dom";
-import PropTypes from 'prop-types'
+import PropTypes from "prop-types";
 
 const BlogCard = ({ blog }) => {
   return (
@@ -46,13 +46,16 @@ const BlogCard = ({ blog }) => {
               >
                 <BiLike className="w-5 h-6 " />
               </button>
-              <button
-                type="button"
-                title="Add a comment"
-                className="flex items-center justify-center"
-              >
-                <FaRegComment className="w-5 h-6 " />
-              </button>
+              <Link to={`/blog/${blog.id}#comment`}>
+                <button
+                  type="button"
+                  id="comment"
+                  title="Add a comment"
+                  className="flex items-center justify-center hover:text-sky-500"
+                >
+                  <FaRegComment className="w-5 h-6 " />
+                </button>
+              </Link>
               <button
                 type="button"
                 title="Share post"
@@ -84,6 +87,6 @@ const BlogCard = ({ blog }) => {
 };
 
 export default BlogCard;
-BlogCard.propTypes={
-  blog:PropTypes.node
-}
+BlogCard.propTypes = {
+  blog: PropTypes.node,
+};
