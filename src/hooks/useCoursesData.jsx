@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import useAxiosPublic from './useAxiosPublic';
 
 const useCoursesData = () => {
+    const AxiosPublic = useAxiosPublic()
     const { data: courses = [], isPending } = useQuery({
         queryKey: ["courses"],
         queryFn: async () => {
-            const res = await axios("courses.json")
+            const res = await AxiosPublic("/courses")
             return res.data
         }
     })
