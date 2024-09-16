@@ -5,9 +5,10 @@ import { SiBookstack } from "react-icons/si";
 import { BsCalendarWeekFill } from "react-icons/bs";
 import useCoursesData from '../hooks/useCoursesData';
 import { Link } from "react-router-dom";
+import Loading from "../components/Loading/Loading";
 
 const Courses = () => {
-    const { courses } = useCoursesData()
+    const { courses, isPending } = useCoursesData()
 
     const particleOptions = {
         filter: ({ x, y, image }) => {
@@ -25,6 +26,7 @@ const Courses = () => {
 
     const imageWidth = Math.min(innerWidth * 0.9, 640);
     const imageHeight = (innerHeight / 640) * 155;
+
     return (
         <>
             <header className="flex justify-center">
@@ -44,9 +46,9 @@ const Courses = () => {
             </header>
             <main className="px-5 md:px-10 lg:px-28">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-10">
-                    {courses &&
+                    {isPending ? <Loading /> :
                         courses.map(course => <Link
-                        to={`/courseDetails/${course._id}`}
+                            to={`/courseDetails/${course._id}`}
                             key={course.course_id}
                             className="transition duration-100 border hover:shadow-xl min-h-[550px] flex flex-col"
                         >

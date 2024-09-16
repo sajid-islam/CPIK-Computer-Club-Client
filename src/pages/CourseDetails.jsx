@@ -2,6 +2,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import BreadCrumbs from "../components/BreadCrumbs/BreadCrumbs";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "../hooks/useAxiosPublic";
+import Loading from "../components/Loading/Loading";
 
 const CourseDetails = () => {
     const { id } = useParams()
@@ -25,7 +26,7 @@ const CourseDetails = () => {
     })
     console.log(course.instructors);
     if (isPending) {
-        return <div>Loading</div>
+        return <Loading />
     }
     return (
         <section className="px-5 md:px-10 lg:px-28 mt-10">
@@ -55,23 +56,25 @@ const CourseDetails = () => {
                     </div>
                     <div className="">
                         <h6 className="font-bold">Instructors: </h6>
-                        {
-                            course?.instructors?.map((instructor, idx) => (
-                                <div key={idx}>
-                                    {
-                                        instructor.portfolio ?
-                                            <Link to={instructor?.portfolio ? instructor.portfolio : pathname} target="_blank" key={idx} className="btn mr-4 mt-3">
-                                                <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
-                                                <p>{instructor.name}</p>
-                                            </Link> :
-                                            <Link className="btn mr-4 mt-3">
-                                                <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
-                                                <p>{instructor.name}</p>
-                                            </Link>
-                                    }
-                                </div>
-                            ))
-                        }
+                        <div className="flex gap-4">
+                            {
+                                course?.instructors?.map((instructor, idx) => (
+                                    <div key={idx} >
+                                        {
+                                            instructor.portfolio ?
+                                                <Link to={instructor?.portfolio ? instructor.portfolio : pathname} target="_blank" key={idx} className="btn  mt-3">
+                                                    <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
+                                                    <p>{instructor.name}</p>
+                                                </Link> :
+                                                <Link className="btn  mt-3">
+                                                    <img className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]" src={instructor.image} alt="" />
+                                                    <p>{instructor.name}</p>
+                                                </Link>
+                                        }
+                                    </div>
+                                ))
+                            }
+                        </div>
                     </div>
                     {/* Info */}
                     <div className="flex flex-wrap gap-3 md:gap-5">
