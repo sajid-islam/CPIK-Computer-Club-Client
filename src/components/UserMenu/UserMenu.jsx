@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
+import { IoIosLogOut } from "react-icons/io";
 
 const UserMenu = () => {
     const { user, logOut } = useContext(AuthContext)
@@ -22,11 +23,17 @@ const UserMenu = () => {
                 <li className="mt-3">
                     <a className="justify-between">
                         Profile
-                        <span className="badge">New</span>
                     </a>
                 </li>
                 <li><a>Settings</a></li>
-                <li><a onClick={logOut} >Logout</a></li>
+                <li>
+                    <a
+                        onClick={logOut}
+                        className="text-red-500 flex justify-between">
+                        Logout
+                        <IoIosLogOut />
+                    </a>
+                </li>
             </ul>
         </div>
     );
