@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged } from "firebase/auth";
 import app from "../services/firebase.config";
 
-export const AuthContext = createContext()
+export const AuthContext = createContext(null)
 
 const auth = getAuth(app)
 

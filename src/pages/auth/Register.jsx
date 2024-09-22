@@ -1,15 +1,35 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthProvider";
+import toast from "react-hot-toast";
 
 const Register = () => {
+    const { createUser, user } = useContext(AuthContext)
+    const navigate = useNavigate()
+    console.log(user);
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm()
-
-    const onSubmit = (data) => console.log(data)
-
+    const onSubmit = (data) => {
+        if (data.password === data.confirmPassword) {
+            createUser(data.email, data.password)
+                .then((result) => {
+                    if (result.user) {
+                        toast.success("Registration Successfully")
+                        navigate("/")
+                    }
+                })
+                .catch(err => {
+                    console.error(err)
+                    toast.error(err.message)
+                })
+        } else {
+            toast.error("Confirm password not matched")
+        }
+    };
     return (
         <div>
             <section className="">
