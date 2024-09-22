@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import { IoIosLogOut } from "react-icons/io";
+import { Link } from 'react-router-dom';
 
 const UserMenu = () => {
     const { user, logOut } = useContext(AuthContext)
@@ -21,9 +22,9 @@ const UserMenu = () => {
                     <p>{user.email}</p>
                 </div>
                 <li className="mt-3">
-                    <a className="justify-between">
+                    <Link to="/profile" className="justify-between">
                         Profile
-                    </a>
+                    </Link>
                 </li>
                 <li><a>Settings</a></li>
                 <li>
