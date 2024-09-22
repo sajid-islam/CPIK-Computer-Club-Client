@@ -1,8 +1,9 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import toast from "react-hot-toast";
+import { updateProfile } from "firebase/auth";
 
 const Register = () => {
     const { createUser, user } = useContext(AuthContext)
@@ -14,12 +15,16 @@ const Register = () => {
         formState: { errors },
     } = useForm()
     const onSubmit = (data) => {
+
         if (data.password === data.confirmPassword) {
             createUser(data.email, data.password)
                 .then((result) => {
                     if (result.user) {
                         toast.success("Registration Successfully")
                         navigate("/")
+                        updateProfile(result.user, {
+                            displayName: data.name,
+                        })
                     }
                 })
                 .catch(err => {
@@ -29,6 +34,8 @@ const Register = () => {
         } else {
             toast.error("Confirm password not matched")
         }
+
+
     };
     return (
         <div>
@@ -44,8 +51,19 @@ const Register = () => {
                                 Welcome 🎉!
                             </h1>
                             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-6" action="#">
-
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                                    <div>
+                                        <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Your Name <span className="text-red-500">*</span> </label>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            id="name"
+                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                            placeholder="Jhon Doe"
+                                            {...register("name", { required: true })}
+                                        />
+                                        {errors.email && <span className="mt-2 ml-2 text-xs text-red-600">Email is required</span>}
+                                    </div>
                                     <div>
                                         <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Your email <span className="text-red-500">*</span> </label>
                                         <input
@@ -57,16 +75,6 @@ const Register = () => {
                                             {...register("email", { required: true })}
                                         />
                                         {errors.email && <span className="mt-2 ml-2 text-xs text-red-600">Email is required</span>}
-                                    </div>
-                                    <div>
-                                        <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Your Photo</label>
-                                        <input
-                                            type="file"
-                                            name="photo"
-                                            className="file-input file-input-bordered bg-gray-50 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                                            {...register("photo")}
-                                        />
-
                                     </div>
 
                                     <div>
