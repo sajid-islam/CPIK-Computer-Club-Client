@@ -1,7 +1,11 @@
 import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css"
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthProvider";
+import UserMenu from "../UserMenu/UserMenu";
 
 const Navbar = () => {
+    const { user } = useContext(AuthContext)
     const navLinks = <>
         <li><NavLink className="nav-link" to="/">Home</NavLink></li>
         <li><NavLink className="nav-link" to="/courses">Courses</NavLink></li>
@@ -40,7 +44,11 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <Link to="/signIn" className="primary-btn py-1 px-3 rounded-md hover:cursor-pointer">Sign In</Link>
+                    {
+                        user ?
+                            <UserMenu /> :
+                            <Link to="/signIn" className="primary-btn py-1 px-3 rounded-md hover:cursor-pointer">Sign In</Link>
+                    }
                 </div>
             </nav>
         </>
