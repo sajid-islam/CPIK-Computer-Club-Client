@@ -39,7 +39,7 @@ const BlogCard = ({ blog }) => {
 
   const handleCopyLink = () => {
     // navigator.clipboard.writeText(`https://yourblogsite.com/blog/${blog.id}`);
-    navigator.clipboard.writeText(`https://i.postimg.cc/TwKz18pJ/Page-is-not-Available-768x441.png`);
+    navigator.clipboard.writeText(`https://i.postimg.cc/TP6X32bj/Capture-JPG-8e70fe9f4a44c6c7560200597072c785.jpg`);
     Swal.fire({
       icon: "success",
       title: "Link copied!",
