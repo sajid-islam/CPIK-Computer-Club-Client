@@ -1,18 +1,65 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthProvider";
 import Loading from "../components/Loading/Loading";
+import axios from 'axios';
+import Swal from 'sweetalert2'
+import { updateProfile } from 'firebase/auth';
+import { toast } from 'react-hot-toast';
 
 const Profile = () => {
     const { user } = useContext(AuthContext)
+    const [userProfile, setUserProfile] = useState("")
+    const handleUpdateImage = e => {
+        e.preventDefault()
+        const imageFile = e.target.files[0]
+
+        if (!imageFile) {
+            return toast.error("No image Selected")
+        }
+
+        const formData = new FormData()
+        formData.append("image", imageFile)
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Confirm!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axios.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMGBB_API_KEY}`, formData, {
+                    headers: {
+                        "content-type": "multipart/form-data",
+                    }
+                })
+                    .then(res => {
+                        if (res.data.data.display_url) {
+                            updateProfile(user, {
+                                photoURL: res.data.data.display_url
+                            })
+                            setUserProfile(res.data.data.display_url)
+                            toast.success("Image Updated Successfully")
+                        }
+                    }).catch(err => {
+                        toast.error(err.message)
+                    })
+            }
+        });
+
+    }
     return (
         <>
             {
                 user ?
                     <div className="px-5 md:px-20 lg:px-28 mt-10">
                         <div className="flex flex-col md:flex-row gap-10 items-center justify-center border-b-2 pb-10 ">
-                            <div
+                            <form
+                                onChange={handleUpdateImage}
                                 className="overflow-hidden bg-cover rounded-full cursor-pointer w-48 h-48 group"
-                                style={{ backgroundImage: `url(${user.photoURL ? user.photoURL : "https://i.postimg.cc/7LrfQXdQ/user.png"})` }}
+                                style={{ backgroundImage: `url(${userProfile ? userProfile : user.photoURL})` }}
                             >
                                 <label
                                     htmlFor="file-upload"
@@ -21,7 +68,7 @@ const Profile = () => {
                                     <label htmlFor="file-upload" className="mb-5 text-xl font-semibold text-white capitalize hover:cursor-pointer">Upload Image</label>
                                     <input id="file-upload" type="file" hidden />
                                 </label >
-                            </div>
+                            </form>
 
 
                             <div className="text-center md:text-left md:border-l-2 md:pl-10">

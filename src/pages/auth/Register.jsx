@@ -24,6 +24,7 @@ const Register = () => {
                         navigate("/")
                         updateProfile(result.user, {
                             displayName: data.name,
+                            photoURL: "https://i.postimg.cc/7LrfQXdQ/user.png"
                         })
                     }
                 })
