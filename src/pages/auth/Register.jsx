@@ -1,14 +1,16 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import { useContext, } from "react";
+import { useContext, useState, } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import toast from "react-hot-toast";
 import { updateProfile } from "firebase/auth";
+import { IoMdEye } from "react-icons/io";
+import { IoMdEyeOff } from "react-icons/io";
 
 const Register = () => {
-    const { createUser, user } = useContext(AuthContext)
+    const { createUser } = useContext(AuthContext)
     const navigate = useNavigate()
-    console.log(user);
+    const [showPassword, setShowPassword] = useState(false)
     const {
         register,
         handleSubmit,
@@ -80,28 +82,41 @@ const Register = () => {
 
                                     <div>
                                         <label htmlFor="password" className="block mb-2 text-sm font-medium text-gray-900">Password <span className="text-red-500">*</span> </label>
-                                        <input
-                                            type="password"
-                                            name="password"
-                                            id="password"
-                                            placeholder="••••••••"
-                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                                            {...register("password", { required: true })}
-                                        />
+                                        <div className="relative">
+                                            <input
+                                                type={showPassword ? "text" : "password"}
+                                                name="password"
+                                                id="password"
+                                                placeholder="••••••••"
+                                                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                                {...register("password", { required: true })}
+                                            />
+                                            <div
+                                                onClick={() => setShowPassword(!showPassword)}
+                                                className="absolute top-1/4 right-3 hover:cursor-pointer">{showPassword ? <IoMdEyeOff size={20} /> : <IoMdEye size={20} />}
+                                            </div>
+                                        </div>
+
                                         {errors.password && <span className="mt-2 ml-2 text-xs text-red-600">Password is required</span>}
 
                                     </div>
                                     <div>
                                         <label htmlFor="confirm-password" className="block mb-2 text-sm font-medium text-gray-900">Confirm password <span className="text-red-500">*</span> </label>
-                                        <input
-                                            type="password"
-                                            name="confirmPassword"
-                                            id="confirm-password"
-                                            placeholder="••••••••"
-                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                                            {...register("confirmPassword", { required: true })}
+                                        <div className="relative">
+                                            <input
+                                                type={showPassword ? "text" : "password"}
+                                                name="confirmPassword"
+                                                id="confirm-password"
+                                                placeholder="••••••••"
+                                                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                                {...register("confirmPassword", { required: true })}
 
-                                        />
+                                            />
+                                            <div
+                                                onClick={() => setShowPassword(!showPassword)}
+                                                className="absolute top-1/4 right-3 hover:cursor-pointer">{showPassword ? <IoMdEyeOff size={20} /> : <IoMdEye size={20} />}
+                                            </div>
+                                        </div>
                                         {errors.confirmPassword && <span className="mt-2 ml-2 text-xs text-red-600">Confirm Password is required</span>}
 
                                     </div>
