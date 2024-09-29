@@ -3,12 +3,16 @@ import { AuthContext } from "../context/AuthProvider";
 import Loading from "../components/Loading/Loading";
 import axios from 'axios';
 import Swal from 'sweetalert2'
+import { IoMdEye } from "react-icons/io";
+import { IoMdEyeOff } from "react-icons/io";
 import { EmailAuthProvider, reauthenticateWithCredential, sendEmailVerification, updateProfile, verifyBeforeUpdateEmail } from 'firebase/auth';
 import { toast } from 'react-hot-toast';
 
 const Profile = () => {
     const { user, logOut } = useContext(AuthContext)
     const [userProfile, setUserProfile] = useState("")
+    const [showPassword, setShowPassword] = useState(false)
+
     const handleUpdateImage = e => {
         e.preventDefault()
         const imageFile = e.target.files[0]
@@ -168,13 +172,19 @@ const Profile = () => {
                                         </div>
                                         <div>
                                             <label className="text-gray-700 " htmlFor="emailAddress">Password</label>
-                                            <input
-                                                id="password"
-                                                type="password"
-                                                name="password"
-                                                required
-                                                className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring"
-                                            />
+                                            <div className="relative">
+                                                <input
+                                                    id="password"
+                                                    type={showPassword ? "text" : "password"}
+                                                    name="password"
+                                                    required
+                                                    className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring"
+                                                />
+                                                <div
+                                                    onClick={() => setShowPassword(!showPassword)}
+                                                    className="absolute top-1/4 right-3 hover:cursor-pointer">{showPassword ? <IoMdEyeOff size={20} /> : <IoMdEye size={20} />}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div className="flex gap-3 justify-end">
