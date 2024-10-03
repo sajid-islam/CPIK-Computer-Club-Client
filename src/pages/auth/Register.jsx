@@ -3,14 +3,16 @@ import { Link, useNavigate } from "react-router-dom";
 import { useContext, useState, } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import toast from "react-hot-toast";
-import { updateProfile } from "firebase/auth";
+import { deleteUser, updateProfile } from "firebase/auth";
 import { IoMdEye } from "react-icons/io";
 import { IoMdEyeOff } from "react-icons/io";
+import useAxiosPublic from '../../hooks/useAxiosPublic';
 
 const Register = () => {
     const { createUser } = useContext(AuthContext)
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
+    const axiosPublic = useAxiosPublic()
     const {
         register,
         handleSubmit,
@@ -22,12 +24,26 @@ const Register = () => {
             createUser(data.email, data.password)
                 .then((result) => {
                     if (result.user) {
-                        toast.success("Registration Successfully")
-                        navigate("/")
+                        const newUser = {
+                            name: data.name,
+                            email: data.email
+                        }
                         updateProfile(result.user, {
                             displayName: data.name,
                             photoURL: "https://i.postimg.cc/7LrfQXdQ/user.png"
                         })
+                        axiosPublic.post("/users", newUser)
+                            .then(res => {
+                                if (res.status === 201) {
+                                    toast.success("Registration Successfully")
+                                    navigate("/")
+                                }
+                            }).catch(err => {
+                                toast.error("Registration Failed")
+                                console.error(err)
+                                deleteUser(result.user)
+                            })
+
                     }
                 })
                 .catch(err => {
