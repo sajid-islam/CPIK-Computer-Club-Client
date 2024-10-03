@@ -39,7 +39,7 @@ const Register = () => {
                                     navigate("/")
                                 }
                             }).catch(err => {
-                                toast.error("Registration Failed")
+                                toast.error("Registration Failed, Try Again")
                                 console.error(err)
                                 deleteUser(result.user)
                             })
