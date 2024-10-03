@@ -10,7 +10,6 @@ import useAxiosPublic from '../../hooks/useAxiosPublic';
 
 const Register = () => {
     const { createUser } = useContext(AuthContext)
-    const axiosPublic = useAxiosPublic()
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
     const axiosPublic = useAxiosPublic()
