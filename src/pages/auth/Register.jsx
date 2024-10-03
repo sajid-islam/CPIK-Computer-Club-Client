@@ -51,7 +51,7 @@ const Register = () => {
                     toast.error(err.message)
                 })
         } else {
-            toast.error("Confirm password not matched")
+            toast.error("Confirm password not matched!")
         }
 
 
