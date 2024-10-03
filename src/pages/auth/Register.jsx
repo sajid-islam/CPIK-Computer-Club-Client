@@ -10,6 +10,7 @@ import useAxiosPublic from '../../hooks/useAxiosPublic';
 
 const Register = () => {
     const { createUser } = useContext(AuthContext)
+    const axiosPublic = useAxiosPublic()
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
     const axiosPublic = useAxiosPublic()
@@ -18,7 +19,7 @@ const Register = () => {
         handleSubmit,
         formState: { errors },
     } = useForm()
-    const onSubmit = (data) => {
+    const onSubmit = async (data) => {
 
         if (data.password === data.confirmPassword) {
             createUser(data.email, data.password)
@@ -64,7 +65,7 @@ const Register = () => {
                         <img className="w-10 h-10 mr-2 rounded-full" src="https://i.postimg.cc/50H1ZSQ5/Blue-White-Modern-Technology-Logo.png" alt="logo" />
                         CPIK Computer Club
                     </a>
-                    <div className="bg-white rounded-lg shadow border md:mt-0 w-2/4 xl:p-0">
+                    <div className="bg-white rounded-lg shadow border md:mt-0 md:w-2/4 xl:p-0">
                         <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                             <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                                 Welcome 🎉!
