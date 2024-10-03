@@ -3,31 +3,48 @@ import { Link, useNavigate } from "react-router-dom";
 import { useContext, useState, } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import toast from "react-hot-toast";
-import { updateProfile } from "firebase/auth";
+import { deleteUser, updateProfile } from "firebase/auth";
 import { IoMdEye } from "react-icons/io";
 import { IoMdEyeOff } from "react-icons/io";
+import useAxiosPublic from '../../hooks/useAxiosPublic';
 
 const Register = () => {
     const { createUser } = useContext(AuthContext)
+    const axiosPublic = useAxiosPublic()
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
+    const axiosPublic = useAxiosPublic()
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm()
-    const onSubmit = (data) => {
+    const onSubmit = async (data) => {
 
         if (data.password === data.confirmPassword) {
             createUser(data.email, data.password)
                 .then((result) => {
                     if (result.user) {
-                        toast.success("Registration Successfully")
-                        navigate("/")
+                        const newUser = {
+                            name: data.name,
+                            email: data.email
+                        }
                         updateProfile(result.user, {
                             displayName: data.name,
                             photoURL: "https://i.postimg.cc/7LrfQXdQ/user.png"
                         })
+                        axiosPublic.post("/users", newUser)
+                            .then(res => {
+                                if (res.status === 201) {
+                                    toast.success("Registration Successfully")
+                                    navigate("/")
+                                }
+                            }).catch(err => {
+                                toast.error("Registration Failed")
+                                console.error(err)
+                                deleteUser(result.user)
+                            })
+
                     }
                 })
                 .catch(err => {
@@ -48,7 +65,7 @@ const Register = () => {
                         <img className="w-10 h-10 mr-2 rounded-full" src="https://i.postimg.cc/50H1ZSQ5/Blue-White-Modern-Technology-Logo.png" alt="logo" />
                         CPIK Computer Club
                     </a>
-                    <div className="bg-white rounded-lg shadow border md:mt-0 w-2/4 xl:p-0">
+                    <div className="bg-white rounded-lg shadow border md:mt-0 md:w-2/4 xl:p-0">
                         <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                             <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                                 Welcome 🎉!
