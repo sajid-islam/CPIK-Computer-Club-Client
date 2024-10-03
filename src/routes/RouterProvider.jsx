@@ -11,6 +11,8 @@ import BlogDescription from "../components/BlogSection/BlogDescription";
 import SignIn from "../pages/auth/SignIn";
 import Register from "../pages/auth/Register";
 import Profile from "../pages/Profile";
+import PrivateRoute from "./PrivateRoute";
+import Webcam from "../pages/Webcam";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -47,7 +49,11 @@ const router = createBrowserRouter([
             },
             {
                 path: "/profile",
-                element: <Profile />
+                element: <PrivateRoute> <Profile /> </PrivateRoute>
+            },
+            {
+                path: "/webcam",
+                element: <PrivateRoute> <Webcam /> </PrivateRoute>
             }
         ]
     }

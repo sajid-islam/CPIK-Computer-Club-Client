@@ -3,12 +3,21 @@ import { AuthContext } from "../context/AuthProvider";
 import Loading from "../components/Loading/Loading";
 import axios from 'axios';
 import Swal from 'sweetalert2'
+import { IoMdEye } from "react-icons/io";
+import { IoMdEyeOff } from "react-icons/io";
 import { EmailAuthProvider, reauthenticateWithCredential, sendEmailVerification, updateProfile, verifyBeforeUpdateEmail } from 'firebase/auth';
 import { toast } from 'react-hot-toast';
+import { Link } from "react-router-dom";
 
 const Profile = () => {
     const { user, logOut } = useContext(AuthContext)
     const [userProfile, setUserProfile] = useState("")
+    const [showPassword, setShowPassword] = useState(false)
+
+    const handleImageUpdateOption = () => {
+        document.getElementById('my_modal_2').showModal()
+    }
+
     const handleUpdateImage = e => {
         e.preventDefault()
         const imageFile = e.target.files[0]
@@ -105,20 +114,36 @@ const Profile = () => {
                 user ?
                     <div className="px-5 md:px-20 lg:px-28 mt-10">
                         <div className="flex flex-col md:flex-row gap-10 items-center justify-center border-b-2 pb-10 ">
-                            <form
-                                onChange={handleUpdateImage}
+                            <div
+                                onClick={handleImageUpdateOption}
                                 className="overflow-hidden bg-cover rounded-full cursor-pointer w-48 h-48 group"
                                 style={{ backgroundImage: `url(${userProfile ? userProfile : user.photoURL})` }}
                             >
                                 <label
-                                    htmlFor="file-upload"
+                                   
                                     className="flex flex-col justify-end items-end w-full h-full px-8 py-4 transition-opacity duration-700 opacity-0 backdrop-blur-0 bg-gray-800/60 group-hover:opacity-100 hover:cursor-pointer"
                                 >
-                                    <label htmlFor="file-upload" className="mb-5 text-xl font-semibold text-white capitalize hover:cursor-pointer">Upload Image</label>
-                                    <input id="file-upload" type="file" hidden />
+                                    <label className="mb-5 text-xl font-semibold text-white capitalize hover:cursor-pointer">Upload Image</label>
                                 </label >
-                            </form>
+                            </div>
 
+                            {/* Image Upload option modal */}
+
+                            <dialog id="my_modal_2" className="modal">
+                                <div className="modal-box flex flex-col gap-2 ">
+                                    <Link to="/webcam" className="btn">Take a photo</Link>
+                                    <form 
+                                    onChange={handleUpdateImage}
+                                    onClick={()=>document.getElementById('my_modal_2').close()}
+                                    >
+                                        <label htmlFor="file-upload" className="btn w-full">Choose from gallery</label>
+                                        <input type="file" name="image" id="file-upload" hidden />
+                                    </form>
+                                </div>
+                                <form method="dialog" className="modal-backdrop">
+                                    <button>close</button>
+                                </form>
+                            </dialog>
 
                             <div className="text-center md:text-left md:border-l-2 md:pl-10">
                                 <h3 className="text-3xl font-bold">{user.displayName}</h3>
@@ -168,13 +193,19 @@ const Profile = () => {
                                         </div>
                                         <div>
                                             <label className="text-gray-700 " htmlFor="emailAddress">Password</label>
-                                            <input
-                                                id="password"
-                                                type="password"
-                                                name="password"
-                                                required
-                                                className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring"
-                                            />
+                                            <div className="relative">
+                                                <input
+                                                    id="password"
+                                                    type={showPassword ? "text" : "password"}
+                                                    name="password"
+                                                    required
+                                                    className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring"
+                                                />
+                                                <div
+                                                    onClick={() => setShowPassword(!showPassword)}
+                                                    className="absolute top-1/4 right-3 hover:cursor-pointer">{showPassword ? <IoMdEyeOff size={20} /> : <IoMdEye size={20} />}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div className="flex gap-3 justify-end">

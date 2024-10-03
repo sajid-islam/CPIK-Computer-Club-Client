@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import sideImg from '../../assets/images/undraw_my_app_re_gxtj.svg'
 import { useForm } from 'react-hook-form';
 import { useContext, useState } from 'react';
@@ -10,6 +10,7 @@ import { IoMdEyeOff } from "react-icons/io";
 const SignIn = () => {
     const { logIn } = useContext(AuthContext)
     const navigate = useNavigate()
+    const { state } = useLocation()
     const [showPassword, setShowPassword] = useState(false)
 
     const {
@@ -23,7 +24,7 @@ const SignIn = () => {
             .then(result => {
                 if (result.user) {
                     toast.success("Login Successfully")
-                    navigate("/")
+                    navigate(state ? state : "/")
                 }
             })
             .catch(err => {
