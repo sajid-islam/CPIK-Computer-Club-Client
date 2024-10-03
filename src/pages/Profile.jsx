@@ -7,6 +7,7 @@ import { IoMdEye } from "react-icons/io";
 import { IoMdEyeOff } from "react-icons/io";
 import { EmailAuthProvider, reauthenticateWithCredential, sendEmailVerification, updateProfile, verifyBeforeUpdateEmail } from 'firebase/auth';
 import { toast } from 'react-hot-toast';
+import { Link } from "react-router-dom";
 
 const Profile = () => {
     const { user, logOut } = useContext(AuthContext)
@@ -123,7 +124,6 @@ const Profile = () => {
                                     className="flex flex-col justify-end items-end w-full h-full px-8 py-4 transition-opacity duration-700 opacity-0 backdrop-blur-0 bg-gray-800/60 group-hover:opacity-100 hover:cursor-pointer"
                                 >
                                     <label className="mb-5 text-xl font-semibold text-white capitalize hover:cursor-pointer">Upload Image</label>
-                                    {/* <input id="file-upload" type="file" hidden /> */}
                                 </label >
                             </div>
 
@@ -131,8 +131,7 @@ const Profile = () => {
 
                             <dialog id="my_modal_2" className="modal">
                                 <div className="modal-box flex flex-col gap-2 ">
-                                    <button className="btn">Take a photo</button>
-                                    {/* <button className="btn">Choose from gallery</button> */}
+                                    <Link to="/webcam" className="btn">Take a photo</Link>
                                     <form 
                                     onChange={handleUpdateImage}
                                     onClick={()=>document.getElementById('my_modal_2').close()}
