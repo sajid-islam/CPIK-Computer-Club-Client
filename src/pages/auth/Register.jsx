@@ -12,7 +12,6 @@ const Register = () => {
     const { createUser } = useContext(AuthContext)
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
-    const axiosPublic = useAxiosPublic()
     const {
         register,
         handleSubmit,
