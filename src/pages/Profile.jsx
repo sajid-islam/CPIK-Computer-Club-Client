@@ -13,6 +13,10 @@ const Profile = () => {
     const [userProfile, setUserProfile] = useState("")
     const [showPassword, setShowPassword] = useState(false)
 
+    const handleImageUpdateOption = () => {
+        document.getElementById('my_modal_2').showModal()
+    }
+
     const handleUpdateImage = e => {
         e.preventDefault()
         const imageFile = e.target.files[0]
@@ -109,20 +113,38 @@ const Profile = () => {
                 user ?
                     <div className="px-5 md:px-20 lg:px-28 mt-10">
                         <div className="flex flex-col md:flex-row gap-10 items-center justify-center border-b-2 pb-10 ">
-                            <form
-                                onChange={handleUpdateImage}
+                            <div
+                                onClick={handleImageUpdateOption}
                                 className="overflow-hidden bg-cover rounded-full cursor-pointer w-48 h-48 group"
                                 style={{ backgroundImage: `url(${userProfile ? userProfile : user.photoURL})` }}
                             >
                                 <label
-                                    htmlFor="file-upload"
+                                   
                                     className="flex flex-col justify-end items-end w-full h-full px-8 py-4 transition-opacity duration-700 opacity-0 backdrop-blur-0 bg-gray-800/60 group-hover:opacity-100 hover:cursor-pointer"
                                 >
-                                    <label htmlFor="file-upload" className="mb-5 text-xl font-semibold text-white capitalize hover:cursor-pointer">Upload Image</label>
-                                    <input id="file-upload" type="file" hidden />
+                                    <label className="mb-5 text-xl font-semibold text-white capitalize hover:cursor-pointer">Upload Image</label>
+                                    {/* <input id="file-upload" type="file" hidden /> */}
                                 </label >
-                            </form>
+                            </div>
 
+                            {/* Image Upload option modal */}
+
+                            <dialog id="my_modal_2" className="modal">
+                                <div className="modal-box flex flex-col gap-2 ">
+                                    <button className="btn">Take a photo</button>
+                                    {/* <button className="btn">Choose from gallery</button> */}
+                                    <form 
+                                    onChange={handleUpdateImage}
+                                    onClick={()=>document.getElementById('my_modal_2').close()}
+                                    >
+                                        <label htmlFor="file-upload" className="btn w-full">Choose from gallery</label>
+                                        <input type="file" name="image" id="file-upload" hidden />
+                                    </form>
+                                </div>
+                                <form method="dialog" className="modal-backdrop">
+                                    <button>close</button>
+                                </form>
+                            </dialog>
 
                             <div className="text-center md:text-left md:border-l-2 md:pl-10">
                                 <h3 className="text-3xl font-bold">{user.displayName}</h3>
