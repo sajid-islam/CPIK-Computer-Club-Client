@@ -48,7 +48,8 @@ const Navbar = () => {
                         user ?
                             <div className="flex items-center gap-3">
                                 <Link
-                                    className="px-2 md:px-4 md:py-1 text-sm md:text-[18px] rounded-full text-white bg-gradient-to-l to-[#029edc] from-[#14305d] hover:cursor-pointer ">
+                                to="/clubJoiningForm"
+                                    className="px-2 md:px-4 md:py-2 text-sm md:text-[14px] rounded-full text-white bg-gradient-to-l to-[#029edc] from-[#14305d] hover:cursor-pointer ">
                                     Join Club
                                 </Link>
                                 <UserMenu />
