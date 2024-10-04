@@ -18,7 +18,7 @@ const Register = () => {
         handleSubmit,
         formState: { errors },
     } = useForm()
-    const onSubmit = (data) => {
+    const onSubmit = async (data) => {
 
         if (data.password === data.confirmPassword) {
             createUser(data.email, data.password)
@@ -61,10 +61,10 @@ const Register = () => {
             <section className="">
                 <div className="flex flex-col items-center mt-10 px-6 py-8 mx-auto md:h-screen lg:py-0">
                     <a href="#" className="flex items-center mb-6 text-2xl font-semibold text-gray-900">
-                        <img className="w-10 h-10 mr-2 rounded-full" src="https://i.postimg.cc/50H1ZSQ5/Blue-White-Modern-Technology-Logo.png" alt="logo" />
+                        <img className="w-10 h-10 mr-2 rounded-full" src="https://i.ibb.co.com/7Gxtn93/club-profile.png" alt="logo" />
                         CPIK Computer Club
                     </a>
-                    <div className="bg-white rounded-lg shadow border md:mt-0 w-2/4 xl:p-0">
+                    <div className="bg-white rounded-lg shadow border md:mt-0 md:w-2/4 xl:p-0">
                         <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                             <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                                 Welcome 🎉!

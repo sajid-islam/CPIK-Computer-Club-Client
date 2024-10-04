@@ -46,7 +46,7 @@ const SignIn = () => {
                     <div className="flex justify-center mx-auto">
                         <img
                             className="w-auto h-10 rounded-full sm:h-8"
-                            src="https://i.postimg.cc/50H1ZSQ5/Blue-White-Modern-Technology-Logo.png"
+                            src="https://i.ibb.co.com/7Gxtn93/club-profile.png"
                             alt=""
                         />
                     </div>

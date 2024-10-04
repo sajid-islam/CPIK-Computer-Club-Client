@@ -13,6 +13,7 @@ import Register from "../pages/auth/Register";
 import Profile from "../pages/Profile";
 import PrivateRoute from "./PrivateRoute";
 import Webcam from "../pages/Webcam";
+import ClubJoiningForm from "../pages/ClubJoiningForm";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -54,6 +55,10 @@ const router = createBrowserRouter([
             {
                 path: "/webcam",
                 element: <PrivateRoute> <Webcam /> </PrivateRoute>
+            },
+            {
+                path: "/clubJoiningForm",
+                element: <PrivateRoute> <ClubJoiningForm /> </PrivateRoute>
             }
         ]
     }
