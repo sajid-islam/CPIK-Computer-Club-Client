@@ -3,9 +3,12 @@ import "./Navbar.css"
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import UserMenu from "../UserMenu/UserMenu";
+import useUserAccessRequest from "../../hooks/useUserAccessRequest";
 
 const Navbar = () => {
     const { user } = useContext(AuthContext)
+    const { accessRequest } = useUserAccessRequest()
+
     const navLinks = <>
         <li><NavLink className="nav-link" to="/">Home</NavLink></li>
         <li><NavLink className="nav-link" to="/courses">Courses</NavLink></li>
@@ -47,11 +50,15 @@ const Navbar = () => {
                     {
                         user ?
                             <div className="flex items-center gap-3">
-                                <Link
-                                to="/clubJoiningForm"
-                                    className="px-2 md:px-4 md:py-2 text-sm md:text-[14px] rounded-full text-white bg-gradient-to-l to-[#029edc] from-[#14305d] hover:cursor-pointer ">
-                                    Join Club
-                                </Link>
+                                {
+                                    accessRequest[0] === "member" ?
+                                        <button className="px-2 md:px-4 md:py-2 text-sm md:text-[14px] rounded-full text-white bg-gradient-to-l to-[#029edc] from-[#14305d] hover:cursor-pointer ">Pending</button> :
+                                        <Link
+                                            to="/clubJoiningForm"
+                                            className="px-2 md:px-4 md:py-2 text-sm md:text-[14px] rounded-full text-white bg-gradient-to-l to-[#029edc] from-[#14305d] hover:cursor-pointer ">
+                                            Join Club
+                                        </Link>
+                                }
                                 <UserMenu />
                             </div> :
                             <Link to="/signIn" className="primary-btn py-1 px-3 rounded-md hover:cursor-pointer">Sign In</Link>
