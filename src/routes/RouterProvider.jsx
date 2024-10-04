@@ -58,7 +58,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "/clubJoiningForm",
-                element: <ClubJoiningForm />
+                element: <PrivateRoute> <ClubJoiningForm /> </PrivateRoute>
             }
         ]
     }

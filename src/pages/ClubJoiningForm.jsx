@@ -1,19 +1,27 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import PhoneInput from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
+import useAxiosPublic from "../hooks/useAxiosPublic";
+import { AuthContext } from "../context/AuthProvider";
+import { useLocation, useNavigate } from "react-router-dom";
 
 
 const ClubJoiningForm = () => {
+    const axiosPublic = useAxiosPublic()
+    const { user } = useContext(AuthContext)
     const [phone, setPhone] = useState()
+    const navigate = useNavigate()
+    const location = useLocation()
+
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm()
 
-    const onSubmit = (data) => {
+    const onSubmit = async (data) => {
         if (phone === undefined || phone.length < 10 || phone.length > 14) {
             return toast.error("Invalid Phone Number")
         }
@@ -27,9 +35,25 @@ const ClubJoiningForm = () => {
             currentAddress: data.currentAddress,
             permanentAddress: data.permanentAddress,
             facebookLink: data.facebookLink,
-            accessRequests: data.role
+            accessRequests: data.role,
+            socialLinks: [
+                {
+                    facebook: data.facebookLink
+                }
+            ]
         }
         console.log(studentData);
+        axiosPublic.put(`/users/${user.email}`, studentData)
+            .then(res => {
+                if (res.status === 201 && res.data.matchedCount > 0) {
+                    toast.success("Student Details Submitted Successfully")
+                    navigate(location.state ? location.state : "/")
+                    console.log(res.data);
+                }
+            }).catch(err => {
+                console.error(err)
+                toast.error(err.message)
+            })
     }
 
     return (
