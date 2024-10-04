@@ -35,7 +35,7 @@ const ClubJoiningForm = () => {
             currentAddress: data.currentAddress,
             permanentAddress: data.permanentAddress,
             facebookLink: data.facebookLink,
-            accessRequests: data.role,
+            accessRequests: "member",
             socialLinks: [
                 {
                     facebook: data.facebookLink
@@ -234,49 +234,28 @@ const ClubJoiningForm = () => {
                                     {errors.permanentAddress && <span className="mt-2 ml-2 text-xs text-red-600">{errors.permanentAddress.message}</span>}
 
                                 </div>
-                                <div>
-                                    <label htmlFor="role" className="block mb-2 text-sm font-medium text-gray-900">
-                                        Role <span className="text-red-500">*</span> </label>
-                                    <div >
-                                        <select
-                                            {...register("role", { required: "Please select your role" })}
-                                            name="role"
-                                            defaultValue=""
-                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5">
-                                            <option value="" disabled>Select Your Role</option>
-                                            <option value="member">Member</option>
-                                            <option value="committee">Committee</option>
-                                            <option value="mentor">Mentor</option>
-                                        </select>
-
-                                    </div>
-
-                                    {errors.role && <span className="mt-2 ml-2 text-xs text-red-600">{errors.role.message}</span>}
-
-                                </div>
-                                <div>
-                                    <label htmlFor="facebookLink" className="block mb-2 text-sm font-medium text-gray-900">Facebook Link</label>
-                                    <div >
-                                        <input
-                                            type="text"
-                                            name="facebookLink"
-                                            placeholder="Enter your facebook link"
-                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                                            {...register("facebookLink", {
-                                                pattern: {
-                                                    value: /^(https?:\/\/)?(www\.)?facebook.com\/[a-zA-Z0-9(.?)?]/,
-                                                    message: "Please enter a valid Facebook URL",
-                                                },
-                                            })}
-                                        />
-
-                                    </div>
-
-                                    {errors.facebookLink && <span className="mt-2 ml-2 text-xs text-red-600">{errors.facebookLink.message}</span>}
-
-                                </div>
                             </div>
+                            <div>
+                                <label htmlFor="facebookLink" className="block mb-2 text-sm font-medium text-gray-900">Facebook Link</label>
+                                <div >
+                                    <input
+                                        type="text"
+                                        name="facebookLink"
+                                        placeholder="Enter your facebook link"
+                                        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                        {...register("facebookLink", {
+                                            pattern: {
+                                                value: /^(https?:\/\/)?(www\.)?facebook.com\/[a-zA-Z0-9(.?)?]/,
+                                                message: "Please enter a valid Facebook URL",
+                                            },
+                                        })}
+                                    />
 
+                                </div>
+
+                                {errors.facebookLink && <span className="mt-2 ml-2 text-xs text-red-600">{errors.facebookLink.message}</span>}
+
+                            </div>
                             <button
                                 type="submit"
                                 className="w-full lg:w-auto primary-btn font-medium rounded-lg text-sm px-5 py-2.5 text-center"
