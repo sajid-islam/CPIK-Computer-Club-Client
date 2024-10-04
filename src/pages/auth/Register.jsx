@@ -10,7 +10,6 @@ import useAxiosPublic from '../../hooks/useAxiosPublic';
 
 const Register = () => {
     const { createUser } = useContext(AuthContext)
-    const axiosPublic = useAxiosPublic()
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
     const axiosPublic = useAxiosPublic()
@@ -62,7 +61,7 @@ const Register = () => {
             <section className="">
                 <div className="flex flex-col items-center mt-10 px-6 py-8 mx-auto md:h-screen lg:py-0">
                     <a href="#" className="flex items-center mb-6 text-2xl font-semibold text-gray-900">
-                        <img className="w-10 h-10 mr-2 rounded-full" src="https://i.postimg.cc/50H1ZSQ5/Blue-White-Modern-Technology-Logo.png" alt="logo" />
+                        <img className="w-10 h-10 mr-2 rounded-full" src="https://i.ibb.co.com/7Gxtn93/club-profile.png" alt="logo" />
                         CPIK Computer Club
                     </a>
                     <div className="bg-white rounded-lg shadow border md:mt-0 md:w-2/4 xl:p-0">
