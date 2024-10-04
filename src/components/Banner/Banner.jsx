@@ -14,7 +14,7 @@ const Banner = () => {
                 <div className="flex-1 order-1 md:order-2">
                     <img
                         className="rounded-2xl"
-                        src="https://i.ibb.co.com/SfQvDmX/Blue-Modern-Business-Facebook-Cover.png" alt="banner.png" />
+                        src="https://i.ibb.co.com/0BDQyYt/Blue-Modern-Business-Facebook-Cover-1.png" alt="banner.png" />
                 </div>
             </section>
         </>
