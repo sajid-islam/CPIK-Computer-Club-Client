@@ -36,7 +36,7 @@ const Navbar = () => {
                             {navLinks}
                         </ul>
                     </div>
-                    <Link to="/" className="btn btn-ghost p-0 md:px-2 text-xl font-Protest-Guerrilla font-normal">CPIK Computer Club</Link>
+                    <Link to="/" className="btn btn-ghost p-0 md:px-2 md:text-xl font-Protest-Guerrilla font-normal">CPIK Computer Club</Link>
                 </div>
                 <div className="navbar-center hidden lg:flex">
                     <ul className="flex gap-5 px-1">
@@ -46,7 +46,13 @@ const Navbar = () => {
                 <div className="navbar-end">
                     {
                         user ?
-                            <UserMenu /> :
+                            <div className="flex items-center gap-3">
+                                <Link
+                                    className="px-2 md:px-4 md:py-1 text-sm md:text-[18px] rounded-full text-white bg-gradient-to-l to-[#029edc] from-[#14305d] hover:cursor-pointer ">
+                                    Join Club
+                                </Link>
+                                <UserMenu />
+                            </div> :
                             <Link to="/signIn" className="primary-btn py-1 px-3 rounded-md hover:cursor-pointer">Sign In</Link>
                     }
                 </div>
