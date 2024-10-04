@@ -14,7 +14,19 @@ const ClubJoiningForm = () => {
     } = useForm()
 
     const onSubmit = (data) => {
-        console.log(data)
+        const studentData = {
+            department: data.department,
+            semester: data.semester,
+            boardRoll: data.boardRoll,
+            phone: phone,
+            bloodGroup: data.bloodGroup,
+            birthday: data.birthday,
+            currentAddress: data.currentAddress,
+            permanentAddress: data.permanentAddress,
+            facebookLink: data.facebookLink,
+            accessRequests: data.role
+        }
+        console.log(studentData);
     }
 
     return (
@@ -32,7 +44,7 @@ const ClubJoiningForm = () => {
                         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-6" action="#">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                                 <div>
-                                    <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Department<span className="text-red-500">*</span>
+                                    <label htmlFor="department" className="block mb-2 text-sm font-medium text-gray-900">Department<span className="text-red-500">*</span>
                                     </label>
 
                                     <select
@@ -51,7 +63,7 @@ const ClubJoiningForm = () => {
                                     {errors.department && <span className="mt-2 ml-2 text-xs text-red-600">{errors.department.message}</span>}
                                 </div>
                                 <div>
-                                    <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Semester<span className="text-red-500">*</span>
+                                    <label htmlFor="semester" className="block mb-2 text-sm font-medium text-gray-900">Semester<span className="text-red-500">*</span>
                                     </label>
 
                                     <select
@@ -109,22 +121,12 @@ const ClubJoiningForm = () => {
                                             defaultCountry="BD"
                                             value={phone}
                                             onChange={setPhone}
-                                            {...register("phone", {
-                                                required: "Phone number is required",
-                                                minLength: {
-                                                    value: 11,
-                                                    message: "Phone number must be 11 digits"
-                                                }, maxLength: {
-                                                    value: 16,
-                                                    message: "Phone number max be 14 digits"
-                                                }
-                                            })}
                                         />
 
 
                                     </div>
 
-                                    {errors.phone && <span className="mt-2 ml-2 text-xs text-red-600">{errors.phone.message}</span>}
+                                    {!phone && <span className="mt-2 ml-2 text-xs text-red-600">Phone number is required</span>}
 
                                 </div>
                                 <div>
@@ -132,7 +134,7 @@ const ClubJoiningForm = () => {
                                     <div >
                                         <select
                                             {...register("bloodGroup", { required: "Please select your blood group" })}
-                                            name="semester"
+                                            name="bloodGroup"
                                             defaultValue=""
                                             className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5">
                                             <option value="" disabled>Select Your Blood Group</option>
@@ -207,29 +209,49 @@ const ClubJoiningForm = () => {
                                     {errors.permanentAddress && <span className="mt-2 ml-2 text-xs text-red-600">{errors.permanentAddress.message}</span>}
 
                                 </div>
+                                <div>
+                                    <label htmlFor="role" className="block mb-2 text-sm font-medium text-gray-900">
+                                        Role <span className="text-red-500">*</span> </label>
+                                    <div >
+                                        <select
+                                            {...register("role", { required: "Please select your role" })}
+                                            name="role"
+                                            defaultValue=""
+                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5">
+                                            <option value="" disabled>Select Your Role</option>
+                                            <option value="member">Member</option>
+                                            <option value="committee">Committee</option>
+                                            <option value="mentor">Mentor</option>
+                                        </select>
 
-                            </div>
-                            <div>
-                                <label htmlFor="facebookLink" className="block mb-2 text-sm font-medium text-gray-900">Facebook Link</label>
-                                <div >
-                                    <input
-                                        type="text"
-                                        name="facebookLink"
-                                        placeholder="Enter your facebook link"
-                                        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                                        {...register("facebookLink", {
-                                            pattern: {
-                                                value: /^(https?:\/\/)?(www\.)?facebook.com\/[a-zA-Z0-9(.?)?]/,
-                                                message: "Please enter a valid Facebook URL",
-                                            },
-                                        })}
-                                    />
+                                    </div>
+
+                                    {errors.role && <span className="mt-2 ml-2 text-xs text-red-600">{errors.role.message}</span>}
 
                                 </div>
+                                <div>
+                                    <label htmlFor="facebookLink" className="block mb-2 text-sm font-medium text-gray-900">Facebook Link</label>
+                                    <div >
+                                        <input
+                                            type="text"
+                                            name="facebookLink"
+                                            placeholder="Enter your facebook link"
+                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                            {...register("facebookLink", {
+                                                pattern: {
+                                                    value: /^(https?:\/\/)?(www\.)?facebook.com\/[a-zA-Z0-9(.?)?]/,
+                                                    message: "Please enter a valid Facebook URL",
+                                                },
+                                            })}
+                                        />
 
-                                {errors.facebookLink && <span className="mt-2 ml-2 text-xs text-red-600">{errors.facebookLink.message}</span>}
+                                    </div>
 
+                                    {errors.facebookLink && <span className="mt-2 ml-2 text-xs text-red-600">{errors.facebookLink.message}</span>}
+
+                                </div>
                             </div>
+
                             <button
                                 type="submit"
                                 className="w-full lg:w-auto primary-btn font-medium rounded-lg text-sm px-5 py-2.5 text-center"
@@ -239,8 +261,8 @@ const ClubJoiningForm = () => {
                         </form>
                     </div>
                 </div>
-            </div>
-        </div>
+            </div >
+        </div >
     );
 };
 
