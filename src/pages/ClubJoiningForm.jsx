@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 import PhoneInput from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
 
 
 const ClubJoiningForm = () => {
     const [phone, setPhone] = useState()
-    console.log(phone);
     const {
         register,
         handleSubmit,
@@ -14,6 +14,9 @@ const ClubJoiningForm = () => {
     } = useForm()
 
     const onSubmit = (data) => {
+        if (phone === undefined || phone.length < 10 || phone.length > 14) {
+            return toast.error("Invalid Phone Number")
+        }
         const studentData = {
             department: data.department,
             semester: data.semester,
@@ -125,8 +128,6 @@ const ClubJoiningForm = () => {
 
 
                                     </div>
-
-                                    {!phone && <span className="mt-2 ml-2 text-xs text-red-600">Phone number is required</span>}
 
                                 </div>
                                 <div>
