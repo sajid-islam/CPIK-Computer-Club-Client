@@ -9,10 +9,10 @@ const CoursesSection = () => {
             <div className="w-full bg-[#effaff] border-[#def3ff] border-2 rounded-lg mt-10 py-10 px-5 lg:px-20 flex flex-col lg:flex-row justify-between items-center gap-10">
                 <div className="lg:w-2/3">
                     <h4 className="text-xl font-semibold text-[#00a8e8]">Front-End Development </h4>
-                    <h2 className="responsive-title font-bold mt-4">Beginner-Friendly Course by <span className="text-[#00a8e8]">Sinor Brothers </span>at an Affordable Price</h2>
+                    <h2 className="responsive-title font-bold mt-4">Beginner-Friendly Course by <span className="text-[#00a8e8]">Senior Brothers </span>at an Affordable Price</h2>
                 </div>
                 <div className="w-full lg:w-auto">
-                    <Link to="/courseDetails/66e8072d29ec73df57a59d3f" className="btn secondary-btn w-full lg:w-auto ">Uncover the Course</Link>
+                    <Link to="/courseDetails/66fd1bf97cf96a06e0a2a9de" className="btn secondary-btn w-full lg:w-auto ">Uncover the Course</Link>
                 </div>
             </div>
             <div className="flex justify-center mt-10 ">
