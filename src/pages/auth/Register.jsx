@@ -58,18 +58,19 @@ const Register = () => {
     };
     return (
         <div>
-            <section className="">
-                <div className="flex flex-col items-center mt-10 px-6 py-8 mx-auto md:h-screen lg:py-0">
-                    <a href="#" className="flex items-center mb-6 text-2xl font-semibold text-gray-900">
+            <section className="bg-[url('https://i.postimg.cc/sfpJWSWS/wallhaven-3z2med-1600x900.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
+                <div className="flex flex-col items-center justify-center  py-8 mx-auto  lg:py-0">
+                    <a href="#" className="flex items-center mb-6 text-2xl font-semibold text-white">
                         <img className="w-10 h-10 mr-2 rounded-full" src="https://i.ibb.co.com/7Gxtn93/club-profile.png" alt="logo" />
                         CPIK Computer Club
                     </a>
-                    <div className="bg-white rounded-lg shadow border md:mt-0 md:w-2/4 xl:p-0">
+                    <div className="bg-opacity-15 backdrop-blur-sm text-white rounded-lg shadow border border-gray-400/35 md:mt-0 md:w-2/4 xl:p-0">
                         <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                             <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                                 Welcome 🎉!
                             </h1>
-                            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-6" action="#">
+                            <form onSubmit={handleSubmit(onSubmit)} 
+                            className="space-y-4 md:space-y-6 " >
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                                     <div>
                                         <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Your Name <span className="text-red-500">*</span> </label>
@@ -77,7 +78,7 @@ const Register = () => {
                                             type="text"
                                             name="name"
                                             id="name"
-                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                            className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                             placeholder="Jhon Doe"
                                             {...register("name", { required: true })}
                                         />
@@ -89,7 +90,7 @@ const Register = () => {
                                             type="email"
                                             name="email"
                                             id="email"
-                                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                            className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                             placeholder="name@company.com"
                                             {...register("email", { required: true })}
                                         />
@@ -104,7 +105,7 @@ const Register = () => {
                                                 name="password"
                                                 id="password"
                                                 placeholder="••••••••"
-                                                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                                className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                                 {...register("password", { required: true })}
                                             />
                                             <div
@@ -124,7 +125,7 @@ const Register = () => {
                                                 name="confirmPassword"
                                                 id="confirm-password"
                                                 placeholder="••••••••"
-                                                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                                className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                                 {...register("confirmPassword", { required: true })}
 
                                             />
@@ -139,11 +140,11 @@ const Register = () => {
                                 </div>
                                 <button
                                     type="submit"
-                                    className="w-full lg:w-auto primary-btn font-medium rounded-lg text-sm px-5 py-2.5 text-center"
+                                    className="w-full lg:w-auto bg-white text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center"
                                 >
                                     Create an account
                                 </button>
-                                <p className="text-sm font-light text-gray-500">
+                                <p className="text-sm font-light ">
                                     Already have an account? <Link to="/signIn" className="font-medium text-primary-600 hover:underline">Login here</Link>
                                 </p>
                             </form>
@@ -153,7 +154,7 @@ const Register = () => {
                             <div className="flex flex-col lg:flex-row gap-5">
                                 <a
                                     href="#"
-                                    className="flex items-center justify-center mt-4 text-gray-600 transition-colors duration-300 transform border rounded-lg hover:bg-gray-50 w-full"
+                                    className="flex items-center justify-center mt-4 border-gray-400/30 transition-colors duration-300 transform border rounded-lg hover:bg-transparent w-full"
                                 >
                                     <div className="px-4 py-2">
                                         <svg className="w-6 h-6" viewBox="0 0 40 40">
@@ -182,7 +183,7 @@ const Register = () => {
                                 </a>
                                 <a
                                     href="#"
-                                    className="flex items-center justify-center mt-4 text-gray-600 transition-colors duration-300 transform border rounded-lg hover:bg-gray-50 w-full"
+                                    className="flex items-center justify-center mt-4 border-gray-400/30 transition-colors duration-300 transform border rounded-lg hover:bg-transparent w-full"
                                 >
                                     <div className="px-4 py-2">
                                         <svg className='w-6 h-6' xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">

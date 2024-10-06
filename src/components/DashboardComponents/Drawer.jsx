@@ -12,9 +12,9 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
 
             <div className="drawer-side scroll-hide">
                 <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"></label>
-                <div className={`border-r-2 border-[#00a8e8] min-h-full w-72 ${showDashboard ? "lg:w-72" : "lg:w-0"} p-4`}>
+                <div className={`min-h-full w-72 ${showDashboard ? "lg:w-72" : "lg:w-0"} p-4 bg-[#f6f6f6] shadow-lg `}>
                     {/* Sidebar content here */}
-                    <div className='flex gap-5 border-b-2 pb-5'>
+                    <div className='flex gap-5 border-b-2 pb-5 '>
                         <img src="https://i.ibb.co.com/7Gxtn93/club-profile.png" className="rounded-lg w-16 h-16" alt="" />
                         <div>
                             <h1 className='text-2xl font-bold tracking-[0.5em]'>CPIK</h1>
@@ -26,9 +26,9 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                             <MdDashboard size={22} />
                             Dashboard
                         </NavLink></li>
-                        <li><NavLink to={"/dashboard"} >
+                        <li><NavLink to={"/studentsList"} >
                             <MdGroups size={22} />
-                            Total Student
+                            Students List
                         </NavLink></li>
 
                     </ul>

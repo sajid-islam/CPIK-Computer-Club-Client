@@ -14,3 +14,7 @@
 .dashboardNavLinks li a:hover{
     color: #00a8e8;
 }
+.dashboardNavLinks li a.active{
+    color: #00a8e8;
+    font-weight:600 ;
+}

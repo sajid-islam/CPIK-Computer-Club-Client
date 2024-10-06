@@ -33,8 +33,8 @@ const SignIn = () => {
             })
     }
     return (
-        <div className='mt-10'>
-            <div className="flex items-center w-full max-w-sm mx-auto overflow-hidden bg-white rounded-lg shadow-lg lg:max-w-4xl">
+        <div className='flex justify-center items-center h-screen'>
+            <div className="flex items-center border w-full max-w-sm mx-auto overflow-hidden bg-white rounded-lg shadow-lg lg:max-w-4xl">
                 <div
                     className="hidden p-10 lg:block lg:w-1/2"
 
