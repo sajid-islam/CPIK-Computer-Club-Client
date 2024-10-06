@@ -26,7 +26,9 @@ const UserMenu = () => {
                         Profile
                     </Link>
                 </li>
-                <li><a>Settings</a></li>
+                <li>
+                    <Link to="/dashboard">Dashboard</Link>
+                    </li>
                 <li>
                     <a
                         onClick={logOut}
