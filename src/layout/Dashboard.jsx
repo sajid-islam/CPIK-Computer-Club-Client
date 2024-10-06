@@ -9,7 +9,7 @@ const Dashboard = () => {
     return (
         <div className="lg:flex gap-5">
 
-            <aside className={`${!showDashboard ? "lg:w-72" : "lg:w-0"}`}>
+            <aside className={`${showDashboard ? "lg:w-72" : "lg:w-0"}`}>
                 <Drawer setShowDashboard={setShowDashboard} showDashboard={showDashboard} />
             </aside>
             <main className="flex-1">

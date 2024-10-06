@@ -1,5 +1,7 @@
 import UserMenu from "../UserMenu/UserMenu";
 import PropTypes from 'prop-types'
+import { BsBoxArrowLeft } from "react-icons/bs";
+import { Link } from "react-router-dom";
 const DashboardNavbar = ({ setShowDashboard, showDashboard }) => {
     return (
         <div className="navbar">
@@ -21,7 +23,8 @@ const DashboardNavbar = ({ setShowDashboard, showDashboard }) => {
                     </label>
                 </div>
             </div>
-            <div className="navbar-end">
+            <div className="navbar-end flex gap-5">
+                <Link to="/" className="hover:text-[#00a8e8] transition duration-300"><BsBoxArrowLeft size={25} /></Link>
                 <UserMenu />
             </div>
         </div>

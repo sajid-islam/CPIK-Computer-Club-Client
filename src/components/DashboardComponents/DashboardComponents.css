@@ -5,3 +5,12 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
+.dashboardNavLinks li a{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+}
+.dashboardNavLinks li a:hover{
+    color: #00a8e8;
+}
