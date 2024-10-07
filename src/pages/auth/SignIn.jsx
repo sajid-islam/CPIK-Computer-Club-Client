@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import sideImg from '../../assets/images/undraw_my_app_re_gxtj.svg'
 import { useForm } from 'react-hook-form';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../context/AuthProvider';
 import toast from 'react-hot-toast';
 import { IoMdEye } from "react-icons/io";
@@ -13,6 +13,7 @@ const SignIn = () => {
     const navigate = useNavigate()
     const { state } = useLocation()
     const [showPassword, setShowPassword] = useState(false)
+    const [loading, setLoading] = useState(false)
 
     const {
         register,
@@ -31,8 +32,15 @@ const SignIn = () => {
             .catch(err => {
                 console.error(err)
                 toast.error(err.message)
+                setLoading(false)
             })
     }
+    useEffect(() => {
+        if (errors.password || errors.email) {
+            setLoading(false)
+        }
+
+    }, [errors])
     if (user) {
         return navigate("/")
     }
@@ -170,9 +178,16 @@ const SignIn = () => {
                         </div>
 
                         <div className="mt-6">
-                            <button type='submit' className="w-full px-6 py-3 text-sm font-medium tracking-wide capitalize transition-colors duration-300 transform bg-white text-black rounded-lg focus:outline-none focus:ring focus:ring-gray-300 focus:ring-opacity-50">
-                                Sign In
+
+                            <button onClick={() => setLoading(true)} type="submit" className="w-full px-6 py-3 text-sm font-medium tracking-wide capitalize transition-colors duration-300 transform bg-white text-black rounded-lg focus:outline-none focus:ring focus:ring-gray-300 focus:ring-opacity-50">
+                                {
+                                    loading ? 
+                                    <div className='flex justify-center items-center gap-2'> <span className="loading loading-spinner text-neutral w-4"></span>Loading</div> :
+                                     "Sign In"
+                                }
                             </button>
+
+
                         </div>
                     </form>
 

@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import { useContext, useState, } from "react";
+import { useContext, useEffect, useState, } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import toast from "react-hot-toast";
 import { deleteUser, updateProfile } from "firebase/auth";
@@ -13,11 +13,18 @@ const Register = () => {
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
     const axiosPublic = useAxiosPublic()
+    const [loading, setLoading] = useState(false)
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm()
+
+    useEffect(() => {
+        if (errors.confirmPassword || errors.password || errors.email || errors.name) {
+            setLoading(false)
+        }
+    }, [errors])
     const onSubmit = async (data) => {
 
         if (data.password === data.confirmPassword) {
@@ -42,6 +49,7 @@ const Register = () => {
                                 toast.error("Registration Failed, Try Again")
                                 console.error(err)
                                 deleteUser(result.user)
+                                setLoading(false)
                             })
 
                     }
@@ -49,6 +57,7 @@ const Register = () => {
                 .catch(err => {
                     console.error(err)
                     toast.error(err.message)
+                    setLoading(false)
                 })
         } else {
             toast.error("Confirm password not matched!")
@@ -69,8 +78,8 @@ const Register = () => {
                             <h1 className="text-xl font-bold leading-tight tracking-tight text-white md:text-2xl">
                                 Welcome 🎉!
                             </h1>
-                            <form onSubmit={handleSubmit(onSubmit)} 
-                            className="space-y-4 md:space-y-6 " >
+                            <form onSubmit={handleSubmit(onSubmit)}
+                                className="space-y-4 md:space-y-6 " >
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                                     <div>
                                         <label htmlFor="email" className="block mb-2 text-sm font-medium text-white">Your Name <span className="text-red-500">*</span> </label>
@@ -139,10 +148,16 @@ const Register = () => {
                                     </div>
                                 </div>
                                 <button
+                                onClick={() => setLoading(true)}
                                     type="submit"
                                     className="w-full lg:w-auto bg-white text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center"
                                 >
-                                    Create an account
+                                    {
+                                        loading ?
+                                            <div className='flex justify-center items-center gap-2'> <span className="loading loading-spinner text-neutral w-4"></span>Loading</div> :
+                                            "Create an account"
+                                    }
+
                                 </button>
                                 <p className="text-sm font-light ">
                                     Already have an account? <Link to="/signIn" className="font-medium text-primary-600 hover:underline">Login here</Link>
