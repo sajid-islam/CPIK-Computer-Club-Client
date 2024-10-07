@@ -14,6 +14,8 @@ import Profile from "../pages/Profile";
 import PrivateRoute from "./PrivateRoute";
 import Webcam from "../pages/Webcam";
 import ClubJoiningForm from "../pages/ClubJoiningForm";
+import Dashboard from "../layout/Dashboard";
+import DashboardHome from "../pages/Dashboard/DashboardHome";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -59,6 +61,16 @@ const router = createBrowserRouter([
             {
                 path: "/clubJoiningForm",
                 element: <PrivateRoute> <ClubJoiningForm /> </PrivateRoute>
+            }
+        ],
+    },
+    {
+        path: "/dashboard",
+        element: <Dashboard />,
+        children: [
+            {
+                path: "/dashboard",
+                element: <DashboardHome />
             }
         ]
     }

@@ -9,6 +9,7 @@ import { IoMdEyeOff } from "react-icons/io";
 
 const SignIn = () => {
     const { logIn } = useContext(AuthContext)
+    const { user } = useContext(AuthContext)
     const navigate = useNavigate()
     const { state } = useLocation()
     const [showPassword, setShowPassword] = useState(false)
@@ -32,9 +33,12 @@ const SignIn = () => {
                 toast.error(err.message)
             })
     }
+    if (user) {
+        return navigate("/")
+    }
     return (
-        <div className='mt-10'>
-            <div className="flex items-center w-full max-w-sm mx-auto overflow-hidden bg-white rounded-lg shadow-lg lg:max-w-4xl">
+        <div className="flex justify-center items-center bg-[url('https://i.ibb.co.com/rsBqjVJ/sign-In-backround.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
+            <div className="flex items-center border border-gray-400/35 w-full max-w-sm mx-auto overflow-hidden backdrop-blur-sm bg-opacity-30 rounded-lg shadow-lg lg:max-w-4xl">
                 <div
                     className="hidden p-10 lg:block lg:w-1/2"
 
@@ -51,13 +55,13 @@ const SignIn = () => {
                         />
                     </div>
 
-                    <p className="mt-3 text-xl text-center text-gray-600">
+                    <p className="mt-3 text-xl text-center text-white">
                         Welcome back!
                     </p>
 
                     <a
                         href="#"
-                        className="flex items-center justify-center mt-4 text-gray-600 transition-colors duration-300 transform border rounded-lg hover:bg-gray-50"
+                        className="flex items-center justify-center mt-4 border-gray-400/30 text-white transition-colors duration-300 transform border rounded-lg "
                     >
                         <div className="px-4 py-2">
                             <svg className="w-6 h-6" viewBox="0 0 40 40">
@@ -86,7 +90,7 @@ const SignIn = () => {
                     </a>
                     <a
                         href="#"
-                        className="flex items-center justify-center mt-4 text-gray-600 transition-colors duration-300 transform border rounded-lg hover:bg-gray-50"
+                        className="flex items-center justify-center mt-4 border-gray-400/30 text-white transition-colors duration-300 transform border rounded-lg "
                     >
                         <div className="px-4 py-2">
                             <svg className='w-6 h-6' xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">
@@ -104,7 +108,7 @@ const SignIn = () => {
 
                         <a
                             href="#"
-                            className="text-xs text-center text-gray-500 uppercase hover:underline"
+                            className="text-xs text-center text-white uppercase hover:underline"
                         >
                             or login with email
                         </a>
@@ -115,14 +119,15 @@ const SignIn = () => {
 
                         <div className="mt-4">
                             <label
-                                className="block mb-2 text-sm font-medium text-gray-600"
+                                className="block mb-2 text-sm font-medium text-white"
                                 htmlFor="LoggingEmailAddress"
                             >
                                 Email Address
                             </label>
                             <input
                                 id="LoggingEmailAddress"
-                                className="block w-full px-4 py-2 text-gray-700 bg-white border rounded-lg focus:border-blue-400 focus:ring-opacity-40 focus:outline-none focus:ring focus:ring-blue-300"
+                                className="block w-full px-4 py-2 text-white bg-transparent border rounded-lg focus:border-blue-400 focus:ring-opacity-40 focus:outline-none focus:ring focus:ring-blue-300"
+                                placeholder='example@.com'
                                 type="email"
                                 name='email'
                                 {...register("email", { required: true })}
@@ -133,14 +138,14 @@ const SignIn = () => {
                         <div className="mt-4">
                             <div className="flex justify-between">
                                 <label
-                                    className="block mb-2 text-sm font-medium text-gray-600"
+                                    className="block mb-2 text-sm font-medium text-white"
                                     htmlFor="loggingPassword"
                                 >
                                     Password
                                 </label>
                                 <a
                                     href="#"
-                                    className="text-xs text-gray-500 hover:underline"
+                                    className="text-xs text-white hover:underline"
                                 >
                                     Forget Password?
                                 </a>
@@ -149,7 +154,8 @@ const SignIn = () => {
 
                                 <input
                                     id="loggingPassword"
-                                    className="block w-full px-4 py-2 text-gray-700 bg-white border rounded-lg focus:border-blue-400 focus:ring-opacity-40 focus:outline-none focus:ring focus:ring-blue-300"
+                                    className="block w-full px-4 py-2 text-white bg-transparent border rounded-lg focus:border-blue-400 focus:ring-opacity-40 focus:outline-none focus:ring focus:ring-blue-300"
+                                    placeholder="••••••••"
                                     type={showPassword ? "text" : "password"}
                                     name='password'
                                     {...register("password", { required: true })}
@@ -157,14 +163,14 @@ const SignIn = () => {
                                 />
                                 <div
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute top-1/4 right-3 hover:cursor-pointer">{showPassword ? <IoMdEyeOff size={20} /> : <IoMdEye size={20} />}
+                                    className="absolute top-1/4 text-white right-3 hover:cursor-pointer">{showPassword ? <IoMdEyeOff size={20} /> : <IoMdEye size={20} />}
                                 </div>
                             </div>
                             {errors.password && <span className='text-xs ml-2 mt-2 text-red-600'>This filed is required.</span>}
                         </div>
 
                         <div className="mt-6">
-                            <button type='submit' className="w-full px-6 py-3 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-gray-800 rounded-lg hover:bg-gray-700 focus:outline-none focus:ring focus:ring-gray-300 focus:ring-opacity-50">
+                            <button type='submit' className="w-full px-6 py-3 text-sm font-medium tracking-wide capitalize transition-colors duration-300 transform bg-white text-black rounded-lg focus:outline-none focus:ring focus:ring-gray-300 focus:ring-opacity-50">
                                 Sign In
                             </button>
                         </div>
@@ -172,7 +178,7 @@ const SignIn = () => {
 
                     <div className="text-center mt-4">
 
-                        <p className="text-sm font-light text-gray-500">
+                        <p className="text-sm font-light text-white">
                             {"Don't have an account? "}<Link to="/register" className="font-medium text-primary-600 hover:underline">Register Here</Link>
                         </p>
 
