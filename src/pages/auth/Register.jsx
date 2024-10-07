@@ -58,7 +58,7 @@ const Register = () => {
     };
     return (
         <div>
-            <section className="bg-[url('https://i.postimg.cc/sfpJWSWS/wallhaven-3z2med-1600x900.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
+            <section className="bg-[url('https://i.postimg.cc/XqLkgVGd/webtheme.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
                 <div className="flex flex-col items-center justify-center  py-8 mx-auto  lg:py-0">
                     <a href="#" className="flex items-center mb-6 text-2xl font-semibold text-white">
                         <img className="w-10 h-10 mr-2 rounded-full" src="https://i.ibb.co.com/7Gxtn93/club-profile.png" alt="logo" />
@@ -66,31 +66,31 @@ const Register = () => {
                     </a>
                     <div className="bg-opacity-15 backdrop-blur-sm text-white rounded-lg shadow border border-gray-400/35 md:mt-0 md:w-2/4 xl:p-0">
                         <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-                            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
+                            <h1 className="text-xl font-bold leading-tight tracking-tight text-white md:text-2xl">
                                 Welcome 🎉!
                             </h1>
                             <form onSubmit={handleSubmit(onSubmit)} 
                             className="space-y-4 md:space-y-6 " >
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                                     <div>
-                                        <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Your Name <span className="text-red-500">*</span> </label>
+                                        <label htmlFor="email" className="block mb-2 text-sm font-medium text-white">Your Name <span className="text-red-500">*</span> </label>
                                         <input
                                             type="text"
                                             name="name"
                                             id="name"
-                                            className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                            className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-35  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                             placeholder="Jhon Doe"
                                             {...register("name", { required: true })}
                                         />
                                         {errors.email && <span className="mt-2 ml-2 text-xs text-red-600">Email is required</span>}
                                     </div>
                                     <div>
-                                        <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900">Your email <span className="text-red-500">*</span> </label>
+                                        <label htmlFor="email" className="block mb-2 text-sm font-medium text-white">Your email <span className="text-red-500">*</span> </label>
                                         <input
                                             type="email"
                                             name="email"
                                             id="email"
-                                            className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                            className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-35  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                             placeholder="name@company.com"
                                             {...register("email", { required: true })}
                                         />
@@ -98,14 +98,14 @@ const Register = () => {
                                     </div>
 
                                     <div>
-                                        <label htmlFor="password" className="block mb-2 text-sm font-medium text-gray-900">Password <span className="text-red-500">*</span> </label>
+                                        <label htmlFor="password" className="block mb-2 text-sm font-medium text-white">Password <span className="text-red-500">*</span> </label>
                                         <div className="relative">
                                             <input
                                                 type={showPassword ? "text" : "password"}
                                                 name="password"
                                                 id="password"
                                                 placeholder="••••••••"
-                                                className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                                className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-35  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                                 {...register("password", { required: true })}
                                             />
                                             <div
@@ -118,14 +118,14 @@ const Register = () => {
 
                                     </div>
                                     <div>
-                                        <label htmlFor="confirm-password" className="block mb-2 text-sm font-medium text-gray-900">Confirm password <span className="text-red-500">*</span> </label>
+                                        <label htmlFor="confirm-password" className="block mb-2 text-sm font-medium text-white">Confirm password <span className="text-red-500">*</span> </label>
                                         <div className="relative">
                                             <input
                                                 type={showPassword ? "text" : "password"}
                                                 name="confirmPassword"
                                                 id="confirm-password"
                                                 placeholder="••••••••"
-                                                className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-80  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                                                className="bg-transparent border border-gray-300  placeholder-white placeholder-opacity-35  text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
                                                 {...register("confirmPassword", { required: true })}
 
                                             />
