@@ -27,7 +27,7 @@ const UserMenu = () => {
                     </Link>
                 </li>
                 <li>
-                    {/* <Link to="/dashboard">Dashboard</Link> */}
+                    <Link to="/dashboard">Dashboard</Link>
                     </li>
                 <li>
                     <a
