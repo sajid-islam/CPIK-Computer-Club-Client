@@ -1,22 +1,32 @@
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import { IoIosLogOut } from "react-icons/io";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 const UserMenu = () => {
-    const { user, logOut } = useContext(AuthContext)
+    const { user, logOut } = useContext(AuthContext);
     return (
         <div className="dropdown dropdown-end">
-            <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+            <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost btn-circle avatar"
+            >
                 <div className="w-10 rounded-full">
                     <img
                         alt="Tailwind CSS Navbar component"
-                        src={user.photoURL ? user.photoURL : "https://i.postimg.cc/7LrfQXdQ/user.png"} />
+                        src={
+                            user.photoURL
+                                ? user.photoURL
+                                : "https://i.postimg.cc/7LrfQXdQ/user.png"
+                        }
+                    />
                 </div>
             </div>
             <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+            >
                 <div className="text-center py-3 border-b-2">
                     <p>{user.displayName}</p>
                     <p>{user.email}</p>
@@ -28,11 +38,12 @@ const UserMenu = () => {
                 </li>
                 <li>
                     <Link to="/dashboard">Dashboard</Link>
-                    </li>
+                </li>
                 <li>
                     <a
                         onClick={logOut}
-                        className="text-red-500 flex justify-between">
+                        className="text-red-500 flex justify-between"
+                    >
                         Logout
                         <IoIosLogOut />
                     </a>
