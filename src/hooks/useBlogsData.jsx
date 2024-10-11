@@ -10,7 +10,6 @@ const useBlogsData = () => {
             return res.data
         }
     })
-
     return { blogs, isPending }
 
 };
