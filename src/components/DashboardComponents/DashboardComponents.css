@@ -1,20 +1,20 @@
-.scroll-hide::-webkit-scrollbar{
+.scroll-hide::-webkit-scrollbar {
     display: none;
 }
-.scroll-hide{
+.scroll-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
-.dashboardNavLinks li a{
+.dashboardNavLinks li a {
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 20px;
 }
-.dashboardNavLinks li a:hover{
+.dashboardNavLinks li a:hover {
     color: #00a8e8;
 }
-.dashboardNavLinks li a.active{
+.dashboardNavLinks li a.active {
     color: #00a8e8;
-    font-weight:600 ;
+    font-weight: 600;
 }

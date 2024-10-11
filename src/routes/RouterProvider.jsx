@@ -1,6 +1,4 @@
-import {
-    createBrowserRouter,
-} from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import Root from "../layout/Root";
 import Home from "../pages/Home";
 import ErrorPage from "../pages/ErrorPage";
@@ -24,44 +22,59 @@ const router = createBrowserRouter([
         children: [
             {
                 path: "/",
-                element: <Home />
+                element: <Home />,
             },
             {
                 path: "/courses",
-                element: <Courses />
+                element: <Courses />,
             },
             {
                 path: "/courseDetails/:id",
-                element: <CourseDetails />
+                element: <CourseDetails />,
             },
             {
                 path: "/blog",
-                element: <Blog />
+                element: <Blog />,
             },
             {
                 path: "/blog/:id",
-                element: <BlogDescription />
+                element: <BlogDescription />,
             },
             {
                 path: "/signIn",
-                element: <SignIn />
+                element: <SignIn />,
             },
             {
                 path: "/register",
-                element: <Register />
+                element: <Register />,
             },
             {
                 path: "/profile",
-                element: <PrivateRoute> <Profile /> </PrivateRoute>
+                element: (
+                    <PrivateRoute>
+                        {" "}
+                        <Profile />{" "}
+                    </PrivateRoute>
+                ),
             },
             {
                 path: "/webcam",
-                element: <PrivateRoute> <Webcam /> </PrivateRoute>
+                element: (
+                    <PrivateRoute>
+                        {" "}
+                        <Webcam />{" "}
+                    </PrivateRoute>
+                ),
             },
             {
                 path: "/clubJoiningForm",
-                element: <PrivateRoute> <ClubJoiningForm /> </PrivateRoute>
-            }
+                element: (
+                    <PrivateRoute>
+                        {" "}
+                        <ClubJoiningForm />{" "}
+                    </PrivateRoute>
+                ),
+            },
         ],
     },
     {
@@ -70,10 +83,10 @@ const router = createBrowserRouter([
         children: [
             {
                 path: "/dashboard",
-                element: <DashboardHome />
-            }
-        ]
-    }
-])
+                element: <DashboardHome />,
+            },
+        ],
+    },
+]);
 
-export default router
+export default router;
