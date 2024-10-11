@@ -88,10 +88,12 @@ const Register = () => {
                             <h1 className="text-xl font-bold leading-tight tracking-tight text-white md:text-2xl">
                                 Welcome 🎉!
                             </h1>
+
                             <form
                                 onSubmit={handleSubmit(onSubmit)}
                                 className="space-y-4 md:space-y-6 "
                             >
+
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                                     <div>
                                         <label
