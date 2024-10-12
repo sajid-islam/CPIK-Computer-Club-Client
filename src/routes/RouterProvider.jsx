@@ -16,6 +16,7 @@ import Dashboard from "../layout/Dashboard";
 import DashboardHome from "../pages/Dashboard/DashboardHome";
 import JoinRequests from "../pages/Dashboard/JoinRequests";
 import AddNewBlog from "../components/BlogSection/AddNewBlog";
+import NormalUserRoute from "./NormalUserRoute";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -58,8 +59,7 @@ const router = createBrowserRouter([
                 path: "/profile",
                 element: (
                     <PrivateRoute>
-                        {" "}
-                        <Profile />{" "}
+                        <Profile />
                     </PrivateRoute>
                 ),
             },
@@ -67,8 +67,7 @@ const router = createBrowserRouter([
                 path: "/webcam",
                 element: (
                     <PrivateRoute>
-                        {" "}
-                        <Webcam />{" "}
+                        <Webcam />
                     </PrivateRoute>
                 ),
             },
@@ -76,8 +75,9 @@ const router = createBrowserRouter([
                 path: "/clubJoiningForm",
                 element: (
                     <PrivateRoute>
-                        {" "}
-                        <ClubJoiningForm />{" "}
+                        <NormalUserRoute>
+                            <ClubJoiningForm />
+                        </NormalUserRoute>
                     </PrivateRoute>
                 ),
             },
