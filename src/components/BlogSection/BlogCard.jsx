@@ -1,11 +1,11 @@
 import { HiOutlineDotsVertical } from "react-icons/hi";
 import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
+import { IoBookmarkOutline } from "react-icons/io5";
+import { FaRegEdit } from "react-icons/fa";
+import { MdDeleteForever } from "react-icons/md";
 
 const BlogCard = ({ blog }) => {
-
-  
-
   return (
     <div className="">
       <div className="rounded-md shadow-md sm:w-full dark:bg-gray-50 dark:text-gray-800 transition duration-300 ease-in transform hover:-translate-y-1 hover:shadow-lg flex flex-col">
@@ -27,9 +27,40 @@ const BlogCard = ({ blog }) => {
           </div>
           {/* Options */}
           <div>
-            <button title="Open options" type="button">
-              <HiOutlineDotsVertical className="w-5 h-5" />
-            </button>
+            <details className="dropdown">
+              <summary className="btn btn-ghost btn-circle">
+                <HiOutlineDotsVertical className="w-5 h-5" />
+              </summary>
+              <ul className="menu dropdown-content bg-base-100 rounded-box z-[1] mt-1 w-16 p- shadow">
+                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg">
+                  <p>
+                    <IoBookmarkOutline className="w-5 h-6" />
+                  </p>
+                  {/* Tooltip */}
+                  <span className="absolute right-full ml-2 whitespace-nowrap bg-gray-700 text-white text-sm px-2 py-1 rounded hidden group-hover:block">
+                    Bookmark
+                  </span>
+                </li>
+                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg">
+                  <p>
+                    <FaRegEdit className="w-5 h-6" />
+                  </p>
+                  {/* Tooltip */}
+                  <span className="absolute right-full ml-2 whitespace-nowrap bg-gray-700 text-white text-sm px-2 py-1 rounded hidden group-hover:block">
+                    Edit Blog
+                  </span>
+                </li>
+                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg">
+                  <p>
+                    <MdDeleteForever className="w-5 h-6" />
+                  </p>
+                  {/* Tooltip */}
+                  <span className="absolute right-full ml-2 whitespace-nowrap bg-gray-700 text-white text-sm px-2 py-1 rounded hidden group-hover:block">
+                    Delete
+                  </span>
+                </li>
+              </ul>
+            </details>
           </div>
         </div>
         <Link to={`/blog/${blog.id}`}>
