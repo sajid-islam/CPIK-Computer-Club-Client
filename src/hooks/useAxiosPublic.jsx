@@ -2,7 +2,7 @@ import axios from "axios";
 
 const axiosPublic = axios.create({
 
-    baseURL:"https://cpik-cm-club-server.vercel.app",
+    // baseURL:"https://cpik-cm-club-server.vercel.app",
 
     // withCredentials: true
 });
