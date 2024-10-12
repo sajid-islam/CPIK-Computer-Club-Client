@@ -2,12 +2,29 @@ import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaCircleArrowLeft } from "react-icons/fa6";
+import {
+    FaRegComment,
+    FaShare,
+    FaFacebook,
+    FaLinkedin,
+    FaInstagram,
+    FaCopy,
+} from "react-icons/fa";
+import Swal from "sweetalert2";
+import { BiLike } from "react-icons/bi";
+import { IoBookmarkOutline, IoClose } from "react-icons/io5";
+
 
 const BlogDescription = () => {
     const { id } = useParams();
     const [blog, setBlog] = useState(null);
     const [error, setError] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
+
+    // States for like and share
+    const [showSharePopup, setShowSharePopup] = useState(false);
+    const [likeCount, setLikeCount] = useState(0);
+    const [liked, setLiked] = useState(false);
 
     useEffect(() => {
         const fetchBlog = async () => {
@@ -37,6 +54,49 @@ const BlogDescription = () => {
     if (error) {
         return <div>{error}</div>;
     }
+
+
+
+
+
+
+
+
+
+
+
+    const toggleSharePopup = () => {
+        setShowSharePopup(!showSharePopup);
+    };
+
+
+    const handleLike = () => {
+        setLiked(!liked);
+        setLikeCount((prevCount) => (liked ? prevCount - 1 : prevCount + 1));
+    };
+
+    const handleShare = (platform) => {
+        Swal.fire({
+            icon: "success",
+            title: `Shared on ${platform}!`,
+            showConfirmButton: false,
+            timer: 1500,
+        });
+    };
+
+    const handleCopyLink = () => {
+        // navigator.clipboard.writeText(`https://yourblogsite.com/blog/${blog.id}`);
+        navigator.clipboard.writeText(
+            `https://i.postimg.cc/TP6X32bj/Capture-JPG-8e70fe9f4a44c6c7560200597072c785.jpg`
+        );
+        Swal.fire({
+            icon: "success",
+            title: "Link copied!",
+            showConfirmButton: false,
+            timer: 1500,
+        });
+    };
+
 
     return (
         <div className="p-5 md:px-10 lg:px-28">
@@ -84,6 +144,55 @@ const BlogDescription = () => {
                             {blog.long_description}
                         </p>
                     </div>
+
+                    {/* like, share, comment */}
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                            {/* Like Button */}
+                            <div className="relative">
+                                <button
+                                    type="button"
+                                    title="Like post"
+                                    onClick={handleLike}
+                                    className={`flex items-center justify-center p- rounded-full transition-colors duration-300 ${
+                                        liked ? "bg-rose-500 text-white" : ""
+                                    }`}
+                                >
+                                    <BiLike className=" w-5 h-6" />
+                                </button>
+                                {likeCount > 0 && (
+                                    <span className="absolute -top-2 -right-2  text-black text-xs rounded-full px- py-0.5">
+                                        {likeCount}
+                                    </span>
+                                )}
+                            </div>
+                            <Link to={`/blog/${blog.id}#comment`}>
+                                <button
+                                    type="button"
+                                    id="comment"
+                                    title="Add a comment"
+                                    className="flex items-center justify-center hover:text-sky-500"
+                                >
+                                    <FaRegComment className="w-5 h-6 " />
+                                </button>
+                            </Link>
+                            <button
+                                type="button"
+                                title="Share post"
+                                onClick={toggleSharePopup}
+                                className="flex items-center justify-center hover:text-sky-500"
+                            >
+                                <FaShare className="w-5 h-6 " />
+                            </button>
+                        </div>
+                        <button
+                            type="button"
+                            title="Bookmark post"
+                            className="flex items-center justify-center"
+                        >
+                            <IoBookmarkOutline className="w-5 h-6 " />
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -117,6 +226,8 @@ const BlogDescription = () => {
                 ))}
             </div>
 
+
+            {/* Add a comment  */}
             <div className="p-4 " id="comment">
                 <h2 className="text-2xl font-bold mb-3">Add a Comment</h2>
                 <textarea
@@ -134,6 +245,61 @@ const BlogDescription = () => {
                     Submit Comment
                 </button>
             </div>
+
+
+
+
+
+
+
+
+
+
+
+            {/* Share Pop-up */}
+            {showSharePopup && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div className="relative bg-white rounded-lg p-6 shadow-lg space-y-3">
+                        {/* Close icon */}
+                        <button
+                            className="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+                            onClick={toggleSharePopup}
+                        >
+                            <IoClose className="w-6 h-6" />
+                        </button>
+
+                        <h3 className="text-lg font-semibold">
+                            Share this post
+                        </h3>
+                        <div className="flex items-center space-x-4">
+                            <button
+                                onClick={() => handleShare("Facebook")}
+                                className="px-4 py-2 bg-blue-600 text-white rounded"
+                            >
+                                <FaFacebook className="w-5 h-5" />
+                            </button>
+                            <button
+                                onClick={() => handleShare("LinkedIn")}
+                                className="px-4 py-2 bg-blue-400 text-white rounded"
+                            >
+                                <FaLinkedin />
+                            </button>
+                            <button
+                                onClick={() => handleShare("Instagram")}
+                                className="px-4 py-2 bg-pink-500 text-white rounded"
+                            >
+                                <FaInstagram />
+                            </button>
+                            <button
+                                onClick={handleCopyLink}
+                                className="px-4 py-2 bg-gray-300 rounded"
+                            >
+                                <FaCopy />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

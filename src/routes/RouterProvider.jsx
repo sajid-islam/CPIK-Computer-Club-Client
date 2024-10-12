@@ -15,6 +15,7 @@ import ClubJoiningForm from "../pages/ClubJoiningForm";
 import Dashboard from "../layout/Dashboard";
 import DashboardHome from "../pages/Dashboard/DashboardHome";
 import JoinRequests from "../pages/Dashboard/JoinRequests";
+import AddNewBlog from "../components/BlogSection/AddNewBlog";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
             {
                 path: "/blog/:id",
                 element: <BlogDescription />,
+            },
+            {
+                path: "/add-a-blog",
+                element: <AddNewBlog />,
             },
             {
                 path: "/signIn",
