@@ -10,9 +10,11 @@
     align-items: center;
     gap: 10px;
     font-size: 20px;
+    color: #737373;
+    transition: all 0.2s ease-in-out;
 }
 .dashboardNavLinks li a:hover {
-    color: #00a8e8;
+    color: white;
 }
 .dashboardNavLinks li a.active {
     color: #00a8e8;

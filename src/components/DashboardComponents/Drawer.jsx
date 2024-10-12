@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import "./DashboardComponents.css";
 import { MdDashboard } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
+import { MdPersonAddAlt1 } from "react-icons/md";
 
 const Drawer = ({ setShowDashboard, showDashboard }) => {
     return (
@@ -29,16 +30,16 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                 <div
                     className={`min-h-full w-72 ${
                         showDashboard ? "lg:w-72" : "lg:w-0"
-                    } p-4 bg-[#f6f6f6] shadow-lg `}
+                    } p-4 bg-[#000b22] shadow-lg `}
                 >
                     {/* Sidebar content here */}
                     <div className="flex gap-5 border-b-2 pb-5 ">
                         <img
                             src="https://i.ibb.co.com/7Gxtn93/club-profile.png"
-                            className="rounded-lg w-16 h-16"
+                            className="rounded-lg w-16 h-16 border-2 border-[#00a8e8]"
                             alt=""
                         />
-                        <div>
+                        <div className="text-white">
                             <h1 className="text-2xl font-bold tracking-[0.5em]">
                                 CPIK
                             </h1>
@@ -58,6 +59,12 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                             <NavLink to={"/studentsList"}>
                                 <MdGroups size={22} />
                                 Students List
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to={"/joinRequest"}>
+                                <MdPersonAddAlt1 size={22} />
+                                Join Request
                             </NavLink>
                         </li>
                     </ul>

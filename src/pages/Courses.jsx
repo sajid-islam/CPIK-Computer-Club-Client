@@ -43,7 +43,9 @@ const Courses = () => {
                     height={imageHeight}
                 />
             </header>
+
             <main className="px-5 md:px-10 lg:px-28">
+                {/* Courses Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-10">
                     {isPending ? (
                         <Loading />
