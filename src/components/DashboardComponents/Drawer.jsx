@@ -50,19 +50,19 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                     </div>
                     <ul className="mt-5 space-y-3 text-[18px] dashboardNavLinks">
                         <li>
-                            <NavLink to={"/dashboard"}>
+                            <NavLink to={"/dashboard/dashboardHome"}>
                                 <MdDashboard size={22} />
                                 Dashboard
                             </NavLink>
                         </li>
                         <li>
-                            <NavLink to={"/studentsList"}>
+                            <NavLink to={"/dashboard/studentsList"}>
                                 <MdGroups size={22} />
                                 Students List
                             </NavLink>
                         </li>
                         <li>
-                            <NavLink to={"/joinRequest"}>
+                            <NavLink to={"/dashboard/joinRequests"}>
                                 <MdPersonAddAlt1 size={22} />
                                 Join Request
                             </NavLink>
