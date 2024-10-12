@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import { FaCircleArrowLeft } from "react-icons/fa6";
 import {
@@ -12,8 +12,7 @@ import {
 } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { BiLike } from "react-icons/bi";
-import { IoBookmarkOutline, IoClose } from "react-icons/io5";
-
+import { IoClose } from "react-icons/io5";
 
 const BlogDescription = () => {
     const { id } = useParams();
@@ -25,6 +24,9 @@ const BlogDescription = () => {
     const [showSharePopup, setShowSharePopup] = useState(false);
     const [likeCount, setLikeCount] = useState(0);
     const [liked, setLiked] = useState(false);
+
+    // scroll for the comment section
+    const commentSectionRef = useRef(null);
 
     useEffect(() => {
         const fetchBlog = async () => {
@@ -55,20 +57,10 @@ const BlogDescription = () => {
         return <div>{error}</div>;
     }
 
-
-
-
-
-
-
-
-
-
-
+    // popup for share
     const toggleSharePopup = () => {
         setShowSharePopup(!showSharePopup);
     };
-
 
     const handleLike = () => {
         setLiked(!liked);
@@ -85,7 +77,6 @@ const BlogDescription = () => {
     };
 
     const handleCopyLink = () => {
-        // navigator.clipboard.writeText(`https://yourblogsite.com/blog/${blog.id}`);
         navigator.clipboard.writeText(
             `https://i.postimg.cc/TP6X32bj/Capture-JPG-8e70fe9f4a44c6c7560200597072c785.jpg`
         );
@@ -97,6 +88,10 @@ const BlogDescription = () => {
         });
     };
 
+    // Function to scroll to comment section
+    const scrollToCommentSection = () => {
+        commentSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    };
 
     return (
         <div className="p-5 md:px-10 lg:px-28">
@@ -146,8 +141,8 @@ const BlogDescription = () => {
                     </div>
 
                     {/* like, share, comment */}
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-3">
+                    <div className="flex items-center justify-between ">
+                        <div className="flex items-center gap-5 mt-3">
                             {/* Like Button */}
                             <div className="relative">
                                 <button
@@ -158,7 +153,7 @@ const BlogDescription = () => {
                                         liked ? "bg-rose-500 text-white" : ""
                                     }`}
                                 >
-                                    <BiLike className=" w-5 h-6" />
+                                    <BiLike className=" w-7 h-7" />
                                 </button>
                                 {likeCount > 0 && (
                                     <span className="absolute -top-2 -right-2  text-black text-xs rounded-full px- py-0.5">
@@ -166,40 +161,36 @@ const BlogDescription = () => {
                                     </span>
                                 )}
                             </div>
-                            <Link to={`/blog/${blog.id}#comment`}>
-                                <button
-                                    type="button"
-                                    id="comment"
-                                    title="Add a comment"
-                                    className="flex items-center justify-center hover:text-sky-500"
-                                >
-                                    <FaRegComment className="w-5 h-6 " />
-                                </button>
-                            </Link>
+                            {/* Comment Button */}
+                            <button
+                                type="button"
+                                id="comment"
+                                title="Add a comment"
+                                className="flex items-center justify-center hover:text-sky-500"
+                                onClick={scrollToCommentSection}
+                            >
+                                <FaRegComment className="w-7 h-7" />
+                            </button>
                             <button
                                 type="button"
                                 title="Share post"
                                 onClick={toggleSharePopup}
                                 className="flex items-center justify-center hover:text-sky-500"
                             >
-                                <FaShare className="w-5 h-6 " />
+                                <FaShare className="w-7 h-7 " />
                             </button>
                         </div>
-                        <button
-                            type="button"
-                            title="Bookmark post"
-                            className="flex items-center justify-center"
-                        >
-                            <IoBookmarkOutline className="w-5 h-6 " />
-                        </button>
                     </div>
                 </div>
             </div>
 
             <hr className="my-4 border-gray-200 dark:border-gray-700" />
 
-            {/* Comments */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Comments Section */}
+            <div
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+                ref={commentSectionRef}
+            >
                 {blog.comments.map((comment) => (
                     <div key={comment.comment_id} className="bg-white">
                         <div className="flex space-x-3">
@@ -226,16 +217,15 @@ const BlogDescription = () => {
                 ))}
             </div>
 
-
-            {/* Add a comment  */}
-            <div className="p-4 " id="comment">
+            {/* Add a comment */}
+            <div className="p-4">
                 <h2 className="text-2xl font-bold mb-3">Add a Comment</h2>
                 <textarea
                     id="comment"
                     name="comment"
                     rows="4"
                     placeholder="Enter your comment here..."
-                    className="w-full md:w-2/3 lg:w-1/3 h-20 p-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-600"
+                    className="w-full md:w-2/3 lg:w-1/3 h-20 p-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500  dark:text-gray-200 dark:border-gray-600"
                 ></textarea>
                 <br />
                 <button
@@ -245,16 +235,6 @@ const BlogDescription = () => {
                     Submit Comment
                 </button>
             </div>
-
-
-
-
-
-
-
-
-
-
 
             {/* Share Pop-up */}
             {showSharePopup && (

@@ -50,9 +50,9 @@ const BlogCard = ({ blog }) => {
                     Edit Blog
                   </span>
                 </li>
-                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg">
+                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg ">
                   <p>
-                    <MdDeleteForever className="w-5 h-6" />
+                    <MdDeleteForever className="w-5 h-6 " />
                   </p>
                   {/* Tooltip */}
                   <span className="absolute right-full ml-2 whitespace-nowrap bg-gray-700 text-white text-sm px-2 py-1 rounded hidden group-hover:block">

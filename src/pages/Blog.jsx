@@ -16,7 +16,7 @@ const Blog = () => {
   }
 
   return (
-    <div className="bg-gray-100 py-10">
+    <div className="py-10">
       <div className="w-full text-center mb-12 ">
         <h1 className="text-5xl font-extrabold text-gray-800 mt-2">
           Our Blogs
