@@ -1,7 +1,7 @@
 import { useState } from "react";
 import DashboardNavbar from "../components/DashboardComponents/DashboardNavbar";
 import Drawer from "../components/DashboardComponents/Drawer";
-import DashboardHome from "../pages/Dashboard/DashboardHome";
+import { Outlet } from "react-router-dom";
 
 const Dashboard = () => {
     const [showDashboard, setShowDashboard] = useState(
@@ -16,12 +16,12 @@ const Dashboard = () => {
                     showDashboard={showDashboard}
                 />
             </aside>
-            <main className="flex-1">
+            <main className="flex-1 px-5">
                 <DashboardNavbar
                     setShowDashboard={setShowDashboard}
                     showDashboard={showDashboard}
                 />
-                <DashboardHome />
+                <Outlet/>
             </main>
         </div>
     );

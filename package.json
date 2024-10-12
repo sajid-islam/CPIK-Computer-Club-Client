@@ -12,6 +12,7 @@
   "dependencies": {
     "@rooks/use-window-size": "^4.11.2",
     "@tanstack/react-query": "^5.56.2",
+    "@tanstack/react-table": "^8.20.5",
     "axios": "^1.7.7",
     "firebase": "^10.13.1",
     "lottie-react": "^2.4.0",

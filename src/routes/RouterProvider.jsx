@@ -14,6 +14,7 @@ import Webcam from "../pages/Webcam";
 import ClubJoiningForm from "../pages/ClubJoiningForm";
 import Dashboard from "../layout/Dashboard";
 import DashboardHome from "../pages/Dashboard/DashboardHome";
+import JoinRequests from "../pages/Dashboard/JoinRequests";
 import AddNewBlog from "../components/BlogSection/AddNewBlog";
 const router = createBrowserRouter([
     {
@@ -83,12 +84,16 @@ const router = createBrowserRouter([
         ],
     },
     {
-        path: "/dashboard",
+        path: "dashboard",
         element: <Dashboard />,
         children: [
             {
-                path: "/dashboard",
+                path: "dashboardHome",
                 element: <DashboardHome />,
+            },
+            {
+                path: "joinRequests",
+                element: <JoinRequests />,
             },
         ],
     },
