@@ -1,13 +1,30 @@
+import { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { AuthContext } from "../../context/AuthProvider";
 
 const AddNewBlog = () => {
+  const { user } = useContext(AuthContext);
+  // console.log('user........',user);
+
+  // eslint-disable-next-line no-unused-vars
+  const { email, displayName, photoURL } = user;
+  
 
   // React Hook Form
   const { register, handleSubmit } = useForm();
-  
+
   const onSubmit = (data) => {
-    alert("Form Submitted");
-    console.log(data);
+    const blog = {
+      userName: user.displayName,
+      email: user.email,
+      userImage: user.photoURL,
+      date: data.date,
+      category: data.category,
+      title: data.heading,
+      description: data.longDescription,
+      image: data.coverImage,
+    };
+    console.log(blog);
   };
 
   return (
@@ -16,44 +33,6 @@ const AddNewBlog = () => {
         <h2 className="text-4xl font-bold mb-6 text-center">Add a New Blog</h2>
 
         <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="grid gap-5 grid-cols-1 sm:grid-cols-2">
-            {/* User Image */}
-            <div className="mb-4">
-              <label
-                htmlFor="userImage"
-                className="block text-sm font-medium text-gray-700"
-              >
-                User Image
-              </label>
-              <input
-                type="file"
-                id="userImage"
-                className="mt-1 block w-full text-sm text-gray-500 border rounded-md p-2"
-                accept="image/*"
-                required
-                {...register("userImage")}
-              />
-            </div>
-
-            {/* Cover Image */}
-            <div className="mb-4">
-              <label
-                htmlFor="coverImage"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Blog Cover Image
-              </label>
-              <input
-                type="file"
-                id="coverImage"
-                className="mt-1 block w-full text-sm text-gray-500 border rounded-md p-2"
-                accept="image/*"
-                required
-                {...register("coverImage")}
-              />
-            </div>
-          </div>
-
           <div className="grid gap-5 grid-cols-1 sm:grid-cols-2">
             {/* User Name */}
             <div className="mb-4">
@@ -67,8 +46,7 @@ const AddNewBlog = () => {
                 type="text"
                 id="userName"
                 className="mt-1 block w-full text-sm border rounded-md p-3"
-                placeholder="Enter your name"
-                required
+                placeholder={displayName}
                 {...register("userName")}
               />
             </div>
@@ -84,8 +62,7 @@ const AddNewBlog = () => {
                 type="email"
                 id="email"
                 className="mt-1 block w-full text-sm border rounded-md p-3"
-                placeholder="Enter your email"
-                required
+                placeholder={email}
                 {...register("email")}
               />
             </div>
@@ -167,6 +144,26 @@ const AddNewBlog = () => {
               required
               {...register("longDescription")}
             ></textarea>
+          </div>
+
+          <div className="grid gap-5 grid-cols-1 sm:grid-cols-2">
+            {/* Cover Image */}
+            <div className="mb-4">
+              <label
+                htmlFor="coverImage"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Blog Cover Image
+              </label>
+              <input
+                type="file"
+                id="coverImage"
+                className="mt-1 block w-full text-sm text-gray-500 border rounded-md p-2"
+                accept="image/*"
+                required
+                {...register("coverImage")}
+              />
+            </div>
           </div>
 
           {/* Button */}
