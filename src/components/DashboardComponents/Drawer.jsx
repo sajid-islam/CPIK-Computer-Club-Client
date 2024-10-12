@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import "./DashboardComponents.css";
 import { MdDashboard } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
+import { MdPersonAddAlt1 } from "react-icons/md";
 
 const Drawer = ({ setShowDashboard, showDashboard }) => {
     return (
@@ -58,6 +59,12 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                             <NavLink to={"/studentsList"}>
                                 <MdGroups size={22} />
                                 Students List
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to={"/joinRequest"}>
+                                <MdPersonAddAlt1 size={22} />
+                                Join Request
                             </NavLink>
                         </li>
                     </ul>
