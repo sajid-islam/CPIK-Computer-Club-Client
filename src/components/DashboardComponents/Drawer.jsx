@@ -5,8 +5,10 @@ import "./DashboardComponents.css";
 import { MdDashboard } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
 import { MdPersonAddAlt1 } from "react-icons/md";
+import useUserRole from "../../hooks/useUserRole";
 
 const Drawer = ({ setShowDashboard, showDashboard }) => {
+    const { userRole } = useUserRole();
     return (
         <div
             className={`drawer lg:drawer-open transition-all duration-300 ease-in-out transform ${
@@ -49,24 +51,28 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                         </div>
                     </div>
                     <ul className="mt-5 space-y-3 text-[18px] dashboardNavLinks">
-                        <li>
-                            <NavLink to={"/dashboard/dashboardHome"}>
-                                <MdDashboard size={22} />
-                                Dashboard
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to={"/dashboard/studentsList"}>
-                                <MdGroups size={22} />
-                                Students List
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to={"/dashboard/joinRequests"}>
-                                <MdPersonAddAlt1 size={22} />
-                                Join Request
-                            </NavLink>
-                        </li>
+                        {userRole.role === "admin" && (
+                            <>
+                                <li>
+                                    <NavLink to={"/dashboard/dashboardHome"}>
+                                        <MdDashboard size={22} />
+                                        Dashboard
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to={"/dashboard/studentsList"}>
+                                        <MdGroups size={22} />
+                                        Students List
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to={"/dashboard/joinRequests"}>
+                                        <MdPersonAddAlt1 size={22} />
+                                        Join Request
+                                    </NavLink>
+                                </li>
+                            </>
+                        )}
                     </ul>
                 </div>
             </div>
