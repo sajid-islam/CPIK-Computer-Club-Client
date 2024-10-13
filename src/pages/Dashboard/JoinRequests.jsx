@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import useAxiosPublic from "../../hooks/useAxiosPublic";
 import {
     createColumnHelper,
     flexRender,
@@ -10,17 +9,45 @@ import { useMemo } from "react";
 
 import { FaFacebook } from "react-icons/fa";
 import Loading from "../../components/Loading/Loading";
+import useAxiosPrivate from "../../hooks/useAxiosPrivate";
+import Swal from 'sweetalert2'
+
 
 const JoinRequests = () => {
-    const axios = useAxiosPublic();
-    const { data: clubJoinRequests = [], isPending } = useQuery({
+    const axiosPrivate = useAxiosPrivate();
+    const { data: clubJoinRequests = [], isPending ,refetch} = useQuery({
         queryKey: ["joinRequests"],
         queryFn: async () => {
-            const res = await axios.get("/users/joinRequests");
+            const res = await axiosPrivate.get("/users/joinRequests");
             return res.data;
         },
     });
-    console.log("members", clubJoinRequests);
+
+    const handleAcceptRequest = (id,name) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "Accept " + name + " as a member!",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: `Yes, Accept !`,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axiosPrivate.put(`/users/acceptRequest/${id}`).then((res) => {
+                    if (res.data.modifiedCount > 0) {
+                        Swal.fire(
+                            "Accepted!",
+                            "You have accepted " + name + " as a member.",
+                            "success"
+                        );
+                        refetch();
+                    }
+                })
+            }
+        });
+        console.log(id);
+    };
 
     const columnHelper = createColumnHelper();
     const columns = [
@@ -86,7 +113,10 @@ const JoinRequests = () => {
         columnHelper.display({
             cell: ({ row }) => (
                 <div>
-                    <button className="btn btn-xs border border-green-500 hover:border-green-500 bg-green-100 hover:bg-green-200">
+                    <button
+                        onClick={() => handleAcceptRequest(row.original._id,row.original.name)}
+                        className="btn btn-xs border border-green-500 hover:border-green-500 bg-green-100 hover:bg-green-200"
+                    >
                         Accept
                     </button>
                 </div>
