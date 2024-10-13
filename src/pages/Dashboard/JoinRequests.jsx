@@ -9,6 +9,7 @@ import {
 import { useMemo } from "react";
 
 import { FaFacebook } from "react-icons/fa";
+import Loading from "../../components/Loading/Loading";
 
 const JoinRequests = () => {
     const axios = useAxiosPublic();
@@ -46,7 +47,7 @@ const JoinRequests = () => {
             header: "Email",
         }),
         columnHelper.accessor("phone", {
-            cell: (info) => "+"+info.getValue(),
+            cell: (info) => "+" + info.getValue(),
             header: "Phone",
         }),
         columnHelper.accessor("boardRoll", {
@@ -69,13 +70,38 @@ const JoinRequests = () => {
             cell: ({ row }) => (
                 <div className="flex gap-2 items-center justify-center">
                     {row.original.socialLinks.map((link) => (
-                        <a key={link._id} href={link.facebook} className="text-blue-500" target="_blank">
+                        <a
+                            key={link._id}
+                            href={link.facebook}
+                            className="text-blue-500"
+                            target="_blank"
+                        >
                             <FaFacebook size={20} />
                         </a>
                     ))}
                 </div>
             ),
             header: "Social Links",
+        }),
+        columnHelper.display({
+            cell: ({ row }) => (
+                <div>
+                    <button className="btn btn-xs border border-green-500 hover:border-green-500 bg-green-100 hover:bg-green-200">
+                        Accept
+                    </button>
+                </div>
+            ),
+            header: "Action",
+        }),
+        columnHelper.display({
+            cell: ({ row }) => (
+                <div>
+                    <button className="btn btn-xs border border-red-500 hover:border-red-500 bg-red-100 hover:bg-red-200">
+                        Reject
+                    </button>
+                </div>
+            ),
+            header: "Action",
         }),
     ];
 
@@ -86,8 +112,13 @@ const JoinRequests = () => {
         columns,
         getCoreRowModel: getCoreRowModel(),
     });
+
+    if (isPending) {
+        return <Loading />;
+    }
+
     return (
-        <div>
+        <div className="z-10 overflow-x-auto">
             <table className="table">
                 <thead>
                     {table.getHeaderGroups().map((headerGroup, idx) => (
