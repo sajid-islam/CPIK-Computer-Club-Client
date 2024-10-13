@@ -49,6 +49,32 @@ const JoinRequests = () => {
         console.log(id);
     };
 
+    const handleRejectRequest = (id,name) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "Reject " + name + " as a member!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: `Yes, Reject !`,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axiosPrivate.put(`/users/rejectRequest/${id}`).then((res) => {
+                    if (res.data.modifiedCount > 0) {
+                        Swal.fire(
+                            "Rejected!",
+                            "You have rejected " + name + " as a member.",
+                            "success"
+                        );
+                        refetch();
+                    }
+                })
+            }
+        });
+        console.log(id);
+    };
+
     const columnHelper = createColumnHelper();
     const columns = [
         columnHelper.accessor("#", {
@@ -59,7 +85,7 @@ const JoinRequests = () => {
             cell: (info) => (
                 <img
                     src={info.getValue()}
-                    className="w-10 h-10 rounded-full"
+                    className="w-8 h-8 rounded-full"
                     alt="userImage"
                 />
             ),
@@ -126,7 +152,7 @@ const JoinRequests = () => {
         columnHelper.display({
             cell: ({ row }) => (
                 <div>
-                    <button className="btn btn-xs border border-red-500 hover:border-red-500 bg-red-100 hover:bg-red-200">
+                    <button onClick={() => handleRejectRequest(row.original._id,row.original.name)} className="btn btn-xs border border-red-500 hover:border-red-500 bg-red-100 hover:bg-red-200">
                         Reject
                     </button>
                 </div>
