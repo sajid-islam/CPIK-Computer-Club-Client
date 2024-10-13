@@ -60,9 +60,9 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                                     </NavLink>
                                 </li>
                                 <li>
-                                    <NavLink to={"/dashboard/studentsList"}>
+                                    <NavLink to={"/dashboard/membersList"}>
                                         <MdGroups size={22} />
-                                        Students List
+                                        Members List
                                     </NavLink>
                                 </li>
                                 <li>
