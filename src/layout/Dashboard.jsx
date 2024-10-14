@@ -3,10 +3,11 @@ import DashboardNavbar from "../components/DashboardComponents/DashboardNavbar";
 import Drawer from "../components/DashboardComponents/Drawer";
 import { Outlet } from "react-router-dom";
 import "../pages/Dashboard/Dashboard.css";
+import { Toaster } from "react-hot-toast";
 
 const Dashboard = () => {
     const [showDashboard, setShowDashboard] = useState(
-        window.innerWidth >= 1024 ? false : false
+        window.innerWidth >= 1024 ? true : false
     );
     console.log(showDashboard);
     return (
@@ -30,6 +31,7 @@ const Dashboard = () => {
                     <Outlet />
                 </div>
             </main>
+            <Toaster />
         </div>
     );
 };
