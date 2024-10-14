@@ -9,6 +9,8 @@ import Loading from "../../components/Loading/Loading";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import { useQuery } from "@tanstack/react-query";
 import { FaFacebook } from "react-icons/fa";
+import { MdBloodtype } from "react-icons/md";
+import "./Dashboard.css";
 
 const MembersList = () => {
     const axiosPrivate = useAxiosPrivate();
@@ -60,6 +62,59 @@ const MembersList = () => {
             cell: (info) => info.getValue(),
             header: "Semester",
         }),
+        columnHelper.accessor("role", {
+            cell: (info) => info.getValue(),
+            header: "Role",
+        }),
+        columnHelper.accessor("birthday", {
+            cell: (info) => new Date(info.getValue()).toDateString(),
+            header: "Birthday",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("bloodGroup", {
+            cell: (info) => (
+                <div className="text-red-500 flex justify-center items-center gap-1">
+                    <MdBloodtype size={20} />
+                    <span className="font-semibold">{info.getValue()}</span>
+                </div>
+            ),
+            header: "Blood Group",
+        }),
         columnHelper.display({
             cell: ({ row }) => (
                 <div className="flex gap-2 items-center justify-center">
@@ -92,38 +147,43 @@ const MembersList = () => {
     }
 
     return (
-        <div className="z-10 overflow-x-auto">
+        <div className="z-10 w-full">
             {membersList.length > 0 ? (
-                <table className="table">
-                    <thead>
-                        {table.getHeaderGroups().map((headerGroup, idx) => (
-                            <tr key={idx}>
-                                {headerGroup.headers.map((header, idx) => (
-                                    <th key={idx}>
-                                        {flexRender(
-                                            header.column.columnDef.header,
-                                            header.getContext()
-                                        )}
-                                    </th>
-                                ))}
-                            </tr>
-                        ))}
-                    </thead>
-                    <tbody>
-                        {table.getRowModel().rows.map((row, idx) => (
-                            <tr key={idx}>
-                                {row.getVisibleCells().map((cell, idx) => (
-                                    <td key={idx}>
-                                        {flexRender(
-                                            cell.column.columnDef.cell,
-                                            cell.getContext()
-                                        )}
-                                    </td>
-                                ))}
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                <div className="overflow-x-auto">
+                    <table className="table">
+                        <thead>
+                            {table.getHeaderGroups().map((headerGroup, idx) => (
+                                <tr key={idx}>
+                                    {headerGroup.headers.map((header, idx) => (
+                                        <th
+                                            key={idx}
+                                            className="px-4 py-2 text-left"
+                                        >
+                                            {flexRender(
+                                                header.column.columnDef.header,
+                                                header.getContext()
+                                            )}
+                                        </th>
+                                    ))}
+                                </tr>
+                            ))}
+                        </thead>
+                        <tbody>
+                            {table.getRowModel().rows.map((row, idx) => (
+                                <tr key={idx}>
+                                    {row.getVisibleCells().map((cell, idx) => (
+                                        <td key={idx} className="px-4 py-2">
+                                            {flexRender(
+                                                cell.column.columnDef.cell,
+                                                cell.getContext()
+                                            )}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             ) : (
                 <h1 className="text-3xl font-bold text-center">
                     No Members Found
