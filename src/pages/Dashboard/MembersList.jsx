@@ -11,16 +11,34 @@ import { useQuery } from "@tanstack/react-query";
 import { FaFacebook } from "react-icons/fa";
 import { MdBloodtype } from "react-icons/md";
 import "./Dashboard.css";
+import { FaUserEdit } from "react-icons/fa";
+import useUserRole from "../../hooks/useUserRole";
+import { toast } from "react-hot-toast";
 
 const MembersList = () => {
     const axiosPrivate = useAxiosPrivate();
-    const { data: membersList = [], isPending } = useQuery({
+    const { data: membersList = [], isPending, refetch } = useQuery({
         queryKey: ["membersList"],
         queryFn: async () => {
             const res = await axiosPrivate.get("/users/membersList");
             return res.data;
         },
     });
+
+    const handleUpdateRole = (e) => {
+        e.preventDefault();
+        const role = e.target.role.value;
+        const id = e.target.id.value;
+        axiosPrivate.put(`/users/updateRole/${id}`,{role})
+        .then((res) => {
+            console.log(res.data);
+            if (res.data.modifiedCount > 0) {
+                document.getElementById(`my_modal_${id}`).close();
+                toast.success("Role updated successfully");
+                refetch();
+            }
+        });
+    };
 
     const columnHelper = createColumnHelper();
     const columns = [
@@ -62,49 +80,70 @@ const MembersList = () => {
             cell: (info) => info.getValue(),
             header: "Semester",
         }),
-        columnHelper.accessor("role", {
-            cell: (info) => info.getValue(),
+        columnHelper.display({
+            cell: ({ row }) => (
+                <div>
+                    <div
+                        onClick={() =>
+                            document
+                                .getElementById(`my_modal_${row.original._id}`)
+                                .showModal()
+                        }
+                        className="flex justify-center items-center gap-2 primary-btn hover:cursor-pointer py-1 px-2 rounded"
+                    >
+                        <span className="">
+                            {row.original.role.charAt(0).toUpperCase() +
+                                row.original.role.slice(1)}
+                        </span>
+                        <FaUserEdit size={20} />
+                    </div>
+                    <dialog
+                        id={`my_modal_${row.original._id}`}
+                        className="modal"
+                    >
+                        <div className="modal-box space-y-4">
+                            <form method="dialog">
+                                {/* if there is a button in form, it will close the modal */}
+                                <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
+                                    ✕
+                                </button>
+                            </form>
+                            <h3 className="font-bold text-lg">
+                                Edit {row.original.name + "'s"} Role
+                            </h3>
+                            <form onSubmit={handleUpdateRole}>
+                                <input
+                                    name="id"
+                                    type="text"
+                                    hidden
+                                    defaultValue={row.original._id}
+                                />
+                                <select
+                                    className="select select-bordered w-full"
+                                    name="role"
+                                    id="role"
+                                    defaultValue={row.original.role}
+                                >
+                                    <option value="president">President</option>
+                                    <option value="member">Member</option>
+                                    <option value="mentor">Mentor</option>
+                                </select>
+                                <button
+                                    type="submit"
+                                    className="btn mt-5 secondary-btn w-full"
+                                >
+                                    Update
+                                </button>
+                            </form>
+                        </div>
+                    </dialog>
+                </div>
+            ),
             header: "Role",
         }),
         columnHelper.accessor("birthday", {
             cell: (info) => new Date(info.getValue()).toDateString(),
             header: "Birthday",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
-        }),
-        columnHelper.accessor("currentAddress", {
-            cell: (info) => info.getValue(),
-            header: "C_Address",
         }),
         columnHelper.accessor("bloodGroup", {
             cell: (info) => (
@@ -131,6 +170,22 @@ const MembersList = () => {
                 </div>
             ),
             header: "Social Links",
+        }),
+        columnHelper.accessor("currentAddress", {
+            cell: (info) => info.getValue(),
+            header: "C_Address",
+        }),
+        columnHelper.accessor("permanentAddress", {
+            cell: (info) => info.getValue(),
+            header: "P_Address",
+        }),
+        columnHelper.display({
+            cell: ({ row }) => (
+                <div>
+                    <button className="btn btn-xs btn-error">Remove</button>
+                </div>
+            ),
+            header: "Action",
         }),
     ];
 
