@@ -12,12 +12,16 @@ import { FaFacebook } from "react-icons/fa";
 import { MdBloodtype } from "react-icons/md";
 import "./Dashboard.css";
 import { FaUserEdit } from "react-icons/fa";
-import useUserRole from "../../hooks/useUserRole";
 import { toast } from "react-hot-toast";
+import Swal from "sweetalert2";
 
 const MembersList = () => {
     const axiosPrivate = useAxiosPrivate();
-    const { data: membersList = [], isPending, refetch } = useQuery({
+    const {
+        data: membersList = [],
+        isPending,
+        refetch,
+    } = useQuery({
         queryKey: ["membersList"],
         queryFn: async () => {
             const res = await axiosPrivate.get("/users/membersList");
@@ -29,13 +33,34 @@ const MembersList = () => {
         e.preventDefault();
         const role = e.target.role.value;
         const id = e.target.id.value;
-        axiosPrivate.put(`/users/updateRole/${id}`,{role})
-        .then((res) => {
+        axiosPrivate.put(`/users/updateRole/${id}`, { role }).then((res) => {
             console.log(res.data);
             if (res.data.modifiedCount > 0) {
                 document.getElementById(`my_modal_${id}`).close();
                 toast.success("Role updated successfully");
                 refetch();
+            }
+        });
+    };
+
+    const handleRemoveMember = (id, name) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: `Are your sure you want to remove ${name} ?`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, Remove!",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axiosPrivate.delete(`/users/removeMember/${id}`).then((res) => {
+                    console.log(res.data);
+                    if (res.data.modifiedCount > 0) {
+                        toast.success("Member removed successfully");
+                        refetch();
+                    }
+                });
             }
         });
     };
@@ -182,7 +207,12 @@ const MembersList = () => {
         columnHelper.display({
             cell: ({ row }) => (
                 <div>
-                    <button className="btn btn-xs btn-error">Remove</button>
+                    <button
+                        onClick={() => handleRemoveMember(row.original._id, row.original.name)}
+                        className="btn btn-xs btn-error text-white"
+                    >
+                        Remove
+                    </button>
                 </div>
             ),
             header: "Action",
