@@ -2,10 +2,11 @@ import { useState } from "react";
 import DashboardNavbar from "../components/DashboardComponents/DashboardNavbar";
 import Drawer from "../components/DashboardComponents/Drawer";
 import { Outlet } from "react-router-dom";
+import "../pages/Dashboard/Dashboard.css";
 
 const Dashboard = () => {
     const [showDashboard, setShowDashboard] = useState(
-        window.innerWidth >= 1024 ? true : false
+        window.innerWidth >= 1024 ? false : false
     );
     console.log(showDashboard);
     return (
@@ -21,7 +22,13 @@ const Dashboard = () => {
                     setShowDashboard={setShowDashboard}
                     showDashboard={showDashboard}
                 />
-                <Outlet/>
+                <div
+                    className={`${
+                        showDashboard ? "outlet-container" : "lg:w-[95vw]"
+                    }`}
+                >
+                    <Outlet />
+                </div>
             </main>
         </div>
     );
