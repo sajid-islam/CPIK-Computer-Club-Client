@@ -14,11 +14,13 @@ import {
 } from "firebase/auth";
 import { toast } from "react-hot-toast";
 import { Link } from "react-router-dom";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
 
 const Profile = () => {
     const { user, logOut } = useContext(AuthContext);
     const [userProfile, setUserProfile] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const axiosPrivate = useAxiosPrivate();
 
     const handleImageUpdateOption = () => {
         document.getElementById("my_modal_2").showModal();
@@ -62,8 +64,22 @@ const Profile = () => {
                             updateProfile(user, {
                                 photoURL: res.data.data.display_url,
                             });
+                            axiosPrivate
+                                .put(
+                                    `/users/updateImage/${
+                                        user.email
+                                    }?image=${encodeURIComponent(
+                                        res.data.data.display_url
+                                    )}`
+                                )
+                                .then((res) => {
+                                    if (res.data.matchedCount > 0) {
+                                        toast.success(
+                                            "Image Updated Successfully"
+                                        );
+                                    }
+                                });
                             setUserProfile(res.data.data.display_url);
-                            toast.success("Image Updated Successfully");
                         }
                     })
                     .catch((err) => {

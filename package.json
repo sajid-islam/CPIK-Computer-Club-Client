@@ -12,6 +12,7 @@
   "dependencies": {
     "@rooks/use-window-size": "^4.11.2",
     "@tanstack/react-query": "^5.56.2",
+    "@tanstack/react-table": "^8.20.5",
     "axios": "^1.7.7",
     "firebase": "^10.13.1",
     "lottie-react": "^2.4.0",
@@ -20,12 +21,13 @@
     "react-hook-form": "^7.53.0",
     "react-hot-toast": "^2.4.1",
     "react-icons": "^5.3.0",
+    "react-lazyload": "^3.2.1",
     "react-loading-icons": "^1.1.0",
     "react-particle-image": "^1.0.2",
     "react-phone-number-input": "^3.4.8",
     "react-router-dom": "^6.26.2",
     "react-webcam": "^7.2.0",
-    "sweetalert2": "^11.14.1"
+    "sweetalert2": "^11.14.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",

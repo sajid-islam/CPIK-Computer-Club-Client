@@ -1,7 +1,9 @@
 import { useState } from "react";
 import DashboardNavbar from "../components/DashboardComponents/DashboardNavbar";
 import Drawer from "../components/DashboardComponents/Drawer";
-import DashboardHome from "../pages/Dashboard/DashboardHome";
+import { Outlet } from "react-router-dom";
+import "../pages/Dashboard/Dashboard.css";
+import { Toaster } from "react-hot-toast";
 
 const Dashboard = () => {
     const [showDashboard, setShowDashboard] = useState(
@@ -16,13 +18,20 @@ const Dashboard = () => {
                     showDashboard={showDashboard}
                 />
             </aside>
-            <main className="flex-1">
+            <main className="flex-1 px-5">
                 <DashboardNavbar
                     setShowDashboard={setShowDashboard}
                     showDashboard={showDashboard}
                 />
-                <DashboardHome />
+                <div
+                    className={`${
+                        showDashboard ? "outlet-container" : "lg:w-[95vw]"
+                    }`}
+                >
+                    <Outlet />
+                </div>
             </main>
+            <Toaster />
         </div>
     );
 };

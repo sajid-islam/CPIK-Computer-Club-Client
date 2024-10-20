@@ -8,6 +8,7 @@ import {
     signOut,
 } from "firebase/auth";
 import app from "../services/firebase.config";
+import useAxiosPublic from "../hooks/useAxiosPublic";
 
 export const AuthContext = createContext(null);
 
@@ -16,6 +17,7 @@ const auth = getAuth(app);
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState("");
     const [loading, setLoading] = useState(true);
+    const axiosPublic = useAxiosPublic();
 
     const createUser = (email, password) => {
         setLoading(true);
@@ -38,9 +40,22 @@ const AuthProvider = ({ children }) => {
             setUser(currentUser);
             console.log(currentUser);
             setLoading(false);
+
+            if (currentUser) {
+                axiosPublic
+                    .post("/jwt", { email: currentUser.email })
+                    .then((res) => {
+                        console.log(res.data);
+                    });
+            } else {
+                axiosPublic.delete("/jwt").then((res) => {
+                    console.log(res.data);
+                });
+            }
+
             return () => unsubscribe();
         });
-    }, []);
+    }, [axiosPublic]);
     const authInfo = {
         createUser,
         user,

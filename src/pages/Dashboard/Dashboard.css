@@ -1,0 +1,11 @@
+.outlet-container{
+    width: calc(100vw - 350px);
+
+}
+
+@media screen and (max-width: 1024px) {
+    .outlet-container{
+        width: 100%;
+    }
+    
+}

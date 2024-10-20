@@ -14,6 +14,10 @@ import Webcam from "../pages/Webcam";
 import ClubJoiningForm from "../pages/ClubJoiningForm";
 import Dashboard from "../layout/Dashboard";
 import DashboardHome from "../pages/Dashboard/DashboardHome";
+import JoinRequests from "../pages/Dashboard/JoinRequests";
+import AddNewBlog from "../components/BlogSection/AddNewBlog";
+import NormalUserRoute from "./NormalUserRoute";
+import MembersList from "../pages/Dashboard/MembersList";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -41,6 +45,10 @@ const router = createBrowserRouter([
                 element: <BlogDescription />,
             },
             {
+                path: "/add-a-blog",
+                element: <AddNewBlog />,
+            },
+            {
                 path: "/signIn",
                 element: <SignIn />,
             },
@@ -52,8 +60,7 @@ const router = createBrowserRouter([
                 path: "/profile",
                 element: (
                     <PrivateRoute>
-                        {" "}
-                        <Profile />{" "}
+                        <Profile />
                     </PrivateRoute>
                 ),
             },
@@ -61,8 +68,7 @@ const router = createBrowserRouter([
                 path: "/webcam",
                 element: (
                     <PrivateRoute>
-                        {" "}
-                        <Webcam />{" "}
+                        <Webcam />
                     </PrivateRoute>
                 ),
             },
@@ -70,20 +76,33 @@ const router = createBrowserRouter([
                 path: "/clubJoiningForm",
                 element: (
                     <PrivateRoute>
-                        {" "}
-                        <ClubJoiningForm />{" "}
+                        <NormalUserRoute>
+                            <ClubJoiningForm />
+                        </NormalUserRoute>
                     </PrivateRoute>
                 ),
             },
         ],
     },
     {
-        path: "/dashboard",
-        element: <Dashboard />,
+        path: "dashboard",
+        element: (
+            <PrivateRoute>
+                <Dashboard />
+            </PrivateRoute>
+        ),
         children: [
             {
-                path: "/dashboard",
+                path: "dashboardHome",
                 element: <DashboardHome />,
+            },
+            {
+                path: "joinRequests",
+                element: <JoinRequests />,
+            },
+            {
+                path: "membersList",
+                element: <MembersList />,
             },
         ],
     },

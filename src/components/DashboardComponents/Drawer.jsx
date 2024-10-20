@@ -4,13 +4,16 @@ import { NavLink } from "react-router-dom";
 import "./DashboardComponents.css";
 import { MdDashboard } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
+import { MdPersonAddAlt1 } from "react-icons/md";
+import useUserRole from "../../hooks/useUserRole";
 
 const Drawer = ({ setShowDashboard, showDashboard }) => {
+    const { userRole } = useUserRole();
     return (
         <div
             className={`drawer lg:drawer-open transition-all duration-300 ease-in-out transform ${
                 showDashboard ? "lg:translate-x-0" : "lg:-translate-x-full"
-            } lg:fixed lg:w-72 `}
+            }  lg:w-72 z-20`}
         >
             <input
                 id="my-drawer-2"
@@ -29,16 +32,16 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                 <div
                     className={`min-h-full w-72 ${
                         showDashboard ? "lg:w-72" : "lg:w-0"
-                    } p-4 bg-[#f6f6f6] shadow-lg `}
+                    } p-4 bg-[#000b22] shadow-lg `}
                 >
                     {/* Sidebar content here */}
                     <div className="flex gap-5 border-b-2 pb-5 ">
                         <img
                             src="https://i.ibb.co.com/7Gxtn93/club-profile.png"
-                            className="rounded-lg w-16 h-16"
+                            className="rounded-lg w-16 h-16 border-2 border-[#00a8e8]"
                             alt=""
                         />
-                        <div>
+                        <div className="text-white">
                             <h1 className="text-2xl font-bold tracking-[0.5em]">
                                 CPIK
                             </h1>
@@ -48,18 +51,28 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                         </div>
                     </div>
                     <ul className="mt-5 space-y-3 text-[18px] dashboardNavLinks">
-                        <li>
-                            <NavLink to={"/dashboard"}>
-                                <MdDashboard size={22} />
-                                Dashboard
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to={"/studentsList"}>
-                                <MdGroups size={22} />
-                                Students List
-                            </NavLink>
-                        </li>
+                        {userRole.role === "admin" && (
+                            <>
+                                <li>
+                                    <NavLink to={"/dashboard/dashboardHome"}>
+                                        <MdDashboard size={22} />
+                                        Dashboard
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to={"/dashboard/membersList"}>
+                                        <MdGroups size={22} />
+                                        Members List
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to={"/dashboard/joinRequests"}>
+                                        <MdPersonAddAlt1 size={22} />
+                                        Join Request
+                                    </NavLink>
+                                </li>
+                            </>
+                        )}
                     </ul>
                 </div>
             </div>
