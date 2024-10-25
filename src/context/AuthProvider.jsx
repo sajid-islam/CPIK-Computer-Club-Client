@@ -44,12 +44,12 @@ const AuthProvider = ({ children }) => {
 
     const logInWithGoogle = ()=>{
         setLoading(true);
-        signInWithPopup(auth,googleProvider)
+        return signInWithPopup(auth,googleProvider)
     }
 
     const logInWithFacebook = ()=>{
         setLoading(true);
-        signInWithPopup(auth,facebookProvider)
+        return signInWithPopup(auth,facebookProvider)
     }
 
     const resetPassword = (email) => {
