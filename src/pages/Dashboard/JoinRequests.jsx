@@ -11,6 +11,8 @@ import { FaFacebook } from "react-icons/fa";
 import Loading from "../../components/Loading/Loading";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import Swal from "sweetalert2";
+import noDataAnimation from "../../assets/no_data.json";
+import Lottie from "lottie-react";
 
 const JoinRequests = () => {
     const axiosPrivate = useAxiosPrivate();
@@ -223,10 +225,11 @@ const JoinRequests = () => {
                     </tbody>
                 </table>
             ) : (
-                <div className="w-full h-[80vh] flex justify-center items-center">
-                    <h1 className="text-3xl font-bold">
-                        No Requests Found
-                    </h1>
+                <div className="w-full h-[80vh] flex flex-col justify-center items-center">
+                    <div className="w-44">
+                        <Lottie animationData={noDataAnimation} />
+                    </div>{" "}
+                    <h1 className="text-3xl font-bold">No Requests Found</h1>
                 </div>
             )}
         </div>
