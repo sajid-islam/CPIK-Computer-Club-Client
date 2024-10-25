@@ -6,10 +6,10 @@ import { AuthContext } from "../../context/AuthProvider";
 import toast from "react-hot-toast";
 import { IoMdEye } from "react-icons/io";
 import { IoMdEyeOff } from "react-icons/io";
+import Swal from "sweetalert2";
 
 const SignIn = () => {
-    const { logIn } = useContext(AuthContext);
-    const { user } = useContext(AuthContext);
+    const { user,logIn, resetPassword } = useContext(AuthContext);
     const navigate = useNavigate();
     const { state } = useLocation();
     const [showPassword, setShowPassword] = useState(false);
@@ -40,6 +40,38 @@ const SignIn = () => {
             setLoading(false);
         }
     }, [errors]);
+
+const handleForgotPassword =async () => {
+    const { value: email } = await Swal.fire({
+        title: "Forgot password?",
+        input: "email",
+        inputLabel: "Your email address",
+        inputPlaceholder: "Enter your email address",
+        confirmButtonText: "Send",
+        confirmButtonColor: "#002340",
+        showCancelButton: true,
+      });
+      if (email) {
+        resetPassword(email)
+          .then(() => {
+            Swal.fire({
+              icon: "success",
+              title: "Sent!",
+              text: "Please check your email",
+              showConfirmButton: false,
+              timer: 3000,
+            });
+          })
+          .catch((err) => {
+            Swal.fire({
+              icon: "error",
+              title: "Oops...",
+              text: err.message,
+            });
+          });
+      }
+}
+
     if (user) {
         return navigate("/");
     }
@@ -156,7 +188,7 @@ const SignIn = () => {
                             <input
                                 id="LoggingEmailAddress"
                                 className="block w-full px-4 py-2 text-white bg-transparent border rounded-lg focus:border-blue-400 focus:ring-opacity-40 focus:outline-none focus:ring focus:ring-blue-300"
-                                placeholder="example@.com"
+                                placeholder="jhon@example.com"
                                 type="email"
                                 name="email"
                                 {...register("email", { required: true })}
@@ -177,8 +209,8 @@ const SignIn = () => {
                                     Password
                                 </label>
                                 <a
-                                    href="#"
-                                    className="text-xs text-white hover:underline"
+                                    onClick={handleForgotPassword}
+                                    className="text-xs text-white hover:underline hover:cursor-pointer"
                                 >
                                     Forget Password?
                                 </a>
