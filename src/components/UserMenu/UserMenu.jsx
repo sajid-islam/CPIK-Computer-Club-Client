@@ -38,12 +38,11 @@ const UserMenu = () => {
                         Profile
                     </Link>
                 </li>
-                {userRole !== "user" ||
-                    (userRole !== "member" && (
+                {(userRole !== "user" || userRole !== "member") && (
                         <li>
                             <Link to="/dashboard/dashboardHome">Dashboard</Link>
                         </li>
-                    ))}
+                    )}
                 <li>
                     <a
                         onClick={logOut}
