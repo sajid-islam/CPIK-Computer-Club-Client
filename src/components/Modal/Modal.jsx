@@ -48,7 +48,7 @@ const Modal = () => {
                             <Link
                                 onClick={handleHideModal}
                                 to="/courses"
-                                className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]"
+                                className="w-full btn mt-5 bg-primary text-white hover:bg-primary/90"
                             >
                                 View More
                             </Link>

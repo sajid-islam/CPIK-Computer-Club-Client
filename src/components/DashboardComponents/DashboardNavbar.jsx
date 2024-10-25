@@ -33,7 +33,7 @@ const DashboardNavbar = ({ setShowDashboard, showDashboard }) => {
             <div className="navbar-end flex gap-5">
                 <Link
                     to="/"
-                    className="hover:text-[#00a8e8] transition duration-300"
+                    className="hover:text-primary transition duration-300"
                 >
                     <BsBoxArrowLeft size={25} />
                 </Link>

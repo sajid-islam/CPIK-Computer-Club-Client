@@ -38,7 +38,7 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                     <div className="flex gap-5 border-b-2 pb-5 ">
                         <img
                             src="https://i.ibb.co.com/7Gxtn93/club-profile.png"
-                            className="rounded-lg w-16 h-16 border-2 border-[#00a8e8]"
+                            className="rounded-lg w-16 h-16 border-2 border-primary"
                             alt=""
                         />
                         <div className="text-white">

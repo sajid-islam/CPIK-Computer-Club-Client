@@ -65,7 +65,7 @@ const Courses = () => {
                                 <div className="p-5 space-y-3 flex-grow">
                                     <h4 className="text-[16px] text-[#747474] font-semibold flex items-center gap-2">
                                         {course.name}
-                                        <div className="text-xs px-2 bg-[#00a8e8] text-white">
+                                        <div className="text-xs px-2 bg-primary text-white">
                                             NEW
                                         </div>
                                     </h4>
@@ -80,14 +80,14 @@ const Courses = () => {
                                     <div className="flex items-center gap-2">
                                         <SiBookstack
                                             size={23}
-                                            className="text-[#00a8e8]"
+                                            className="text-primary"
                                         />
                                         {course.lessons} Lessons
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <BsCalendarWeekFill
                                             size={20}
-                                            className="text-[#00a8e8]"
+                                            className="text-primary"
                                         />
                                         {course.duration}
                                     </div>

@@ -76,7 +76,7 @@ const CourseDetails = () => {
                                             className="btn  mt-3"
                                         >
                                             <img
-                                                className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]"
+                                                className="w-8 h-8 object-cover rounded-full border border-primary"
                                                 src={instructor.image}
                                                 alt=""
                                             />
@@ -85,7 +85,7 @@ const CourseDetails = () => {
                                     ) : (
                                         <Link className="btn  mt-3">
                                             <img
-                                                className="w-8 h-8 object-cover rounded-full border border-[#00a8e8]"
+                                                className="w-8 h-8 object-cover rounded-full border border-primary"
                                                 src={instructor.image}
                                                 alt=""
                                             />
@@ -123,7 +123,7 @@ const CourseDetails = () => {
                     </div>
                 </div>
 
-                <div className="w-1/3 bg-[#00a8e8] rounded-sm  hidden lg:block course-details-img">
+                <div className="w-1/3 bg-primary rounded-sm  hidden lg:block course-details-img">
                     <img
                         className="rounded-sm relative right-2 bottom-2 border-4 border-black course-details-img"
                         src={course.image}
