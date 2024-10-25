@@ -14,9 +14,9 @@
     transition: all 0.2s ease-in-out;
 }
 .dashboardNavLinks li a:hover {
-    color: white;
+    color: black;
 }
 .dashboardNavLinks li a.active {
-    color: #00a8e8;
+    color: black;
     font-weight: 600;
 }

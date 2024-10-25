@@ -32,7 +32,7 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                 <div
                     className={`min-h-full w-72 ${
                         showDashboard ? "lg:w-72" : "lg:w-0"
-                    } p-4 bg-[#000b22] shadow-lg `}
+                    } p-4 bg-[#F8F9FA] shadow-lg `}
                 >
                     {/* Sidebar content here */}
                     <div className="flex gap-5 border-b-2 pb-5 ">
@@ -41,7 +41,7 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                             className="rounded-lg w-16 h-16 border-2 border-primary"
                             alt=""
                         />
-                        <div className="text-white">
+                        <div className="text-[#333333]">
                             <h1 className="text-2xl font-bold tracking-[0.5em]">
                                 CPIK
                             </h1>
