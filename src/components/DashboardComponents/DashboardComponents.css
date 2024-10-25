@@ -12,6 +12,8 @@
     font-size: 20px;
     color: #737373;
     transition: all 0.2s ease-in-out;
+    padding-left: 10px;
+    border-radius: 6px;
 }
 .dashboardNavLinks li a:hover {
     color: black;
@@ -19,4 +21,6 @@
 .dashboardNavLinks li a.active {
     color: black;
     font-weight: 600;
+    background-color: #def3ff;
+    border-left: solid #00a8e8 2px;
 }
