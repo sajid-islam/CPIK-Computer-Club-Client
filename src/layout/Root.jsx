@@ -18,7 +18,7 @@ const Root = () => {
                 <Modal />
             </main>
             <footer>
-                {pathname !== "/register" && pathname !== "/signIn" && (
+                {pathname !== "/register" && pathname !== "/signIn" && pathname !== "/webcam" && (
                     <Footer />
                 )}
             </footer>

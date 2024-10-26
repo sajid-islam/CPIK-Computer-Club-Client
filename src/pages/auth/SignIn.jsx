@@ -73,8 +73,15 @@ const SignIn = () => {
                 });
         }
     };
+
+    useEffect(() => {
+        if (user) {
+            navigate(state ? state : "/");
+        }
+    }, [user, navigate, state]);
+    
     return (
-        <div className="flex justify-center items-center bg-[url('https://i.ibb.co.com/rsBqjVJ/sign-In-backround.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
+        <div className="flex justify-center items-center bg-secondary bg-[url('https://i.ibb.co.com/rsBqjVJ/sign-In-backround.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
             <div className="flex items-center border border-gray-400/35 w-full max-w-sm mx-auto overflow-hidden backdrop-blur-sm bg-opacity-30 rounded-lg shadow-lg lg:max-w-4xl">
                 <div className="hidden p-10 lg:block lg:w-1/2">
                     <img src={sideImg} alt="" />

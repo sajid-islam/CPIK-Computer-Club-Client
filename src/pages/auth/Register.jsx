@@ -71,7 +71,7 @@ const Register = () => {
     };
     return (
         <div>
-            <section className="bg-[url('https://i.postimg.cc/XqLkgVGd/webtheme.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
+            <section className="bg-secondary bg-[url('https://i.postimg.cc/XqLkgVGd/webtheme.png')] pt-5 min-h-screen bg-cover bg-center bg-no-repeat">
                 <div className="flex flex-col items-center justify-center  py-8 mx-auto  lg:py-0">
                     <a
                         href="#"
