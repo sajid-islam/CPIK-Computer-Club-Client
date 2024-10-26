@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Modal = () => {
     const [showModal, setShowModal] = useState(false);
+    const {pathname} = useLocation();
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -14,7 +15,7 @@ const Modal = () => {
     const handleHideModal = () => setShowModal(false);
     return (
         <div>
-            {showModal && (
+            {(showModal && pathname === "/") && (
                 <section>
                     <dialog className="modal modal-open">
                         <div className="modal-box">
