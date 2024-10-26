@@ -5,15 +5,18 @@ import { RouterProvider } from "react-router-dom";
 import router from "./routes/RouterProvider.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import AuthProvider from "./context/AuthProvider.jsx";
+import DataProvider from "./context/DataProvider.jsx";
 
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
-        <AuthProvider>
-            <QueryClientProvider client={queryClient}>
-                <RouterProvider router={router} />
-            </QueryClientProvider>
-        </AuthProvider>
+        <DataProvider>
+            <AuthProvider>
+                <QueryClientProvider client={queryClient}>
+                    <RouterProvider router={router} />
+                </QueryClientProvider>
+            </AuthProvider>
+        </DataProvider>
     </StrictMode>
 );

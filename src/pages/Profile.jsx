@@ -15,10 +15,11 @@ import {
 import { toast } from "react-hot-toast";
 import { Link } from "react-router-dom";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import { DataContext } from "../context/DataProvider";
 
 const Profile = () => {
     const { user, logOut } = useContext(AuthContext);
-    const [userProfile, setUserProfile] = useState("");
+    const {userProfileImage, setUserProfileImage} = useContext(DataContext)
     const [showPassword, setShowPassword] = useState(false);
     const [isProviderPassword, setIsProviderPassword] = useState(false);
     const axiosPrivate = useAxiosPrivate();
@@ -45,7 +46,9 @@ const Profile = () => {
         }
 
         const formData = new FormData();
-        formData.append("image", imageFile);
+        formData.append("file", imageFile);
+        formData.append("upload_preset", "cpik_cm_clup");
+        formData.append("cloud_name", "dmw6sy4dx");
 
         Swal.fire({
             title: "Are you sure?",
@@ -58,28 +61,18 @@ const Profile = () => {
         }).then((result) => {
             if (result.isConfirmed) {
                 axios
-                    .post(
-                        `https://api.imgbb.com/1/upload?key=${
-                            import.meta.env.VITE_IMGBB_API_KEY
-                        }`,
-                        formData,
-                        {
-                            headers: {
-                                "content-type": "multipart/form-data",
-                            },
-                        }
-                    )
+                .post("https://api.cloudinary.com/v1_1/dmw6sy4dx/image/upload", formData)
                     .then((res) => {
-                        if (res.data.data.display_url) {
+                        if (res.data.url) {
                             updateProfile(user, {
-                                photoURL: res.data.data.display_url,
+                                photoURL: res.data.url,
                             });
                             axiosPrivate
                                 .put(
                                     `/users/updateImage/${
                                         user.email
                                     }?image=${encodeURIComponent(
-                                        res.data.data.display_url
+                                        res.data.url
                                     )}`
                                 )
                                 .then((res) => {
@@ -89,7 +82,7 @@ const Profile = () => {
                                         );
                                     }
                                 });
-                            setUserProfile(res.data.data.display_url);
+                            setUserProfileImage(res.data.url);
                         }
                     })
                     .catch((err) => {
@@ -166,7 +159,7 @@ const Profile = () => {
                             className="overflow-hidden bg-cover rounded-full cursor-pointer w-48 h-48 group"
                             style={{
                                 backgroundImage: `url(${
-                                    userProfile ? userProfile : user.photoURL
+                                    userProfileImage ? userProfileImage : user.photoURL
                                 })`,
                             }}
                         >
