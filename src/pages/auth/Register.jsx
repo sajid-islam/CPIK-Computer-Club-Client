@@ -38,6 +38,7 @@ const Register = () => {
                         const newUser = {
                             name: data.name,
                             email: data.email,
+                            provider: result.user.providerData[0]?.providerId,
                         };
                         updateProfile(result.user, {
                             displayName: data.name,

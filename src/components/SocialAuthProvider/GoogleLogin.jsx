@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import useAxiosPublic from "../../hooks/useAxiosPublic";
-import { ProviderId } from "firebase/auth";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -16,6 +15,7 @@ const GoogleLogin = () => {
                 const newUser = {
                     name: result.user.displayName,
                     email: result.user.email,
+                    image: result.user.photoURL,
                     provider: result.user.providerData[0]?.providerId,
                 };
                 if (result.user) {
