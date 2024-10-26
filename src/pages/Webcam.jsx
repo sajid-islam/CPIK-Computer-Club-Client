@@ -79,51 +79,49 @@ const Webcam = () => {
 
     return (
         <div className="flex flex-col md:flex-row gap-10 justify-center items-center mt-10 px-5 md:px-10 lg:px-28">
-            <div className="">
-                <ReactWebcam
-                    audio={false}
-                    mirrored={true}
-                    ref={webcamRef}
-                    screenshotFormat="image/png"
-                    videoConstraints={{
-                        width: 500,
-                        height: 500,
-                        facingMode: "user",
-                    }}
+    <div className="flex flex-col items-center">
+        <ReactWebcam
+            audio={false}
+            mirrored={true}
+            ref={webcamRef}
+            screenshotFormat="image/png"
+            videoConstraints={{
+                width: 500,
+                height: 500,
+                facingMode: "user",
+            }}
+        />
+        <button onClick={handleCapture} className="btn primary-btn mt-2">
+            Capture Image
+        </button>
+    </div>
+    <div className="">
+        {imgSrc && (
+            <div className="flex flex-col items-center">
+                <img
+                    src={imgSrc}
+                    alt="webcam"
+                    className="h-auto w-full rounded-lg"
                 />
-                <button
-                    onClick={handleCapture}
-                    className="btn primary-btn mt-2"
-                >
-                    Capture Image
-                </button>
+                <div className="mt-2 flex gap-2">
+                    <button
+                        onClick={() => setImgSrc(null)}
+                        className="btn primary-btn"
+                    >
+                        Remove
+                    </button>
+                    <button
+                        onClick={handleUpdateImage}
+                        className="btn primary-btn"
+                    >
+                        {uploading ? "Uploading..." : "Upload"}
+                    </button>
+                </div>
             </div>
-            <div className="w-full">
-                {imgSrc && (
-                    <div>
-                        <img
-                            src={imgSrc}
-                            alt="webcam"
-                            className="h-full w-full md:w-auto rounded-lg"
-                        />
-                        <div className="mt-2 flex gap-2">
-                            <button
-                                onClick={() => setImgSrc(null)}
-                                className="btn primary-btn "
-                            >
-                                Remove
-                            </button>
-                            <button
-                                onClick={handleUpdateImage}
-                                className="btn primary-btn "
-                            >
-                                {uploading ? "Uploading..." : "Upload"}
-                            </button>
-                        </div>
-                    </div>
-                )}
-            </div>
-        </div>
+        )}
+    </div>
+</div>
+
     );
 };
 
