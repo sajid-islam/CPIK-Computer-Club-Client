@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthProvider";
 import Loading from "../components/Loading/Loading";
 import axios from "axios";
@@ -20,7 +20,17 @@ const Profile = () => {
     const { user, logOut } = useContext(AuthContext);
     const [userProfile, setUserProfile] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [isProviderPassword, setIsProviderPassword] = useState(false);
     const axiosPrivate = useAxiosPrivate();
+
+    useEffect(() => {
+        user.providerData.map((provider) => {
+            if (provider.providerId.includes("password")) {
+                setIsProviderPassword(true);
+            }
+        });
+    }, [user.providerData]);
+    console.log(isProviderPassword);
 
     const handleImageUpdateOption = () => {
         document.getElementById("my_modal_2").showModal();
@@ -42,7 +52,7 @@ const Profile = () => {
             text: "You won't be able to revert this!",
             icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: "#3085d6",
+            confirmButtonColor: "#002340",
             cancelButtonColor: "#d33",
             confirmButtonText: "Confirm!",
         }).then((result) => {
@@ -96,18 +106,23 @@ const Profile = () => {
         e.preventDefault();
         const email = e.target.email.value;
         const name = e.target.name.value;
-        const password = e.target.password.value;
 
         if (!user.emailVerified) {
             return toast.error("Your account is not verified");
         }
         try {
             if (email !== user.email || name !== user.displayName) {
-                await reauthenticateUser(password);
-                if (user.email !== email) {
+                if (isProviderPassword) {
+                    await reauthenticateUser(e.target.password.value);
+                }
+                if (user.email !== email && isProviderPassword) {
                     await verifyBeforeUpdateEmail(user, email);
                     toast.success(
-                        "A verification email has been sent to your new email address."
+                        "A verification email has been sent to your new email address.",
+                        {
+                            duration: 5000,
+                            icon: "📧",
+                        }
                     );
                     await logOut();
                     toast.info(
@@ -250,45 +265,48 @@ const Profile = () => {
                                             id="emailAddress"
                                             type="email"
                                             name="email"
+                                            disabled={!isProviderPassword}
                                             defaultValue={user.email}
                                             className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring"
                                         />
                                     </div>
-                                    <div>
-                                        <label
-                                            className="text-gray-700 "
-                                            htmlFor="emailAddress"
-                                        >
-                                            Password
-                                        </label>
-                                        <div className="relative">
-                                            <input
-                                                id="password"
-                                                type={
-                                                    showPassword
-                                                        ? "text"
-                                                        : "password"
-                                                }
-                                                name="password"
-                                                required
-                                                className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring"
-                                            />
-                                            <div
-                                                onClick={() =>
-                                                    setShowPassword(
-                                                        !showPassword
-                                                    )
-                                                }
-                                                className="absolute top-1/4 right-3 hover:cursor-pointer"
+                                    {isProviderPassword && (
+                                        <div>
+                                            <label
+                                                className="text-gray-700 "
+                                                htmlFor="emailAddress"
                                             >
-                                                {showPassword ? (
-                                                    <IoMdEyeOff size={20} />
-                                                ) : (
-                                                    <IoMdEye size={20} />
-                                                )}
+                                                Password
+                                            </label>
+                                            <div className="relative">
+                                                <input
+                                                    id="password"
+                                                    type={
+                                                        showPassword
+                                                            ? "text"
+                                                            : "password"
+                                                    }
+                                                    name="password"
+                                                    required={isProviderPassword}
+                                                    className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring"
+                                                />
+                                                <div
+                                                    onClick={() =>
+                                                        setShowPassword(
+                                                            !showPassword
+                                                        )
+                                                    }
+                                                    className="absolute top-1/4 right-3 hover:cursor-pointer"
+                                                >
+                                                    {showPassword ? (
+                                                        <IoMdEyeOff size={20} />
+                                                    ) : (
+                                                        <IoMdEye size={20} />
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    )}
                                 </div>
                                 <div className="flex gap-3 justify-end">
                                     <div className="flex justify-end mt-6">
