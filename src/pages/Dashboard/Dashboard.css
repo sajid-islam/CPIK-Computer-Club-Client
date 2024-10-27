@@ -9,3 +9,12 @@
     }
     
 }
+
+.custom-quill-editor .ql-container{
+    border: none !important;
+    background-color: white;
+    border-radius: 0px 0px 8px 8px;
+    border-bottom: solid #d2d4d7 1px !important;
+    border-right: solid #d2d4d7 1px !important;
+    border-left: solid #d2d4d7 1px !important;
+}

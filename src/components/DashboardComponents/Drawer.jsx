@@ -14,7 +14,7 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
         <div
             className={`drawer lg:drawer-open transition-all duration-300 ease-in-out transform ${
                 showDashboard ? "lg:translate-x-0" : "lg:-translate-x-full"
-            }  lg:w-72 z-20`}
+            }  lg:w-72 z-20 fixed`}
         >
             <input
                 id="my-drawer-2"
