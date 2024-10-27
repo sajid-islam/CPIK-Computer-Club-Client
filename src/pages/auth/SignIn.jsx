@@ -8,7 +8,6 @@ import { IoMdEye } from "react-icons/io";
 import { IoMdEyeOff } from "react-icons/io";
 import Swal from "sweetalert2";
 import GoogleLogin from "../../components/SocialAuthProvider/GoogleLogin";
-import FacebookLogin from "../../components/SocialAuthProvider/FacebookLogin";
 
 const SignIn = () => {
     const { user, logIn, resetPassword } = useContext(AuthContext);
@@ -102,7 +101,6 @@ const SignIn = () => {
 
                     {/* social login */}
                     <GoogleLogin />
-                    <FacebookLogin />
 
                     <div className="flex items-center justify-between mt-4">
                         <span className="w-1/5 border-b lg:w-1/4"></span>
