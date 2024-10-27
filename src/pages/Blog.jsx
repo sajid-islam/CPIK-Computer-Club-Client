@@ -1,7 +1,5 @@
-import { Link } from "react-router-dom";
 import BlogCard from "../components/BlogSection/BlogCard";
 import useBlogsData from "../hooks/useBlogsData";
-import { FaRegEdit } from "react-icons/fa";
 
 const Blog = () => {
   const { blogs, isPending } = useBlogsData();
@@ -24,17 +22,6 @@ const Blog = () => {
         <p className="text-lg p-3 text-gray-600 mt-1">
           Read the latest updates and stories from our blog
         </p>
-      </div>
-
-      <div className="px-5 md:px-10 lg:px-28 flex justify-end mb-10 -mt-5">
-        <Link to="/add-a-blog">
-          <button className="btn primary-btn text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 w-full md:w-auto mx-auto flex items-center justify-center  ">
-            <span className="">Add a New Blog</span>
-            <span>
-              <FaRegEdit className="text-white text-xl" />
-            </span>
-          </button>
-        </Link>
       </div>
 
       <div className="px-5 md:px-10 lg:px-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 justify-center items-center">
