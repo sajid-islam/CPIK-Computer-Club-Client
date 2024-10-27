@@ -18,7 +18,7 @@ const Dashboard = () => {
                     showDashboard={showDashboard}
                 />
             </aside>
-            <main className="flex-1 px-5">
+            <main className="flex-1 ">
                 <DashboardNavbar
                     setShowDashboard={setShowDashboard}
                     showDashboard={showDashboard}
@@ -26,7 +26,7 @@ const Dashboard = () => {
                 <div
                     className={`${
                         showDashboard ? "outlet-container" : "lg:w-[95vw]"
-                    }`}
+                    } px-5 md:px-10 mt-5 `}
                 >
                     <Outlet />
                 </div>

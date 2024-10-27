@@ -5,6 +5,7 @@ import "./DashboardComponents.css";
 import { MdDashboard } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
 import { MdPersonAddAlt1 } from "react-icons/md";
+import { BsFillFilePostFill } from "react-icons/bs";
 import useUserRole from "../../hooks/useUserRole";
 
 const Drawer = ({ setShowDashboard, showDashboard }) => {
@@ -69,6 +70,16 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                                     <NavLink to={"/dashboard/joinRequests"}>
                                         <MdPersonAddAlt1 size={22} />
                                         Join Request
+                                    </NavLink>
+                                </li>
+                            </>
+                        )}
+                        {userRole.role !== "user" && (
+                            <>
+                                <li>
+                                    <NavLink to={"/dashboard/myBlogs"}>
+                                        <BsFillFilePostFill size={22} />
+                                        Blogs
                                     </NavLink>
                                 </li>
                             </>

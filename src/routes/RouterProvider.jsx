@@ -17,6 +17,7 @@ import DashboardHome from "../pages/Dashboard/DashboardHome";
 import JoinRequests from "../pages/Dashboard/JoinRequests";
 import NormalUserRoute from "./NormalUserRoute";
 import MembersList from "../pages/Dashboard/MembersList";
+import MyBlogs from "../pages/Dashboard/MyBlogs";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -99,6 +100,10 @@ const router = createBrowserRouter([
                 path: "membersList",
                 element: <MembersList />,
             },
+            {
+                path:"myBlogs",
+                element:<MyBlogs/>
+            }
         ],
     },
 ]);
