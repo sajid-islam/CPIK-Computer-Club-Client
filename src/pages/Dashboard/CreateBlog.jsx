@@ -4,6 +4,8 @@ import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { useEffect, useState } from "react";
 import "./Dashboard.css";
+import Select from "react-select";
+import makeAnimated from "react-select/animated";
 
 const CreateBlog = () => {
     const breadcrumbData = [
@@ -20,8 +22,22 @@ const CreateBlog = () => {
         },
     ];
 
+    const categories = [
+        { value: "chocolate", label: "Chocolate" },
+        { value: "strawberry", label: "Strawberry" },
+        { value: "vanilla", label: "Vanilla" },
+    ];
+
+    const animatedComponents = makeAnimated();
+
+    // Content State
     const [content, setContent] = useState("");
     const [coverPhoto, setCoverPhoto] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [selectedTags, setSelectedTags] = useState(null);
+    console.log("tags",selectedCategory);
+
+    // Error Handling State
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [coverPhotoError, setCoverPhotoError] = useState(false);
     const [contentError, setContentError] = useState(false);
@@ -30,10 +46,10 @@ const CreateBlog = () => {
         if (isSubmitted && !coverPhoto) {
             setCoverPhotoError(true);
         }
-        if(content){
+        if (content) {
             return setContentError(false);
         }
-        if(isSubmitted && !content){
+        if (isSubmitted && !content) {
             setContentError(true);
         }
     }, [coverPhoto, isSubmitted, content]);
@@ -153,7 +169,11 @@ const CreateBlog = () => {
                                                     <span className="font-semibold">
                                                         File Size:
                                                     </span>{" "}
-                                                    {Math.ceil(coverPhoto.size/1000000)} MB
+                                                    {Math.ceil(
+                                                        coverPhoto.size /
+                                                            1000000
+                                                    )}{" "}
+                                                    MB
                                                 </p>
                                             </div>
                                             <img
@@ -164,18 +184,74 @@ const CreateBlog = () => {
                                             />
                                         </>
                                     )}
+                                    {coverPhotoError && (
+                                        <p className="text-red-500 mt-2 ml-2">
+                                            Cover Photo is required
+                                        </p>
+                                    )}
                                 </div>
-                                {coverPhotoError && (
-                                    <p className="text-red-500 mt-2 ml-2">
-                                        Cover Photo is required
-                                    </p>
-                                )}
                             </div>
                         </div>
-                        <div className="h-[400px]  bg-[#f9f9fb] rounded-lg ">
+                        <div className="bg-[#f9f9fb] rounded-lg ">
                             <h4 className="bg-[#f2f2f4] text-xl font-medium px-5 py-2 rounded-tl-lg rounded-tr-lg">
                                 Post Info
                             </h4>
+                            <div className="p-5 space-y-5">
+                                <div>
+                                    <label className="form-control w-full">
+                                        <div className="label">
+                                            <span className="">Publish Date</span>
+                                        </div>
+                                        <input
+                                            type="date"
+                                            disabled
+                                            defaultValue={new Date().toISOString().split("T")[0]}
+                                            className={`input input-bordered w-full rounded ${
+                                                errors.date && "input-error"
+                                            }`}
+                                            {...register("date", {
+                                                required: "Date is required",
+                                            })}
+                                        />
+                                        {errors.date && (
+                                            <p className="text-red-500 mt-2 ml-2">
+                                                {errors.date.message}
+                                            </p>
+                                        )}
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <label className="form-control w-full">
+                                        <div className="label">
+                                            <span className="">Category</span>
+                                        </div>
+                                    </label>
+                                    <Select
+                                        defaultInputValue={selectedCategory}
+                                        onChange={setSelectedCategory}
+                                        options={categories}
+                                        components={animatedComponents}
+                                        isClearable
+                                        placeholder="Select Category"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="form-control w-full">
+                                        <div className="label">
+                                            <span className="">Tags</span>
+                                        </div>
+                                    </label>
+                                    <Select
+                                        defaultInputValue={selectedTags}
+                                        onChange={setSelectedTags}
+                                        options={categories}
+                                        components={animatedComponents}
+                                        isMulti
+                                        placeholder="Select Tags"
+                                    />
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <button
