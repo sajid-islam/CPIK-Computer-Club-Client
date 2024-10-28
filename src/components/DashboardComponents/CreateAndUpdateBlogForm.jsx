@@ -8,6 +8,7 @@ import makeAnimated from "react-select/animated";
 import PropTypes from "prop-types";
 
 const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
+    // Blog categories for selection
     const categories = [
         { value: "chocolate", label: "Chocolate" },
         { value: "strawberry", label: "Strawberry" },
@@ -16,13 +17,13 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
 
     const animatedComponents = makeAnimated();
 
-    // Content State
+    // States for form data
     const [content, setContent] = useState("");
     const [coverPhoto, setCoverPhoto] = useState("");
     const [selectedCategory, setSelectedCategory] = useState(null);
     const [selectedTags, setSelectedTags] = useState(null);
 
-    // Error Handling State
+    // States for managing error messages
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [coverPhotoError, setCoverPhotoError] = useState(false);
     const [contentError, setContentError] = useState(false);
@@ -30,33 +31,16 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
     const [tagsError, setTagsError] = useState(false);
 
     useEffect(() => {
-        // Set False when data is submitted
-        if (content) {
-            setContentError(false);
-        }
+        // Clear errors when valid data is entered
+        if (content) setContentError(false);
+        if (selectedCategory) setCategoryError(false);
+        if (selectedTags) setTagsError(false);
 
-        if (selectedCategory) {
-            setCategoryError(false);
-        }
-
-        if (selectedTags) {
-            setTagsError(false);
-        }
-        
-        if (isSubmitted && !coverPhoto) {
-            setCoverPhotoError(true);
-        }
-
-        //set true when data is not submitted
-        if (isSubmitted && !content) {
-            setContentError(true);
-        }
-        if (isSubmitted && !selectedCategory) {
-            setCategoryError(true);
-        }
-        if (isSubmitted && !selectedTags) {
-            setTagsError(true);
-        }
+        // Set errors when form is submitted with missing fields
+        if (isSubmitted && !coverPhoto) setCoverPhotoError(true);
+        if (isSubmitted && !content) setContentError(true);
+        if (isSubmitted && !selectedCategory) setCategoryError(true);
+        if (isSubmitted && !selectedTags) setTagsError(true);
     }, [coverPhoto, isSubmitted, content, selectedCategory, selectedTags]);
 
     const {
@@ -65,11 +49,9 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         formState: { errors },
     } = useForm();
 
+    // Handle form submission
     const onSubmit = (data) => {
-        let tags = [];
-        selectedTags.forEach((tag) => {
-            tags.push(tag.value);
-        });
+        let tags = selectedTags.map((tag) => tag.value);
         const blogData = {
             title: data.title,
             content: content,
@@ -77,9 +59,10 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
             category: selectedCategory.value,
             tags: tags,
         };
-        handlePostBlog(blogData);
+        handlePostBlog(blogData); // Post blog data to parent component
     };
 
+    // Handle cover photo selection
     const handleImageChange = (e) => {
         const file = e.target.files[0];
         if (file) {
@@ -87,6 +70,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
             setCoverPhotoError(false);
         }
     };
+
     return (
         <div className="mb-10">
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -97,6 +81,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                         </h4>
 
                         <div className="p-5 space-y-5">
+                            {/* Title input */}
                             <label className="form-control w-full">
                                 <div className="label">
                                     <span className="">Title</span>
@@ -117,6 +102,8 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                     </p>
                                 )}
                             </label>
+
+                            {/* Blog content editor */}
                             <div>
                                 <label className="form-control w-full">
                                     <div className="label">
@@ -135,6 +122,8 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                     </p>
                                 )}
                             </div>
+
+                            {/* Cover photo upload */}
                             <div
                                 className={`border-2 border-dashed ${
                                     coverPhotoError && "border-red-500"
@@ -198,12 +187,15 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                             </div>
                         </div>
                     </div>
+
+                    {/* Post info fields */}
                     <div className="bg-[#f9f9fb] rounded-lg ">
                         <h4 className="bg-[#f2f2f4] text-xl font-medium px-5 py-2 rounded-tl-lg rounded-tr-lg">
                             Post Info
                         </h4>
                         <div className="p-5 space-y-5">
                             <div>
+                                {/* Publish date */}
                                 <label className="form-control w-full">
                                     <div className="label">
                                         <span className="">Publish Date</span>
@@ -222,6 +214,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                 </label>
                             </div>
 
+                            {/* Category selector */}
                             <div>
                                 <label className="form-control w-full">
                                     <div className="label">
@@ -242,6 +235,8 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                     </p>
                                 )}
                             </div>
+
+                            {/* Tags selector */}
                             <div>
                                 <label className="form-control w-full">
                                     <div className="label">
@@ -265,6 +260,8 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                         </div>
                     </div>
                 </div>
+
+                {/* Submit button */}
                 <button
                     type="submit"
                     className="btn primary-btn mt-5  px-0 md:px-14 w-full md:w-auto"
