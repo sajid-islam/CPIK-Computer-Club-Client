@@ -3,17 +3,145 @@ import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { useEffect, useState } from "react";
 import "../../pages/Dashboard/Dashboard.css";
-import Select from "react-select";
+import CreatableSelect from 'react-select/creatable';
 import makeAnimated from "react-select/animated";
 import PropTypes from "prop-types";
 
 const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
     // Blog categories for selection
     const categories = [
-        { value: "chocolate", label: "Chocolate" },
-        { value: "strawberry", label: "Strawberry" },
-        { value: "vanilla", label: "Vanilla" },
+        { value: "programming", label: "Programming" },
+        { value: "web-development", label: "Web Development" },
+        { value: "mobile-development", label: "Mobile Development" },
+        { value: "data-science", label: "Data Science" },
+        { value: "machine-learning-ai", label: "Machine Learning & AI" },
+        { value: "cybersecurity", label: "Cybersecurity" },
+        { value: "open-source", label: "Open Source" },
+        { value: "software-engineering", label: "Software Engineering" },
+        { value: "devops", label: "DevOps" },
+        { value: "ui-ux-design", label: "UI/UX Design" },
+        { value: "technology-trends", label: "Technology Trends" },
+        { value: "project-highlights", label: "Project Highlights" },
+        { value: "career-advice", label: "Career Advice" },
+        { value: "events-workshops", label: "Events & Workshops" },
+        { value: "club-announcements", label: "Club Announcements" },
+        { value: "coding-tutorials", label: "Coding Tutorials" },
+        { value: "hardware", label: "Hardware" },
+        { value: "cloud-computing", label: "Cloud Computing" },
+        { value: "networking", label: "Networking" },
+        { value: "robotics", label: "Robotics" },
+        { value: "game-development", label: "Game Development" },
+        { value: "internships-jobs", label: "Internships & Jobs" },
     ];
+    
+    const tags = [
+        // Programming Languages
+        { value: "javascript", label: "JavaScript" },
+        { value: "python", label: "Python" },
+        { value: "java", label: "Java" },
+        { value: "c++", label: "C++" },
+        { value: "c-sharp", label: "C#" },
+        { value: "ruby", label: "Ruby" },
+        { value: "php", label: "PHP" },
+        { value: "typescript", label: "TypeScript" },
+        { value: "swift", label: "Swift" },
+        { value: "go", label: "Go" },
+        { value: "kotlin", label: "Kotlin" },
+        { value: "rust", label: "Rust" },
+        
+        // Web Development
+        { value: "frontend", label: "Frontend" },
+        { value: "backend", label: "Backend" },
+        { value: "full-stack", label: "Full Stack" },
+        { value: "html", label: "HTML" },
+        { value: "css", label: "CSS" },
+        { value: "react", label: "React" },
+        { value: "angular", label: "Angular" },
+        { value: "vue", label: "Vue" },
+        { value: "nodejs", label: "Node.js" },
+        { value: "express", label: "Express" },
+        { value: "nextjs", label: "Next.js" },
+        { value: "gatsby", label: "Gatsby" },
+        { value: "sass", label: "SASS" },
+        { value: "tailwind", label: "Tailwind CSS" },
+    
+        // Mobile Development
+        { value: "flutter", label: "Flutter" },
+        { value: "react-native", label: "React Native" },
+        { value: "swift-ui", label: "SwiftUI" },
+        { value: "android", label: "Android" },
+        { value: "ios", label: "iOS" },
+    
+        // Data Science & AI
+        { value: "data-science", label: "Data Science" },
+        { value: "machine-learning", label: "Machine Learning" },
+        { value: "deep-learning", label: "Deep Learning" },
+        { value: "nlp", label: "Natural Language Processing" },
+        { value: "data-analysis", label: "Data Analysis" },
+        { value: "data-visualization", label: "Data Visualization" },
+        { value: "tensorflow", label: "TensorFlow" },
+        { value: "pandas", label: "Pandas" },
+        { value: "numpy", label: "NumPy" },
+        { value: "keras", label: "Keras" },
+    
+        // Cybersecurity
+        { value: "cybersecurity", label: "Cybersecurity" },
+        { value: "ethical-hacking", label: "Ethical Hacking" },
+        { value: "penetration-testing", label: "Penetration Testing" },
+        { value: "network-security", label: "Network Security" },
+        { value: "encryption", label: "Encryption" },
+    
+        // DevOps & Cloud
+        { value: "devops", label: "DevOps" },
+        { value: "ci-cd", label: "CI/CD" },
+        { value: "docker", label: "Docker" },
+        { value: "kubernetes", label: "Kubernetes" },
+        { value: "aws", label: "AWS" },
+        { value: "azure", label: "Azure" },
+        { value: "google-cloud", label: "Google Cloud" },
+        { value: "cloud-computing", label: "Cloud Computing" },
+        { value: "serverless", label: "Serverless" },
+        
+        // UI/UX
+        { value: "ui-design", label: "UI Design" },
+        { value: "ux-design", label: "UX Design" },
+        { value: "prototyping", label: "Prototyping" },
+        { value: "figma", label: "Figma" },
+        { value: "adobe-xd", label: "Adobe XD" },
+        { value: "design-systems", label: "Design Systems" },
+        { value: "user-research", label: "User Research" },
+        
+        // Hardware & IoT
+        { value: "hardware", label: "Hardware" },
+        { value: "arduino", label: "Arduino" },
+        { value: "raspberry-pi", label: "Raspberry Pi" },
+        { value: "iot", label: "IoT" },
+        { value: "robotics", label: "Robotics" },
+        
+        // General Tech
+        { value: "technology", label: "Technology" },
+        { value: "innovation", label: "Innovation" },
+        { value: "project-management", label: "Project Management" },
+        { value: "open-source", label: "Open Source" },
+        { value: "agile", label: "Agile" },
+        { value: "scrum", label: "Scrum" },
+    
+        // Soft Skills & Career
+        { value: "career-advice", label: "Career Advice" },
+        { value: "soft-skills", label: "Soft Skills" },
+        { value: "networking", label: "Networking" },
+        { value: "personal-development", label: "Personal Development" },
+        { value: "time-management", label: "Time Management" },
+        
+        // Events & Club Activities
+        { value: "events", label: "Events" },
+        { value: "workshops", label: "Workshops" },
+        { value: "hackathons", label: "Hackathons" },
+        { value: "club-meetings", label: "Club Meetings" },
+        { value: "student-projects", label: "Student Projects" },
+    ];
+    
+    
 
     const animatedComponents = makeAnimated();
 
@@ -175,7 +303,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                             src={URL.createObjectURL(
                                                 coverPhoto
                                             )}
-                                            className="w-full h-64 object-cover rounded-md mt-5"
+                                            className="rounded-md mt-5"
                                         />
                                     </>
                                 )}
@@ -221,7 +349,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                         <span className="">Category</span>
                                     </div>
                                 </label>
-                                <Select
+                                <CreatableSelect
                                     defaultInputValue={""}
                                     onChange={setSelectedCategory}
                                     options={categories}
@@ -243,10 +371,10 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                         <span className="">Tags</span>
                                     </div>
                                 </label>
-                                <Select
+                                <CreatableSelect
                                     defaultInputValue={""}
                                     onChange={setSelectedTags}
-                                    options={categories}
+                                    options={tags}
                                     components={animatedComponents}
                                     isMulti
                                     placeholder="Select Tags"
