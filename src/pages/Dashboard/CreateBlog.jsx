@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import BreadCrumbs from "../../components/BreadCrumbs/BreadCrumbs";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
 const CreateBlog = () => {
@@ -21,7 +21,22 @@ const CreateBlog = () => {
     ];
 
     const [content, setContent] = useState("");
-    console.log(content);
+    const [coverPhoto, setCoverPhoto] = useState("");
+    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [coverPhotoError, setCoverPhotoError] = useState(false);
+    const [contentError, setContentError] = useState(false);
+
+    useEffect(() => {
+        if (isSubmitted && !coverPhoto) {
+            setCoverPhotoError(true);
+        }
+        if(content){
+            return setContentError(false);
+        }
+        if(isSubmitted && !content){
+            setContentError(true);
+        }
+    }, [coverPhoto, isSubmitted, content]);
 
     const {
         register,
@@ -29,8 +44,18 @@ const CreateBlog = () => {
         formState: { errors },
     } = useForm();
 
-    const onSubmit = (data) => console.log(data);
+    const onSubmit = (data) => {
+        console.log(data);
+        data.content = content;
+    };
 
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            setCoverPhoto(file);
+            setCoverPhotoError(false);
+        }
+    };
     return (
         <div>
             <div>
@@ -67,12 +92,84 @@ const CreateBlog = () => {
                                         </p>
                                     )}
                                 </label>
-                                <ReactQuill
-                                    className="custom-quill-editor"
-                                    theme="snow"
-                                    value={content}
-                                    onChange={setContent}
-                                />
+                                <div>
+                                    <label className="form-control w-full">
+                                        <div className="label">
+                                            <span className="">Content</span>
+                                        </div>
+                                    </label>
+                                    <ReactQuill
+                                        className="custom-quill-editor"
+                                        theme="snow"
+                                        value={content}
+                                        onChange={setContent}
+                                    />
+                                    {contentError && (
+                                        <p className="text-red-500 mt-2 ml-2">
+                                            Content is required
+                                        </p>
+                                    )}
+                                </div>
+                                <div
+                                    className={`border-2 border-dashed ${
+                                        coverPhotoError && "border-red-500"
+                                    } rounded-md p-5 flex flex-col items-center space-y-3`}
+                                >
+                                    <div className="flex items-center gap-5">
+                                        <label
+                                            htmlFor="cover-photo"
+                                            className="btn secondary-btn px-5"
+                                        >
+                                            Upload File
+                                        </label>
+                                        {coverPhoto && (
+                                            <button
+                                                className="btn btn-error text-white px-5"
+                                                onClick={() =>
+                                                    setCoverPhoto("")
+                                                }
+                                            >
+                                                Remove File
+                                            </button>
+                                        )}
+                                    </div>
+                                    <input
+                                        type="file"
+                                        name="cover-photo"
+                                        id="cover-photo"
+                                        onChange={handleImageChange}
+                                        hidden
+                                    />
+                                    {coverPhoto && (
+                                        <>
+                                            <div className="text-center">
+                                                <p>
+                                                    <span className="font-semibold ">
+                                                        File Name:
+                                                    </span>{" "}
+                                                    {coverPhoto.name}
+                                                </p>
+                                                <p>
+                                                    <span className="font-semibold">
+                                                        File Size:
+                                                    </span>{" "}
+                                                    {Math.ceil(coverPhoto.size/1000000)} MB
+                                                </p>
+                                            </div>
+                                            <img
+                                                src={URL.createObjectURL(
+                                                    coverPhoto
+                                                )}
+                                                className="w-full h-64 object-cover rounded-md mt-5"
+                                            />
+                                        </>
+                                    )}
+                                </div>
+                                {coverPhotoError && (
+                                    <p className="text-red-500 mt-2 ml-2">
+                                        Cover Photo is required
+                                    </p>
+                                )}
                             </div>
                         </div>
                         <div className="h-[400px]  bg-[#f9f9fb] rounded-lg ">
@@ -81,7 +178,11 @@ const CreateBlog = () => {
                             </h4>
                         </div>
                     </div>
-                    <button type="submit" className="btn primary-btn mt-5  px-0 md:px-14 w-full md:w-auto">
+                    <button
+                        type="submit"
+                        className="btn primary-btn mt-5  px-0 md:px-14 w-full md:w-auto"
+                        onClick={() => setIsSubmitted(true)}
+                    >
                         Post
                     </button>
                 </form>
