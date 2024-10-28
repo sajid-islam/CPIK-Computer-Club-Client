@@ -6,6 +6,7 @@ import "../../pages/Dashboard/Dashboard.css";
 import CreatableSelect from 'react-select/creatable';
 import makeAnimated from "react-select/animated";
 import PropTypes from "prop-types";
+import axios from "axios";
 
 const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
     // Blog categories for selection
@@ -179,15 +180,25 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
 
     // Handle form submission
     const onSubmit = (data) => {
-        let tags = selectedTags.map((tag) => tag.value);
-        const blogData = {
-            title: data.title,
-            content: content,
-            coverPhoto: coverPhoto,
-            category: selectedCategory.value,
-            tags: tags,
-        };
-        handlePostBlog(blogData); // Post blog data to parent component
+        let tags = selectedTags.map((tag) => tag.value.split(" ").join("-"));
+        const formData = new FormData();
+        formData.append("file", coverPhoto);
+        formData.append("upload_preset", import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
+        formData.append("cloud_name", import.meta.env.VITE_CLOUDINARY_CLOUD_NAME);
+        axios
+            .post(`https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`, formData)
+            .then((res) => {
+                if (res.data.url) {
+                    const blogData = {
+                        title: data.title,
+                        content: content,
+                        coverPhoto: res.data.url,
+                        category: selectedCategory.value.split(" ").join("-"),
+                        tags: tags,
+                    };
+                    handlePostBlog(blogData); // Post blog data to parent component
+                }
+            });
     };
 
     // Handle cover photo selection

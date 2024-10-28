@@ -47,8 +47,8 @@ const Profile = () => {
 
         const formData = new FormData();
         formData.append("file", imageFile);
-        formData.append("upload_preset", "cpik_cm_clup");
-        formData.append("cloud_name", "dmw6sy4dx");
+        formData.append("upload_preset", import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
+        formData.append("cloud_name", import.meta.env.VITE_CLOUDINARY_CLOUD_NAME);
 
         Swal.fire({
             title: "Are you sure?",
@@ -61,7 +61,7 @@ const Profile = () => {
         }).then((result) => {
             if (result.isConfirmed) {
                 axios
-                .post("https://api.cloudinary.com/v1_1/dmw6sy4dx/image/upload", formData)
+                .post(`https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`, formData)
                     .then((res) => {
                         if (res.data.url) {
                             updateProfile(user, {
