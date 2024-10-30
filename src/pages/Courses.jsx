@@ -27,6 +27,10 @@ const Courses = () => {
     const imageWidth = Math.min(innerWidth * 0.9, 640);
     const imageHeight = (innerHeight / 640) * 155;
 
+    if (isPending) {
+        return <Loading />;
+    }
+
     return (
         <>
             <header className="flex justify-center">
@@ -47,54 +51,50 @@ const Courses = () => {
             <main className="px-5 md:px-10 lg:px-28">
                 {/* Courses Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-10">
-                    {isPending ? (
-                        <Loading />
-                    ) : (
-                        courses.map((course) => (
-                            <Link
-                                to={`/courseDetails/${course._id}`}
-                                key={course.course_id}
-                                className="transition duration-100 border hover:shadow-xl min-h-[550px] flex flex-col"
-                            >
-                                <figure>
-                                    <img
-                                        src={course.image}
-                                        alt={course.name + "image"}
+                    {courses.map((course) => (
+                        <Link
+                            to={`/courseDetails/${course._id}`}
+                            key={course.course_id}
+                            className="transition duration-100 border hover:shadow-xl min-h-[550px] flex flex-col"
+                        >
+                            <figure>
+                                <img
+                                    src={course.image}
+                                    alt={course.name + "image"}
+                                />
+                            </figure>
+                            <div className="p-5 space-y-3 flex-grow">
+                                <h4 className="text-[16px] text-[#747474] font-semibold flex items-center gap-2">
+                                    {course.name}
+                                    <div className="text-xs px-2 bg-primary text-white">
+                                        NEW
+                                    </div>
+                                </h4>
+                                <h2 className="card-title text-[22px]">
+                                    {course.title}
+                                </h2>
+                                <p>{course.short_description}</p>
+                                <div className="flex-grow" />{" "}
+                                {/* This spacer ensures content area grows */}
+                            </div>
+                            <div className="card-actions pt-5 flex justify-around -mt-0 text-[#747474] mb-10">
+                                <div className="flex items-center gap-2">
+                                    <SiBookstack
+                                        size={23}
+                                        className="text-primary"
                                     />
-                                </figure>
-                                <div className="p-5 space-y-3 flex-grow">
-                                    <h4 className="text-[16px] text-[#747474] font-semibold flex items-center gap-2">
-                                        {course.name}
-                                        <div className="text-xs px-2 bg-primary text-white">
-                                            NEW
-                                        </div>
-                                    </h4>
-                                    <h2 className="card-title text-[22px]">
-                                        {course.title}
-                                    </h2>
-                                    <p>{course.short_description}</p>
-                                    <div className="flex-grow" />{" "}
-                                    {/* This spacer ensures content area grows */}
+                                    {course.lessons} Lessons
                                 </div>
-                                <div className="card-actions pt-5 flex justify-around -mt-0 text-[#747474] mb-10">
-                                    <div className="flex items-center gap-2">
-                                        <SiBookstack
-                                            size={23}
-                                            className="text-primary"
-                                        />
-                                        {course.lessons} Lessons
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <BsCalendarWeekFill
-                                            size={20}
-                                            className="text-primary"
-                                        />
-                                        {course.duration}
-                                    </div>
+                                <div className="flex items-center gap-2">
+                                    <BsCalendarWeekFill
+                                        size={20}
+                                        className="text-primary"
+                                    />
+                                    {course.duration}
                                 </div>
-                            </Link>
-                        ))
-                    )}
+                            </div>
+                        </Link>
+                    ))}
                 </div>
             </main>
         </>
