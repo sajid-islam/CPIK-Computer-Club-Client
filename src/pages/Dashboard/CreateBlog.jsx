@@ -1,9 +1,9 @@
-import { useContext } from "react";
 import BreadCrumbs from "../../components/BreadCrumbs/BreadCrumbs";
 import CreateAndUpdateBlogForm from "../../components/DashboardComponents/CreateAndUpdateBlogForm";
-import { AuthContext } from "../../context/AuthProvider";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import toast from "react-hot-toast";
+import useUser from "../../hooks/useUser";
+import { useState } from "react";
 
 const CreateBlog = () => {
     const breadcrumbData = [
@@ -20,8 +20,10 @@ const CreateBlog = () => {
         },
     ];
 
-    const { user } = useContext(AuthContext);
+    const { userData } = useUser();
     const axiosPrivate = useAxiosPrivate();
+    const [uploading, setUploading] = useState(false);
+    const [uploaded,setUploaded]= useState(false)
 
     const handlePostBlog = (blogData) => {
         console.log(blogData);
@@ -32,17 +34,15 @@ const CreateBlog = () => {
             coverPhoto,
             category,
             tags,
-            author: {
-                name: user.displayName,
-                email: user.email,
-                image: user.photoURL,
-            },
+            authorId: userData._id,
         };
 
         axiosPrivate
             .post("/blogs", newBlog)
             .then((res) => {
                 if (res.status === 201) {
+                    setUploading(false);
+                    setUploaded(true)
                     return toast.success("Blog Created Successfully");
                 }
             })
@@ -57,7 +57,7 @@ const CreateBlog = () => {
                 <h1 className="text-2xl font-semibold">Create Blog</h1>
                 <BreadCrumbs breadcrumbData={breadcrumbData} />
             </div>
-            <CreateAndUpdateBlogForm handlePostBlog={handlePostBlog} />
+            <CreateAndUpdateBlogForm handlePostBlog={handlePostBlog} uploading={uploading} setUploading={setUploading} uploaded={uploaded} />
         </div>
     );
 };

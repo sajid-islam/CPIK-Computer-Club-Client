@@ -3,12 +3,17 @@ import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { useEffect, useState } from "react";
 import "../../pages/Dashboard/Dashboard.css";
-import CreatableSelect from 'react-select/creatable';
+import CreatableSelect from "react-select/creatable";
 import makeAnimated from "react-select/animated";
 import PropTypes from "prop-types";
 import axios from "axios";
 
-const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
+const CreateAndUpdateBlogForm = ({
+    handlePostBlog,
+    uploading,
+    setUploading,
+    uploaded,
+}) => {
     // Blog categories for selection
     const categories = [
         { value: "programming", label: "Programming" },
@@ -34,7 +39,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "game-development", label: "Game Development" },
         { value: "internships-jobs", label: "Internships & Jobs" },
     ];
-    
+
     const tags = [
         // Programming Languages
         { value: "javascript", label: "JavaScript" },
@@ -49,7 +54,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "go", label: "Go" },
         { value: "kotlin", label: "Kotlin" },
         { value: "rust", label: "Rust" },
-        
+
         // Web Development
         { value: "frontend", label: "Frontend" },
         { value: "backend", label: "Backend" },
@@ -65,14 +70,14 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "gatsby", label: "Gatsby" },
         { value: "sass", label: "SASS" },
         { value: "tailwind", label: "Tailwind CSS" },
-    
+
         // Mobile Development
         { value: "flutter", label: "Flutter" },
         { value: "react-native", label: "React Native" },
         { value: "swift-ui", label: "SwiftUI" },
         { value: "android", label: "Android" },
         { value: "ios", label: "iOS" },
-    
+
         // Data Science & AI
         { value: "data-science", label: "Data Science" },
         { value: "machine-learning", label: "Machine Learning" },
@@ -84,14 +89,14 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "pandas", label: "Pandas" },
         { value: "numpy", label: "NumPy" },
         { value: "keras", label: "Keras" },
-    
+
         // Cybersecurity
         { value: "cybersecurity", label: "Cybersecurity" },
         { value: "ethical-hacking", label: "Ethical Hacking" },
         { value: "penetration-testing", label: "Penetration Testing" },
         { value: "network-security", label: "Network Security" },
         { value: "encryption", label: "Encryption" },
-    
+
         // DevOps & Cloud
         { value: "devops", label: "DevOps" },
         { value: "ci-cd", label: "CI/CD" },
@@ -102,7 +107,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "google-cloud", label: "Google Cloud" },
         { value: "cloud-computing", label: "Cloud Computing" },
         { value: "serverless", label: "Serverless" },
-        
+
         // UI/UX
         { value: "ui-design", label: "UI Design" },
         { value: "ux-design", label: "UX Design" },
@@ -111,14 +116,14 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "adobe-xd", label: "Adobe XD" },
         { value: "design-systems", label: "Design Systems" },
         { value: "user-research", label: "User Research" },
-        
+
         // Hardware & IoT
         { value: "hardware", label: "Hardware" },
         { value: "arduino", label: "Arduino" },
         { value: "raspberry-pi", label: "Raspberry Pi" },
         { value: "iot", label: "IoT" },
         { value: "robotics", label: "Robotics" },
-        
+
         // General Tech
         { value: "technology", label: "Technology" },
         { value: "innovation", label: "Innovation" },
@@ -126,14 +131,14 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "open-source", label: "Open Source" },
         { value: "agile", label: "Agile" },
         { value: "scrum", label: "Scrum" },
-    
+
         // Soft Skills & Career
         { value: "career-advice", label: "Career Advice" },
         { value: "soft-skills", label: "Soft Skills" },
         { value: "networking", label: "Networking" },
         { value: "personal-development", label: "Personal Development" },
         { value: "time-management", label: "Time Management" },
-        
+
         // Events & Club Activities
         { value: "events", label: "Events" },
         { value: "workshops", label: "Workshops" },
@@ -141,8 +146,6 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         { value: "club-meetings", label: "Club Meetings" },
         { value: "student-projects", label: "Student Projects" },
     ];
-    
-    
 
     const animatedComponents = makeAnimated();
 
@@ -176,17 +179,53 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
         register,
         handleSubmit,
         formState: { errors },
+        reset,
     } = useForm();
+
+    useEffect(() => {
+        if (uploaded) {
+            setIsSubmitted(false)
+            reset();
+            setContent("");
+            setCoverPhoto("");
+            setSelectedCategory(null);
+            setSelectedTags([]);
+        }
+    }, [reset, uploaded]);
 
     // Handle form submission
     const onSubmit = (data) => {
+        setUploading(true);
+        
+        if (
+            !coverPhoto ||
+            !content ||
+            !selectedTags.length
+        ) {
+            console.warn("required")
+            setUploading(false);
+            return;
+        }
         let tags = selectedTags.map((tag) => tag.value.split(" ").join("-"));
+        
         const formData = new FormData();
         formData.append("file", coverPhoto);
-        formData.append("upload_preset", import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
-        formData.append("cloud_name", import.meta.env.VITE_CLOUDINARY_CLOUD_NAME);
+        formData.append(
+            !selectedCategory ||
+            "upload_preset",
+            import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
+        );
+        formData.append(
+            "cloud_name",
+            import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
+        );
         axios
-            .post(`https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`, formData)
+            .post(
+                `https://api.cloudinary.com/v1_1/${
+                    import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
+                }/image/upload`,
+                formData
+            )
             .then((res) => {
                 if (res.data.url) {
                     const blogData = {
@@ -361,7 +400,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                     </div>
                                 </label>
                                 <CreatableSelect
-                                    defaultInputValue={""}
+                                    value={selectedCategory}
                                     onChange={setSelectedCategory}
                                     options={categories}
                                     components={animatedComponents}
@@ -383,7 +422,7 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                                     </div>
                                 </label>
                                 <CreatableSelect
-                                    defaultInputValue={""}
+                                    value={selectedTags}
                                     onChange={setSelectedTags}
                                     options={tags}
                                     components={animatedComponents}
@@ -406,7 +445,15 @@ const CreateAndUpdateBlogForm = ({ handlePostBlog }) => {
                     className="btn primary-btn mt-5  px-0 md:px-14 w-full md:w-auto"
                     onClick={() => setIsSubmitted(true)}
                 >
-                    Post
+                    {uploading ? (
+                        <div className="flex justify-center items-center gap-2">
+                            {" "}
+                            <span className="loading loading-spinner text-white w-4"></span>
+                            Uploading
+                        </div>
+                    ) : (
+                        "Post"
+                    )}
                 </button>
             </form>
         </div>
@@ -417,4 +464,7 @@ export default CreateAndUpdateBlogForm;
 
 CreateAndUpdateBlogForm.propTypes = {
     handlePostBlog: PropTypes.func,
+    uploading: PropTypes.bool,
+    setUploading: PropTypes.func,
+    uploaded:PropTypes.bool
 };
