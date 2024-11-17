@@ -1,5 +1,7 @@
 import DOMPurify from "dompurify";
 import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
+
 const ContentPreviewModal = ({ sanitizedContent }) => {
     const [content, setContent] = useState("");
 
@@ -73,3 +75,7 @@ const ContentPreviewModal = ({ sanitizedContent }) => {
 };
 
 export default ContentPreviewModal;
+
+ContentPreviewModal.propTypes = {
+    sanitizedContent: PropTypes.string,
+};
