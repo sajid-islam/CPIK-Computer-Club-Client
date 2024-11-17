@@ -74,10 +74,20 @@ const Drawer = ({ setShowDashboard, showDashboard }) => {
                                 </li>
                             </>
                         )}
-                        {userRole.role !== "user" && (
+                        {userRole.role !== "admin" && (
                             <>
                                 <li>
                                     <NavLink to={"/dashboard/myBlogs"}>
+                                        <BsFillFilePostFill size={22} />
+                                        Blogs
+                                    </NavLink>
+                                </li>
+                            </>
+                        )}
+                        {userRole.role === "admin" && (
+                            <>
+                                <li>
+                                    <NavLink to={"/dashboard/allBlogs"}>
                                         <BsFillFilePostFill size={22} />
                                         Blogs
                                     </NavLink>

@@ -19,6 +19,7 @@ import NormalUserRoute from "./NormalUserRoute";
 import MembersList from "../pages/Dashboard/MembersList";
 import MyBlogs from "../pages/Dashboard/MyBlogs";
 import CreateBlog from "../pages/Dashboard/CreateBlog";
+import AllBlogs from "../pages/Dashboard/AllBlogs";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -102,13 +103,17 @@ const router = createBrowserRouter([
                 element: <MembersList />,
             },
             {
-                path:"myBlogs",
-                element:<MyBlogs/>
+                path: "myBlogs",
+                element: <MyBlogs />,
             },
             {
-                path:"myBlogs/create-a-blog",
-                element:<CreateBlog/>
-            }
+                path: "create-a-blog",
+                element: <CreateBlog />,
+            },
+            {
+                path: "allBlogs",
+                element: <AllBlogs />,
+            },
         ],
     },
 ]);
