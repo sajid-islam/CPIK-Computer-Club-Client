@@ -18,3 +18,17 @@
     border-right: solid #d2d4d7 1px !important;
     border-left: solid #d2d4d7 1px !important;
 }
+
+/* From Uiverse.io by Praashoo7 */ 
+.publish-btn {
+    transition: .1s ease-in-out, .4s color;
+  }
+  
+  .publish-btn:active {
+    transform: translateX(0.1em) translateY(0.1em);
+  }
+  .publish-btn:disabled{
+    background-color: #d3d3d3;
+    color: #737337;
+    transform: none;
+  }

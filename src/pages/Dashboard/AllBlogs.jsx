@@ -3,6 +3,8 @@ import BreadCrumbs from "../../components/BreadCrumbs/BreadCrumbs";
 import { MdPostAdd } from "react-icons/md";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
+import { MdOutlinePublish } from "react-icons/md";
+import "./Dashboard.css";
 
 import {
     createColumnHelper,
@@ -12,6 +14,8 @@ import {
 } from "@tanstack/react-table";
 import { useMemo } from "react";
 import ContentPreviewModal from "../../components/DashboardComponents/ContentPreviewModal";
+import { toast } from "react-hot-toast";
+import  Swal  from "sweetalert2";
 
 const AllBlogs = () => {
     const axiosPrivate = useAxiosPrivate();
@@ -21,11 +25,10 @@ const AllBlogs = () => {
         { path: "/dashboard/allBlogs", label: "Blogs" },
     ];
 
-    const { data: blogs = [] } = useQuery({
+    const { data: blogs = [], refetch } = useQuery({
         queryKey: ["Unpublished Blogs"],
         queryFn: async () => {
             const res = await axiosPrivate.get("/blogs");
-            console.log(res);
             const blogsWithAuthor = await Promise.all(
                 res.data.map(async (blog) => {
                     const authorRes = await axiosPrivate.get(
@@ -38,7 +41,28 @@ const AllBlogs = () => {
             return blogsWithAuthor;
         },
     });
-    console.log(blogs);
+
+    const handlePublishBlog = (id) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            imageUrl:"https://i.postimg.cc/W1wt2Ct9/Questions-bro.png",
+            imageHeight:"200px",
+            showCancelButton: true,
+            confirmButtonColor: "#002340",
+            cancelButtonColor: "#fffff",
+            confirmButtonText: "Yes, Publish it!",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axiosPrivate.post(`/blogs/publish/${id}`).then((res) => {
+                    if (res.status === 200) {
+                        toast.success("Blog Published");
+                        refetch();
+                    }
+                });
+            }
+        });
+    };
 
     const data = useMemo(() => blogs, [blogs]);
 
@@ -54,7 +78,8 @@ const AllBlogs = () => {
                 <img
                     src={info.getValue()}
                     alt="author_image"
-                    className="h-10 rounded-sm"
+                    className="h-10 rounded-sm object-cover"
+            
                 />
             ),
             header: "Cover",
@@ -78,22 +103,56 @@ const AllBlogs = () => {
             ),
             header: "Title",
         }),
-        columnHelper.accessor("content", {
-            cell: (info) => (
+        columnHelper.display({
+            cell: ({ row }) => (
                 <>
                     <div
                         onClick={() =>
-                            document.getElementById("my_modal_3").showModal()
+                            document
+                                .getElementById(`my_modal_${row.original._id}`)
+                                .showModal()
                         }
                         className="cursor-pointer p-1 rounded-md hover:bg-gray-200"
                         dangerouslySetInnerHTML={{
-                            __html: info.getValue().slice(0, 50) + "...",
+                            __html: row.original.content.slice(0, 50) + "...",
                         }}
                     />
-                    <ContentPreviewModal sanitizedContent={info.getValue()} />
+                    <ContentPreviewModal
+                        sanitizedContent={row.original.content}
+                        id={row.original._id}
+                    />
                 </>
             ),
             header: "Content",
+        }),
+        columnHelper.accessor("status", {
+            cell: (info) => (
+                <button
+                    className={`py-1 px-2 rounded-md cursor-text ${
+                        info.getValue() === "Unpublished" &&
+                        "bg-yellow-100 hover:bg-yellow-100 text-yellow-600 border-0"
+                    }
+                    ${
+                        info.getValue() === "Published" &&
+                        "bg-green-100 text-green-600"
+                    }`}
+                >
+                    {info.getValue()}
+                </button>
+            ),
+            header: "Status",
+        }),
+        columnHelper.display({
+            cell: ({ row }) => (
+                <button
+                    disabled={row.original.status === "Published"}
+                    onClick={() => handlePublishBlog(row.original._id)}
+                    className="flex items-center gap-1 w-full bg-green-100 text-green-600 py-1 px-2 rounded-md publish-btn shadow"
+                >
+                    Publish <MdOutlinePublish size={15} />
+                </button>
+            ),
+            header: "Action",
         }),
     ];
 

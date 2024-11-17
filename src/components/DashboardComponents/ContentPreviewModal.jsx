@@ -2,7 +2,7 @@ import DOMPurify from "dompurify";
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 
-const ContentPreviewModal = ({ sanitizedContent }) => {
+const ContentPreviewModal = ({ sanitizedContent, id }) => {
     const [content, setContent] = useState("");
 
     useEffect(() => {
@@ -55,8 +55,8 @@ const ContentPreviewModal = ({ sanitizedContent }) => {
     }, [sanitizedContent]);
     return (
         <div>
-            <dialog id="my_modal_3" className="modal">
-                <div className="modal-box w-1/2">
+            <dialog id={`my_modal_${id}`} className="modal">
+                <div className="modal-box">
                     <form method="dialog">
                         {/* if there is a button in form, it will close the modal */}
                         <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
@@ -78,4 +78,5 @@ export default ContentPreviewModal;
 
 ContentPreviewModal.propTypes = {
     sanitizedContent: PropTypes.string,
+    id: PropTypes.string,
 };
