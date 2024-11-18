@@ -14,7 +14,7 @@ const Root = () => {
     useEffect(() => {
         const timer = setTimeout(() => {
             setIsAnimationComplete(true);
-        }, 3000); // Match the animation duration (1.5s)
+        }, 3000);
 
         return () => clearTimeout(timer); // Cleanup the timer
     }, []);
@@ -63,16 +63,9 @@ const Root = () => {
                         variants={loadingContainerVariants}
                     >
                         {/* Logo Animation */}
-                        <motion.div
-                            style={{
-                                width: "80px",
-                                height: "80px",
-                                backgroundColor: "#00a8e8",
-                                borderRadius: "50%",
-                            }}
-                            animate={{
-                                rotate: [0, 360],
-                            }}
+                        <motion.img
+                        className="w-[80px] h-[80px]"
+                            src="https://i.postimg.cc/dt2cNjr2/club-profile-photoaidcom-cropped.png"
                             transition={{
                                 duration: 2,
                                 repeat: Infinity,
