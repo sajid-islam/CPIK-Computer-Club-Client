@@ -15,7 +15,7 @@ import {
 import { useMemo } from "react";
 import ContentPreviewModal from "../../components/DashboardComponents/ContentPreviewModal";
 import { toast } from "react-hot-toast";
-import  Swal  from "sweetalert2";
+import Swal from "sweetalert2";
 
 const AllBlogs = () => {
     const axiosPrivate = useAxiosPrivate();
@@ -46,8 +46,8 @@ const AllBlogs = () => {
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
-            imageUrl:"https://i.postimg.cc/W1wt2Ct9/Questions-bro.png",
-            imageHeight:"200px",
+            imageUrl: "https://i.postimg.cc/W1wt2Ct9/Questions-bro.png",
+            imageHeight: "200px",
             showCancelButton: true,
             confirmButtonColor: "#002340",
             cancelButtonColor: "#fffff",
@@ -79,7 +79,6 @@ const AllBlogs = () => {
                     src={info.getValue()}
                     alt="author_image"
                     className="h-10 rounded-sm object-cover"
-            
                 />
             ),
             header: "Cover",
@@ -174,41 +173,47 @@ const AllBlogs = () => {
                     <MdPostAdd size={20} />
                 </Link>
             </div>
-            <div className="overflow-x-auto mt-10">
-                <table className="table border">
-                    <thead>
-                        {table.getHeaderGroups().map((headerGroup) => (
-                            <tr key={headerGroup.id}>
-                                {headerGroup.headers.map((header) => (
-                                    <th key={header.id}>
-                                        {header.isPlaceholder
-                                            ? null
-                                            : flexRender(
-                                                  header.column.columnDef
-                                                      .header,
-                                                  header.getContext()
-                                              )}
-                                    </th>
-                                ))}
-                            </tr>
-                        ))}
-                    </thead>
-                    <tbody>
-                        {table.getRowModel().rows.map((row) => (
-                            <tr key={row.id}>
-                                {row.getVisibleCells().map((cell) => (
-                                    <td key={cell.id}>
-                                        {flexRender(
-                                            cell.column.columnDef.cell,
-                                            cell.getContext()
-                                        )}
-                                    </td>
-                                ))}
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+            {blogs.length > 0 ? (
+                <div className="overflow-x-auto mt-10">
+                    <table className="table border">
+                        <thead>
+                            {table.getHeaderGroups().map((headerGroup) => (
+                                <tr key={headerGroup.id}>
+                                    {headerGroup.headers.map((header) => (
+                                        <th key={header.id}>
+                                            {header.isPlaceholder
+                                                ? null
+                                                : flexRender(
+                                                      header.column.columnDef
+                                                          .header,
+                                                      header.getContext()
+                                                  )}
+                                        </th>
+                                    ))}
+                                </tr>
+                            ))}
+                        </thead>
+                        <tbody>
+                            {table.getRowModel().rows.map((row) => (
+                                <tr key={row.id}>
+                                    {row.getVisibleCells().map((cell) => (
+                                        <td key={cell.id}>
+                                            {flexRender(
+                                                cell.column.columnDef.cell,
+                                                cell.getContext()
+                                            )}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            ) : (
+                <h1 className="text-3xl mt-20 font-bold text-center">
+                    No Blogs Available
+                </h1>
+            )}
         </section>
     );
 };

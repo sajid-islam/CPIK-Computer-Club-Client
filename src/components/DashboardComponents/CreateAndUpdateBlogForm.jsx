@@ -373,10 +373,10 @@ const CreateAndUpdateBlogForm = ({
                         </h4>
                         <div className="p-5 space-y-5">
                             <div>
-                                {/* Publish date */}
+                                {/* Create date */}
                                 <label className="form-control w-full">
                                     <div className="label">
-                                        <span className="">Publish Date</span>
+                                        <span className="">Create Date</span>
                                     </div>
                                     <input
                                         type="date"

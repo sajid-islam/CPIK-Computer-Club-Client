@@ -270,7 +270,7 @@ const MembersList = () => {
                     </table>
                 </div>
             ) : (
-                <h1 className="text-3xl font-bold text-center">
+                <h1 className="text-3xl mt-20 font-bold text-center">
                     No Members Found
                 </h1>
             )}
