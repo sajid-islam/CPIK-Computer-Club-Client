@@ -4,15 +4,19 @@ import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import toast from "react-hot-toast";
 import useUser from "../../hooks/useUser";
 import { useState } from "react";
+import useUserRole from "../../hooks/useUserRole";
 
 const CreateBlog = () => {
+    const { userRole } = useUserRole();
     const breadcrumbData = [
         {
             path: "/dashboard/dashboardHome",
             label: "Dashboard",
         },
         {
-            path: "/dashboard/myBlogs",
+            path: `/dashboard/${
+                userRole.role === "admin" ? "allBlogs" : "myBlogs"
+            }`,
             label: "Blogs",
         },
         {
@@ -23,7 +27,7 @@ const CreateBlog = () => {
     const { userData } = useUser();
     const axiosPrivate = useAxiosPrivate();
     const [uploading, setUploading] = useState(false);
-    const [uploaded,setUploaded]= useState(false)
+    const [uploaded, setUploaded] = useState(false);
 
     const handlePostBlog = (blogData) => {
         console.log(blogData);
@@ -42,7 +46,7 @@ const CreateBlog = () => {
             .then((res) => {
                 if (res.status === 201) {
                     setUploading(false);
-                    setUploaded(true)
+                    setUploaded(true);
                     return toast.success("Blog Created Successfully");
                 }
             })
@@ -57,7 +61,12 @@ const CreateBlog = () => {
                 <h1 className="text-2xl font-semibold">Create Blog</h1>
                 <BreadCrumbs breadcrumbData={breadcrumbData} />
             </div>
-            <CreateAndUpdateBlogForm handlePostBlog={handlePostBlog} uploading={uploading} setUploading={setUploading} uploaded={uploaded} />
+            <CreateAndUpdateBlogForm
+                handlePostBlog={handlePostBlog}
+                uploading={uploading}
+                setUploading={setUploading}
+                uploaded={uploaded}
+            />
         </div>
     );
 };
