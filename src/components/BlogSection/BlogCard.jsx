@@ -1,98 +1,39 @@
-import { HiOutlineDotsVertical } from "react-icons/hi";
-import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
-import { IoBookmarkOutline } from "react-icons/io5";
-import { FaRegEdit } from "react-icons/fa";
-import { MdDeleteForever } from "react-icons/md";
+import moment from "moment";
+import { Link } from "react-router-dom";
 
 const BlogCard = ({ blog }) => {
-  return (
-    <div className="">
-      <div className="rounded-md shadow-md sm:w-full dark:bg-gray-50 dark:text-gray-800 transition duration-300 ease-in transform hover:-translate-y-1 hover:shadow-lg flex flex-col">
-        <div className="flex items-center justify-between p-3">
-          <div className="flex items-center space-x-2">
+    const {_id, title, coverPhoto, category, date, author } = blog;
+    return (
+        <Link to={`/blog/${_id}`} className="shadow-lg rounded-2xl hover:cursor-pointer h-[440px] flex flex-col">
             <img
-              src={blog.author.image}
-              alt=""
-              className="object-cover object-center w-8 h-8 rounded-full shadow-sm dark:bg-gray-500 dark:border-gray-300"
+                src={coverPhoto}
+                className="rounded-tl-2xl rounded-tr-2xl w-full h-[220px] object-cover"
+                alt="coverPhoto"
             />
-            <div className="-space-y-1">
-              <h2 className="text-sm font-semibold leading-none">
-                {blog.user_name}
-              </h2>
-              <span className="inline-block text-xs leading-none dark:text-gray-600">
-                {blog.date}
-              </span>
+            <div className="py-4 px-3 space-y-4 flex-1">
+                <p className="bg-black w-fit rounded-full px-2 text-white">
+                    {category}
+                </p>
+                <h1 title={title} className="text-2xl font-semibold hover:text-blue-500 hover:underline">{title.slice(0, 40)}{title.length > 40 && "..."}</h1>
             </div>
-          </div>
-          {/* Options */}
-          <div>
-            <details className="dropdown">
-              <summary className="btn btn-ghost btn-circle">
-                <HiOutlineDotsVertical className="w-5 h-5" />
-              </summary>
-              <ul className="menu dropdown-content bg-base-100 rounded-box z-[1] mt-1 w-16 p- shadow">
-                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg">
-                  <p>
-                    <IoBookmarkOutline className="w-5 h-6" />
-                  </p>
-                  {/* Tooltip */}
-                  <span className="absolute right-full ml-2 whitespace-nowrap bg-gray-700 text-white text-sm px-2 py-1 rounded hidden group-hover:block">
-                    Bookmark
-                  </span>
-                </li>
-                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg">
-                  <p>
-                    <FaRegEdit className="w-5 h-6" />
-                  </p>
-                  {/* Tooltip */}
-                  <span className="absolute right-full ml-2 whitespace-nowrap bg-gray-700 text-white text-sm px-2 py-1 rounded hidden group-hover:block">
-                    Edit Blog
-                  </span>
-                </li>
-                <li className="relative group hover:bg-gray-300 hover:text-gray-900 hover:rounded-lg ">
-                  <p>
-                    <MdDeleteForever className="w-5 h-6 " />
-                  </p>
-                  {/* Tooltip */}
-                  <span className="absolute right-full ml-2 whitespace-nowrap bg-gray-700 text-white text-sm px-2 py-1 rounded hidden group-hover:block">
-                    Delete
-                  </span>
-                </li>
-              </ul>
-            </details>
-          </div>
-        </div>
-        <Link to={`/blog/${blog._id}`}>
-          <img
-            src={blog.coverPhoto}
-            alt=""
-            className="object-cover object-center w-full h-72 dark:bg-gray-500"
-          />
+            <div className="flex gap-3 py-4 px-3">
+                <img
+                    src={author.image}
+                    className="w-12 h-12 rounded-full"
+                    alt="author image"
+                />
+                <div>
+                    <p className="font-semibold">{author.name}</p>
+                    <p className="text-[#737373]">{moment(date).fromNow()}</p>
+                </div>
+            </div>
         </Link>
-        <div className="p-3 pb-5">
-          <div className="space-y-3">
-            <Link to={`/blog/${blog._id}`} className="block">
-              <p className="text-xl font-semibold hover:underline capitalize line-clamp-2">
-                {blog.title}
-              </p>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default BlogCard;
 
 BlogCard.propTypes = {
-  blog: PropTypes.shape({
-    profile_img: PropTypes.string,
-    user_name: PropTypes.string,
-    date: PropTypes.string,
-    banner: PropTypes.string,
-    id: PropTypes.number,
-    title: PropTypes.string,
-  }).isRequired,
+    blog: PropTypes.object,
 };

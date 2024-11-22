@@ -14,7 +14,7 @@ const Blog = () => {
   }
 
   return (
-    <div className="py-10">
+    <div className="max-w-7xl mx-auto">
       <div className="w-full text-center mb-12 ">
         <h1 className="text-5xl font-extrabold text-gray-800 mt-2">
           Our Blogs
@@ -24,11 +24,10 @@ const Blog = () => {
         </p>
       </div>
 
-      <div className="px-5 md:px-10 lg:px-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 justify-center items-center">
+      <div className="px-5 md:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 justify-center items-center">
         {blogs.map((blog) => (
           <div
             key={blog._id}
-            className="transform transition-all duration-300 hover:scale-105"
           >
             <BlogCard blog={blog} />
           </div>
