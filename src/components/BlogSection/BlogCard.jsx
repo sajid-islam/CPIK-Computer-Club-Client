@@ -12,7 +12,7 @@ const BlogCard = ({ blog }) => {
         <div className="flex items-center justify-between p-3">
           <div className="flex items-center space-x-2">
             <img
-              src={blog.profile_img}
+              src={blog.author.image}
               alt=""
               className="object-cover object-center w-8 h-8 rounded-full shadow-sm dark:bg-gray-500 dark:border-gray-300"
             />
@@ -63,16 +63,16 @@ const BlogCard = ({ blog }) => {
             </details>
           </div>
         </div>
-        <Link to={`/blog/${blog.id}`}>
+        <Link to={`/blog/${blog._id}`}>
           <img
-            src={blog.banner}
+            src={blog.coverPhoto}
             alt=""
             className="object-cover object-center w-full h-72 dark:bg-gray-500"
           />
         </Link>
         <div className="p-3 pb-5">
           <div className="space-y-3">
-            <Link to={`/blog/${blog.id}`} className="block">
+            <Link to={`/blog/${blog._id}`} className="block">
               <p className="text-xl font-semibold hover:underline capitalize line-clamp-2">
                 {blog.title}
               </p>
