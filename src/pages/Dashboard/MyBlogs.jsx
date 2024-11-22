@@ -14,7 +14,7 @@ const MyBlogs = () => {
                     <h3 className="text-2xl font-semibold">Blogs</h3>
                     <BreadCrumbs breadcrumbData={breadcrumbData} />
                 </div>
-                <Link to="/dashboard/myBlogs/create-a-blog" className="btn primary-btn">
+                <Link to="/dashboard/create-a-blog" className="btn primary-btn">
                     <button>Create New</button>
                     <MdPostAdd size={20} />
                 </Link>

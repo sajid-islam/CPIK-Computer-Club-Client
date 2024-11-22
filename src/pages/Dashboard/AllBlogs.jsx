@@ -4,15 +4,17 @@ import { MdPostAdd } from "react-icons/md";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import { MdOutlinePublish } from "react-icons/md";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import "./Dashboard.css";
 
 import {
     createColumnHelper,
     flexRender,
     getCoreRowModel,
+    getPaginationRowModel,
     useReactTable,
 } from "@tanstack/react-table";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import ContentPreviewModal from "../../components/DashboardComponents/ContentPreviewModal";
 import { toast } from "react-hot-toast";
 import Swal from "sweetalert2";
@@ -155,10 +157,20 @@ const AllBlogs = () => {
         }),
     ];
 
+    const [pagination, setPagination] = useState({
+        pageIndex: 0,
+        pageSize: 5,
+    });
+
     const table = useReactTable({
         data,
         columns,
         getCoreRowModel: getCoreRowModel(),
+        getPaginationRowModel: getPaginationRowModel(),
+        onPaginationChange: setPagination,
+        state: {
+            pagination,
+        },
     });
 
     return (
@@ -208,6 +220,22 @@ const AllBlogs = () => {
                             ))}
                         </tbody>
                     </table>
+                    <div className="flex justify-between mt-3 px-4">
+                        <button
+                            onClick={() => table.previousPage()}
+                            disabled={!table.getCanPreviousPage()}
+                            className="border-2 rounded-md border-secondary text-secondary p-2 hover:bg-secondary hover:text-white transition duration-200"
+                        >
+                            <FaArrowLeft />
+                        </button>
+                        <button
+                            onClick={() => table.nextPage()}
+                            disabled={!table.getCanNextPage()}
+                            className="border-2 rounded-md border-secondary text-secondary p-2 hover:bg-secondary hover:text-white transition duration-200"
+                        >
+                            <FaArrowRight />
+                        </button>
+                    </div>
                 </div>
             ) : (
                 <h1 className="text-3xl mt-20 font-bold text-center">
