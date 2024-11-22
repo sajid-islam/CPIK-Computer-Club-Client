@@ -197,7 +197,7 @@ const AllBlogs = () => {
             {blogs.length > 0 ? (
                 <div className="mt-10">
                     <div className="flex flex-col md:flex-row gap-5">
-                        <label className="input input-bordered flex items-center gap-2">
+                        <label className="input input-bordered flex items-center gap-2 w-full md:max-w-xs">
                             <input
                                 value={filtering}
                                 onChange={(e) => setFiltering(e.target.value)}
@@ -229,7 +229,7 @@ const AllBlogs = () => {
                                     ]);
                                 }
                             }}
-                            className="select select-bordered w-full max-w-xs"
+                            className="select select-bordered w-full md:max-w-xs"
                         >
                             <option disabled value="">
                                 Status
