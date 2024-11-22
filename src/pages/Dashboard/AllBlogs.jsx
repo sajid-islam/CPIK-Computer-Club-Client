@@ -143,7 +143,7 @@ const AllBlogs = () => {
                 </button>
             ),
             header: "Status",
-            filterFn:"equals"
+            filterFn: "equals",
         }),
         columnHelper.display({
             cell: ({ row }) => (
@@ -220,16 +220,21 @@ const AllBlogs = () => {
                         </label>
                         <select
                             defaultValue=""
-                            onChange={(e) =>
-                                setColumnFilters([
-                                    { id: "status", value: e.target.value },
-                                ])
-                            }
+                            onChange={(e) => {
+                                if (e.target.value === "") {
+                                    return setColumnFilters([]);
+                                } else {
+                                    setColumnFilters([
+                                        { id: "status", value: e.target.value },
+                                    ]);
+                                }
+                            }}
                             className="select select-bordered w-full max-w-xs"
                         >
-                            <option value="">
+                            <option disabled value="">
                                 Status
                             </option>
+                            <option value="">All</option>
                             <option value="Published">Published</option>
                             <option value="Unpublished">Unpublished</option>
                         </select>
@@ -269,22 +274,24 @@ const AllBlogs = () => {
                             </tbody>
                         </table>
                     </div>
-                    <div className="flex justify-between mt-3 px-4">
-                        <button
-                            onClick={() => table.previousPage()}
-                            disabled={!table.getCanPreviousPage()}
-                            className="border-2 rounded-md border-secondary text-secondary p-2 hover:bg-secondary hover:text-white transition duration-200"
-                        >
-                            <FaArrowLeft />
-                        </button>
-                        <button
-                            onClick={() => table.nextPage()}
-                            disabled={!table.getCanNextPage()}
-                            className="border-2 rounded-md border-secondary text-secondary p-2 hover:bg-secondary hover:text-white transition duration-200"
-                        >
-                            <FaArrowRight />
-                        </button>
-                    </div>
+                    {blogs.length > 5 && (
+                        <div className="flex justify-between mt-3 px-4">
+                            <button
+                                onClick={() => table.previousPage()}
+                                disabled={!table.getCanPreviousPage()}
+                                className="border-2 rounded-md border-secondary text-secondary p-2 hover:bg-secondary hover:text-white transition duration-200"
+                            >
+                                <FaArrowLeft />
+                            </button>
+                            <button
+                                onClick={() => table.nextPage()}
+                                disabled={!table.getCanNextPage()}
+                                className="border-2 rounded-md border-secondary text-secondary p-2 hover:bg-secondary hover:text-white transition duration-200"
+                            >
+                                <FaArrowRight />
+                            </button>
+                        </div>
+                    )}
                 </div>
             ) : (
                 <h1 className="text-3xl mt-20 font-bold text-center">
