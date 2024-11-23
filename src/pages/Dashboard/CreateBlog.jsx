@@ -31,13 +31,14 @@ const CreateBlog = () => {
 
     const handlePostBlog = (blogData) => {
         console.log(blogData);
-        const { title, content, coverPhoto, category, tags } = blogData;
+        const { title, content, coverPhoto, category, tags, slug } = blogData;
         const newBlog = {
             title,
             content,
             coverPhoto,
             category,
             tags,
+            slug,
             authorId: userData._id,
         };
 

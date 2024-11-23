@@ -234,6 +234,7 @@ const CreateAndUpdateBlogForm = ({
                         coverPhoto: res.data.url,
                         category: selectedCategory.value.split(" ").join("-"),
                         tags: tags,
+                        slug:data.title.split(" ").join("-").toLowerCase()
                     };
                     handlePostBlog(blogData); // Post blog data to parent component
                 }

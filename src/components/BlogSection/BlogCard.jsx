@@ -3,9 +3,9 @@ import moment from "moment";
 import { Link } from "react-router-dom";
 
 const BlogCard = ({ blog }) => {
-    const {_id, title, coverPhoto, category, date, author } = blog;
+    const {slug,title, coverPhoto, category, date, author } = blog;
     return (
-        <Link to={`/blog/${_id}`} className="shadow-lg rounded-2xl hover:cursor-pointer h-[440px] flex flex-col">
+        <Link to={`/blog/${slug}`} className="shadow-lg rounded-2xl hover:cursor-pointer h-[440px] flex flex-col">
             <img
                 src={coverPhoto}
                 className="rounded-tl-2xl rounded-tr-2xl w-full h-[220px] object-cover"
