@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
-import axios from "axios";
 import { FaCircleArrowLeft } from "react-icons/fa6";
 import {
     FaRegComment,
@@ -13,12 +12,14 @@ import {
 import Swal from "sweetalert2";
 import { BiLike } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
+import Loading from "../Loading/Loading";
+import DOMPurify from "dompurify";
 
-const BlogDescription = () => {
-    const { id } = useParams();
-    const [blog, setBlog] = useState(null);
-    const [error, setError] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
+const BlogDetails = () => {
+    const axiosPublic = useAxiosPublic();
+    const { slug } = useParams();
 
     // States for like and share
     const [showSharePopup, setShowSharePopup] = useState(false);
@@ -27,35 +28,59 @@ const BlogDescription = () => {
 
     // scroll for the comment section
     const commentSectionRef = useRef(null);
+    const [content, setContent] = useState("");
+
+    const { data: blog = {}, isLoading } = useQuery({
+        queryKey: ["blog details"],
+        queryFn: async () => {
+            const res = await axiosPublic.get(`/blogs/${slug}`);
+            const authorRes = await axiosPublic.get(
+                `/users/findAuthor/${res.data.authorId}`
+            );
+            return { ...res.data, author: authorRes.data };
+        },
+    });
 
     useEffect(() => {
-        const fetchBlog = async () => {
-            try {
-                const res = await axios("/Blogs.json");
-                const foundBlog = res.data.find((b) => b.id === parseInt(id));
-                setBlog(foundBlog);
-                setIsLoading(false);
-            } catch (error) {
-                console.error("Error fetching blog data:", error);
-                setError("Error fetching blog data");
-                setIsLoading(false);
-            }
-        };
+        const sanitizedContent = DOMPurify.sanitize(blog.content);
+        const contentWithClasses = sanitizedContent
+            .replace(/<p>/g, '<p class="text-gray-800 my-4">') // Add margin and text color to <p>
+            .replace(/<h1>/g, '<h1 class="text-2xl font-extrabold my-4">') // Large title
+            .replace(/<h2>/g, '<h2 class="text-xl font-bold my-4">') // Secondary heading
+            .replace(/<h3>/g, '<h3 class="text-lg font-semibold my-3">') // Tertiary heading
+            .replace(/<h4>/g, '<h4 class="text-md font-medium my-2">') // Smaller heading
+            .replace(/<h5>/g, '<h5 class="text-sm font-medium my-2">') // Even smaller heading
+            .replace(/<h6>/g, '<h6 class="text-xs font-medium my-2">') // Smallest heading
+            .replace(/<ul>/g, '<ul class="list-disc pl-6 my-2">') // Style unordered lists
+            .replace(/<ol>/g, '<ol class="list-decimal pl-6 my-2">') // Style ordered lists
+            .replace(/<li>/g, '<li class="my-1">') // List item margin
+            .replace(/<a>/g, '<a class="text-blue-600 hover:underline">') // Link styling
+            .replace(
+                /<code>/g,
+                '<code class="bg-[#293138] p-1 rounded-md text-sm font-mono">'
+            ) // Code block
 
-        fetchBlog();
-    }, [id]);
-
-    if (isLoading) {
-        return (
-            <div className="w-full h-screen flex justify-center items-center">
-                <span className="loading loading-bars loading-lg text-3xl"></span>
-            </div>
-        );
-    }
-
-    if (error) {
-        return <div>{error}</div>;
-    }
+            .replace(
+                /<table>/g,
+                '<table class="table-auto w-full border-collapse my-4">'
+            ) // Table styling
+            .replace(/<th>/g, '<th class="border-b px-4 py-2 text-left">') // Table header cell
+            .replace(/<tr>/g, '<tr class="border-b">') // Table row styling
+            .replace(/<td>/g, '<td class="px-4 py-2">') // Table data cell
+            .replace(
+                /<img>/g,
+                '<img class="max-w-full h-auto rounded-md my-2" />'
+            ) // Image styling
+            .replace(
+                /<blockquote>/g,
+                '<blockquote class="border-l-4 pl-4 italic text-gray-600 my-4">'
+            ) // Blockquote styling
+            .replace(/<strong>/g, '<strong class="font-semibold">') // Bold text
+            .replace(/<em>/g, '<em class="italic">') // Italic text
+            .replace(/<br>/g, '<br class="my-2">') // Line break with margin
+            .replace(/<hr>/g, '<hr class="my-4 border-t-2 border-gray-300">'); // Horizontal rule with margin
+        setContent(contentWithClasses);
+    }, [blog.content]);
 
     // popup for share
     const toggleSharePopup = () => {
@@ -93,35 +118,39 @@ const BlogDescription = () => {
         commentSectionRef.current?.scrollIntoView({ behavior: "smooth" });
     };
 
+    if (isLoading) {
+        return <Loading />;
+    }
+
     return (
-        <div className="p-5 md:px-10 lg:px-28">
+        <div className="p-5 md:px-10 max-w-4xl mx-auto">
             <div className="fixed top-16 lg:top-20 left-3 md:left-10 lg:left-20">
                 <Link to="/blog">
-                    <button className="font-bold rounded-full shadow-lg shadow-gray-700 hover:bg-sky-400 hover:text-white hover:shadow-gray-900 hover:shadow-900 ">
                         <FaCircleArrowLeft className="w-8 h-8" />
-                    </button>
                 </Link>
             </div>
             <div className="p-4">
                 <div className="space-y-4">
                     <div className="space-y-2">
                         <img
-                            src={blog.banner}
+                            src={blog.coverPhoto}
                             alt=""
-                            className="block object-cover object-center w-full rounded-md h-96 dark:bg-gray-500"
+                            className="block object-cover object-center w-full rounded-md  dark:bg-gray-500"
                         />
                         <div className="flex items-center space-x-2 pt-4">
                             <img
-                                src={blog.profile_img}
+                                src={blog.author.image}
                                 alt=""
                                 className="object-cover object-center w-12 h-12 rounded-full shadow-lg dark:bg-gray-500 dark:border-gray-300"
                             />
                             <div className="-space-y-1">
                                 <h2 className="text-lg font-semibold leading-none">
-                                    {blog.user_name}
+                                    {blog.author.name}
                                 </h2>
                                 <span className="inline-block text-sm leading-none dark:text-gray-600">
-                                    {blog.date}
+                                    {new Date(
+                                        blog.publishedDate.split("T")[0]
+                                    ).toDateString()}
                                 </span>
                             </div>
                         </div>
@@ -132,12 +161,10 @@ const BlogDescription = () => {
                                 {blog.title}
                             </h3>
                         </a>
-                        <p className="text-xl dark:text-gray-700">
-                            {blog.category}
-                        </p>
-                        <p className="leading-snug dark:text-gray-600 text-lg">
-                            {blog.long_description}
-                        </p>
+                        <p
+                            className="leading-snug dark:text-gray-600 text-lg"
+                            dangerouslySetInnerHTML={{ __html:content }}
+                        />
                     </div>
 
                     {/* like, share, comment */}
@@ -284,4 +311,4 @@ const BlogDescription = () => {
     );
 };
 
-export default BlogDescription;
+export default BlogDetails;

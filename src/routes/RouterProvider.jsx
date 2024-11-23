@@ -5,7 +5,7 @@ import ErrorPage from "../pages/ErrorPage";
 import Courses from "../pages/Courses";
 import CourseDetails from "../pages/CourseDetails";
 import Blog from "../pages/Blog";
-import BlogDescription from "../components/BlogSection/BlogDescription";
+import BlogDetails from "../components/BlogSection/BlogDetails";
 import SignIn from "../pages/auth/SignIn";
 import Register from "../pages/auth/Register";
 import Profile from "../pages/Profile";
@@ -43,8 +43,8 @@ const router = createBrowserRouter([
                 element: <Blog />,
             },
             {
-                path: "/blog/:id",
-                element: <BlogDescription />,
+                path: "/blog/:slug",
+                element: <BlogDetails />,
             },
             {
                 path: "/signIn",
