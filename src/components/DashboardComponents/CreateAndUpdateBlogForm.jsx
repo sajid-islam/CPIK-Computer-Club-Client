@@ -7,6 +7,7 @@ import CreatableSelect from "react-select/creatable";
 import makeAnimated from "react-select/animated";
 import PropTypes from "prop-types";
 import axios from "axios";
+import slugify from "slugify";
 
 const CreateAndUpdateBlogForm = ({
     handlePostBlog,
@@ -184,7 +185,7 @@ const CreateAndUpdateBlogForm = ({
 
     useEffect(() => {
         if (uploaded) {
-            setIsSubmitted(false)
+            setIsSubmitted(false);
             reset();
             setContent("");
             setCoverPhoto("");
@@ -196,23 +197,18 @@ const CreateAndUpdateBlogForm = ({
     // Handle form submission
     const onSubmit = (data) => {
         setUploading(true);
-        
-        if (
-            !coverPhoto ||
-            !content ||
-            !selectedTags.length
-        ) {
-            console.warn("required")
+
+        if (!coverPhoto || !content || !selectedTags.length) {
+            console.warn("required");
             setUploading(false);
             return;
         }
         let tags = selectedTags.map((tag) => tag.value.split(" ").join("-"));
-        
+
         const formData = new FormData();
         formData.append("file", coverPhoto);
         formData.append(
-            !selectedCategory ||
-            "upload_preset",
+            !selectedCategory || "upload_preset",
             import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
         );
         formData.append(
@@ -234,7 +230,10 @@ const CreateAndUpdateBlogForm = ({
                         coverPhoto: res.data.url,
                         category: selectedCategory.value.split(" ").join("-"),
                         tags: tags,
-                        slug:data.title.split(" ").join("-").toLowerCase()
+                        slug: slugify(data.title, {
+                            lower: true,
+                            strict: true,
+                        }),
                     };
                     handlePostBlog(blogData); // Post blog data to parent component
                 }
@@ -467,5 +466,5 @@ CreateAndUpdateBlogForm.propTypes = {
     handlePostBlog: PropTypes.func,
     uploading: PropTypes.bool,
     setUploading: PropTypes.func,
-    uploaded:PropTypes.bool
+    uploaded: PropTypes.bool,
 };
