@@ -56,8 +56,9 @@ const AllBlogs = () => {
             cancelButtonColor: "#fffff",
             confirmButtonText: "Yes, Publish it!",
         }).then((result) => {
+            console.log(result);
             if (result.isConfirmed) {
-                axiosPrivate.post(`/blogs/publish/${id}`).then((res) => {
+                axiosPrivate.put(`/blogs/publish/${id}`).then((res) => {
                     if (res.status === 200) {
                         toast.success("Blog Published");
                         refetch();

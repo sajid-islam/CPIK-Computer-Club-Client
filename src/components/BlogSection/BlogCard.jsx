@@ -3,7 +3,7 @@ import moment from "moment";
 import { Link } from "react-router-dom";
 
 const BlogCard = ({ blog }) => {
-    const {slug,title, coverPhoto, category, date, author } = blog;
+    const {slug,title, coverPhoto, category, publishedDate, author } = blog;
     return (
         <Link to={`/blog/${slug}`} className="shadow-lg rounded-2xl hover:cursor-pointer h-[440px] flex flex-col">
             <img
@@ -25,7 +25,7 @@ const BlogCard = ({ blog }) => {
                 />
                 <div>
                     <p className="font-semibold">{author.name}</p>
-                    <p className="text-[#737373]">{moment(date).fromNow()}</p>
+                    <p className="text-[#737373]">{moment(publishedDate).fromNow()}</p>
                 </div>
             </div>
         </Link>
