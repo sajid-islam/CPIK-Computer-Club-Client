@@ -1,20 +1,51 @@
-import { SlLike } from "react-icons/sl";
+import { AiOutlineLike } from "react-icons/ai";
+import { AiFillLike } from "react-icons/ai";
 import { FaRegComment } from "react-icons/fa";
 import { MdOutlineBookmarkAdd } from "react-icons/md";
 // import { MdBookmarkAdded } from "react-icons/md";
 import { AiOutlineShareAlt } from "react-icons/ai";
+import PropTypes from "prop-types";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
+import { useState } from "react";
 
-const InteractionBar = () => {
+const InteractionBar = ({ likes, comments, id, refetch }) => {
+    const axiosPublic = useAxiosPublic();
+
+    const [isLiked, setIsLiked] = useState(false);
+    const handleLike = () => {
+        setIsLiked((prevIsLiked) => {
+            const newIsLikes = !prevIsLiked;
+            console.log(newIsLikes);
+            axiosPublic
+                .put(`/blogs/like/${id}`, { isLiked: newIsLikes })
+                .then((res) => {
+                    if (res.status === 200) {
+                        refetch();
+                    }
+                })
+                .catch((error) => {
+                    console.error(error);
+                });
+            return newIsLikes;
+        });
+    };
     return (
         <div className="px-5 flex justify-between ">
             <div className="flex gap-10">
-                <div className="flex items-center gap-2 text-[#737373] hover:text-black cursor-pointer">
-                    <SlLike size={20} />
-                    <span>1.2k</span>
+                <div
+                    onClick={handleLike}
+                    className="flex items-center gap-2 text-[#737373] hover:text-black cursor-pointer"
+                >
+                    {isLiked ? (
+                        <AiFillLike className="text-black" size={25} />
+                    ) : (
+                        <AiOutlineLike size={25} />
+                    )}
+                    <span>{likes}</span>
                 </div>
                 <div className="flex items-center gap-2 text-[#737373] hover:text-black cursor-pointer">
                     <FaRegComment size={20} />
-                    <span>80</span>
+                    <span>{comments.length}</span>
                 </div>
             </div>
             <div className="flex gap-5">
@@ -22,7 +53,7 @@ const InteractionBar = () => {
                     <MdOutlineBookmarkAdd size={25} />
                 </div>
                 <div className="text-[#737373] hover:text-black cursor-pointer">
-                    <AiOutlineShareAlt size={25}/>
+                    <AiOutlineShareAlt size={25} />
                 </div>
             </div>
         </div>
@@ -30,3 +61,10 @@ const InteractionBar = () => {
 };
 
 export default InteractionBar;
+
+InteractionBar.propTypes = {
+    likes: PropTypes.number,
+    comments: PropTypes.array,
+    id: PropTypes.string,
+    refetch: PropTypes.func,
+};
