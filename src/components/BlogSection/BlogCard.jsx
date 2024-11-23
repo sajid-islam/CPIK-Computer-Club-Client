@@ -13,7 +13,7 @@ const BlogCard = ({ blog }) => {
             />
             <div className="py-4 px-3 space-y-4 flex-1">
                 <p className="bg-black w-fit rounded-full px-2 text-white">
-                    {category}
+                    {category.charAt(0).toUpperCase() + category.slice(1).split("-").join(" ")}
                 </p>
                 <h1 title={title} className="text-2xl font-semibold hover:text-blue-500 hover:underline">{title.slice(0, 40)}{title.length > 40 && "..."}</h1>
             </div>
