@@ -16,6 +16,7 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "../../hooks/useAxiosPublic";
 import Loading from "../Loading/Loading";
 import DOMPurify from "dompurify";
+import InteractionBar from "./InteractionBar";
 
 const BlogDetails = () => {
     const axiosPublic = useAxiosPublic();
@@ -129,99 +130,99 @@ const BlogDetails = () => {
                     <FaCircleArrowLeft className="w-8 h-8" />
                 </Link>
             </div>
-            <div>
-                <div className="space-y-4">
-                    <div className="space-y-4">
-                        <img
-                            src={blog.coverPhoto}
-                            alt=""
-                            className="block object-cover object-center w-full rounded-md  dark:bg-gray-500"
-                        />
-                        <h3 className="text-3xl font-semibold mt-5">
-                            {blog.title}
-                        </h3>
-                        <div className="flex items-center space-x-2">
-                            <img
-                                src={blog.author.image}
-                                alt=""
-                                className="object-cover object-center w-12 h-12 rounded-full shadow-lg dark:bg-gray-500 dark:border-gray-300"
-                            />
-                            <div>
-                                <h2 className="text-lg font-semibold leading-none">
-                                    {blog.author.name}
-                                </h2>
-                                <div className="flex gap-2 items-center text-[#737373]">
-                                    <p>
-                                        {Math.ceil(
-                                            content.split(/\s+/).length / 265
-                                        )} min read
-                                    </p>
-                                    <span>•</span>
-                                    <p>
-                                        {new Date(
-                                            blog.publishedDate.split("T")[0]
-                                        ).toLocaleDateString("en-US",{
-                                            year:"numeric",
-                                            month:"long",
-                                            day:"numeric"
-                                        })}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="space-y-2">
-                        <a
-                            rel="noopener noreferrer"
-                            href="#"
-                            className="block"
-                        ></a>
-                        <p
-                            className="text-lg"
-                            dangerouslySetInnerHTML={{ __html: content }}
-                        />
-                    </div>
 
-                    {/* like, share, comment */}
-                    <div className="flex items-center justify-between ">
-                        <div className="flex items-center gap-5 mt-3">
-                            {/* Like Button */}
-                            <div className="relative">
-                                <button
-                                    type="button"
-                                    title="Like post"
-                                    onClick={handleLike}
-                                    className={`flex items-center justify-center p- rounded-full transition-colors duration-300 ${
-                                        liked ? "bg-rose-500 text-white" : ""
-                                    }`}
-                                >
-                                    <BiLike className=" w-7 h-7" />
-                                </button>
-                                {likeCount > 0 && (
-                                    <span className="absolute -top-2 -right-2  text-black text-xs rounded-full px- py-0.5">
-                                        {likeCount}
-                                    </span>
-                                )}
+            <div className="space-y-4">
+                <div className="space-y">
+                    <img
+                        src={blog.coverPhoto}
+                        alt=""
+                        className="block object-cover object-center w-full rounded-md  dark:bg-gray-500"
+                    />
+                    <h3 className="text-3xl font-semibold mt-10">
+                        {blog.title}
+                    </h3>
+                    {/* Interaction Bar */}
+                    <div className="flex items-center space-x-2 mt-7">
+                        <img
+                            src={blog.author.image}
+                            alt=""
+                            className="object-cover object-center w-12 h-12 rounded-full shadow-lg dark:bg-gray-500 dark:border-gray-300"
+                        />
+                        <div>
+                            <h2 className="text-lg font-semibold leading-none">
+                                {blog.author.name}
+                            </h2>
+                            <div className="flex gap-2 items-center text-[#737373]">
+                                <p>
+                                    {Math.ceil(
+                                        content.split(/\s+/).length / 265
+                                    )}{" "}
+                                    min read
+                                </p>
+                                <span>•</span>
+                                <p>
+                                    {new Date(
+                                        blog.publishedDate.split("T")[0]
+                                    ).toLocaleDateString("en-US", {
+                                        year: "numeric",
+                                        month: "long",
+                                        day: "numeric",
+                                    })}
+                                </p>
                             </div>
-                            {/* Comment Button */}
-                            <button
-                                type="button"
-                                id="comment"
-                                title="Add a comment"
-                                className="flex items-center justify-center hover:text-sky-500"
-                                onClick={scrollToCommentSection}
-                            >
-                                <FaRegComment className="w-7 h-7" />
-                            </button>
-                            <button
-                                type="button"
-                                title="Share post"
-                                onClick={toggleSharePopup}
-                                className="flex items-center justify-center hover:text-sky-500"
-                            >
-                                <FaShare className="w-7 h-7 " />
-                            </button>
                         </div>
+                    </div>
+                                    <div className="border-t-2 border-b-2 my-7 py-3">
+                                        <InteractionBar/>
+                                    </div>
+                </div>
+                <div className="space-y-2">
+                    <a rel="noopener noreferrer" href="#" className="block"></a>
+                    <p
+                        className="text-lg"
+                        dangerouslySetInnerHTML={{ __html: content }}
+                    />
+                </div>
+
+                {/* like, share, comment */}
+                <div className="flex items-center justify-between ">
+                    <div className="flex items-center gap-5 mt-3">
+                        {/* Like Button */}
+                        <div className="relative">
+                            <button
+                                type="button"
+                                title="Like post"
+                                onClick={handleLike}
+                                className={`flex items-center justify-center p- rounded-full transition-colors duration-300 ${
+                                    liked ? "bg-rose-500 text-white" : ""
+                                }`}
+                            >
+                                <BiLike className=" w-7 h-7" />
+                            </button>
+                            {likeCount > 0 && (
+                                <span className="absolute -top-2 -right-2  text-black text-xs rounded-full px- py-0.5">
+                                    {likeCount}
+                                </span>
+                            )}
+                        </div>
+                        {/* Comment Button */}
+                        <button
+                            type="button"
+                            id="comment"
+                            title="Add a comment"
+                            className="flex items-center justify-center hover:text-sky-500"
+                            onClick={scrollToCommentSection}
+                        >
+                            <FaRegComment className="w-7 h-7" />
+                        </button>
+                        <button
+                            type="button"
+                            title="Share post"
+                            onClick={toggleSharePopup}
+                            className="flex items-center justify-center hover:text-sky-500"
+                        >
+                            <FaShare className="w-7 h-7 " />
+                        </button>
                     </div>
                 </div>
             </div>
