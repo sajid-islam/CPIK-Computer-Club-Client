@@ -126,44 +126,59 @@ const BlogDetails = () => {
         <div className="p-5 md:px-10 max-w-4xl mx-auto">
             <div className="fixed top-16 lg:top-20 left-3 md:left-10 lg:left-20">
                 <Link to="/blog">
-                        <FaCircleArrowLeft className="w-8 h-8" />
+                    <FaCircleArrowLeft className="w-8 h-8" />
                 </Link>
             </div>
-            <div className="p-4">
+            <div>
                 <div className="space-y-4">
-                    <div className="space-y-2">
+                    <div className="space-y-4">
                         <img
                             src={blog.coverPhoto}
                             alt=""
                             className="block object-cover object-center w-full rounded-md  dark:bg-gray-500"
                         />
-                        <div className="flex items-center space-x-2 pt-4">
+                        <h3 className="text-3xl font-semibold mt-5">
+                            {blog.title}
+                        </h3>
+                        <div className="flex items-center space-x-2">
                             <img
                                 src={blog.author.image}
                                 alt=""
                                 className="object-cover object-center w-12 h-12 rounded-full shadow-lg dark:bg-gray-500 dark:border-gray-300"
                             />
-                            <div className="-space-y-1">
+                            <div>
                                 <h2 className="text-lg font-semibold leading-none">
                                     {blog.author.name}
                                 </h2>
-                                <span className="inline-block text-sm leading-none dark:text-gray-600">
-                                    {new Date(
-                                        blog.publishedDate.split("T")[0]
-                                    ).toDateString()}
-                                </span>
+                                <div className="flex gap-2 items-center text-[#737373]">
+                                    <p>
+                                        {Math.ceil(
+                                            content.split(/\s+/).length / 265
+                                        )} min read
+                                    </p>
+                                    <span>•</span>
+                                    <p>
+                                        {new Date(
+                                            blog.publishedDate.split("T")[0]
+                                        ).toLocaleDateString("en-US",{
+                                            year:"numeric",
+                                            month:"long",
+                                            day:"numeric"
+                                        })}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div className="space-y-2">
-                        <a rel="noopener noreferrer" href="#" className="block">
-                            <h3 className="text-3xl font-semibold dark:text-default-600">
-                                {blog.title}
-                            </h3>
-                        </a>
+                        <a
+                            rel="noopener noreferrer"
+                            href="#"
+                            className="block"
+                        ></a>
                         <p
-                            className="leading-snug dark:text-gray-600 text-lg"
-                            dangerouslySetInnerHTML={{ __html:content }}
+                            className="text-lg"
+                            dangerouslySetInnerHTML={{ __html: content }}
                         />
                     </div>
 
