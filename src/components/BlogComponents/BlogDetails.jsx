@@ -6,12 +6,13 @@ import useAxiosPublic from "../../hooks/useAxiosPublic";
 import Loading from "../Loading/Loading";
 import DOMPurify from "dompurify";
 import InteractionBar from "./InteractionBar";
-import CommentsDrawer from "./CommentsDrawer";
+import CommentsPanel from "./CommentsPanel";
 
 const BlogDetails = () => {
     const axiosPublic = useAxiosPublic();
     const { slug } = useParams();
     const [content, setContent] = useState("");
+    const [isCommentsOpen, setIsCommentsOpen] = useState(false);
 
     const {
         data: blog = {},
@@ -74,7 +75,7 @@ const BlogDetails = () => {
     }
 
     return (
-        <div className="p-5 md:px-10 max-w-4xl mx-auto">
+        <div className="p-5 md:px-10 max-w-3xl mx-auto">
             <div className="fixed top-16 lg:top-20 left-3 md:left-10 lg:left-20">
                 <Link to="/blog">
                     <FaCircleArrowLeft className="w-8 h-8" />
@@ -128,6 +129,7 @@ const BlogDetails = () => {
                             comments={blog.comments}
                             id={blog._id}
                             refetch={refetch}
+                            setIsCommentsOpen={setIsCommentsOpen}
                         />
                     </div>
                 </div>
@@ -141,7 +143,7 @@ const BlogDetails = () => {
             </div>
             {/* Comments Drawer */}
             <div>
-                <CommentsDrawer />
+                <CommentsPanel isCommentsOpen={isCommentsOpen} setIsCommentsOpen={setIsCommentsOpen} />
             </div>
         </div>
     );

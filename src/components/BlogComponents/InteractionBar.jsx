@@ -8,7 +8,13 @@ import PropTypes from "prop-types";
 import useAxiosPublic from "../../hooks/useAxiosPublic";
 import { useState } from "react";
 
-const InteractionBar = ({ likes, comments, id, refetch }) => {
+const InteractionBar = ({
+    likes,
+    comments,
+    id,
+    refetch,
+    setIsCommentsOpen,
+}) => {
     const axiosPublic = useAxiosPublic();
 
     const [isLiked, setIsLiked] = useState(false);
@@ -43,7 +49,10 @@ const InteractionBar = ({ likes, comments, id, refetch }) => {
                     )}
                     <span>{likes}</span>
                 </div>
-                <div className="flex items-center gap-2 text-[#737373] hover:text-black cursor-pointer">
+                <div
+                    onClick={() => setIsCommentsOpen(true)}
+                    className="flex items-center gap-2 text-[#737373] hover:text-black cursor-pointer"
+                >
                     <FaRegComment size={20} />
                     <span>{comments.length}</span>
                 </div>
@@ -67,4 +76,5 @@ InteractionBar.propTypes = {
     comments: PropTypes.array,
     id: PropTypes.string,
     refetch: PropTypes.func,
+    setIsCommentsOpen: PropTypes.func,
 };
