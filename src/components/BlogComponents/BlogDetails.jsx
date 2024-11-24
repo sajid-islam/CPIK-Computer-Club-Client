@@ -6,13 +6,18 @@ import useAxiosPublic from "../../hooks/useAxiosPublic";
 import Loading from "../Loading/Loading";
 import DOMPurify from "dompurify";
 import InteractionBar from "./InteractionBar";
+import CommentsDrawer from "./CommentsDrawer";
 
 const BlogDetails = () => {
     const axiosPublic = useAxiosPublic();
     const { slug } = useParams();
     const [content, setContent] = useState("");
 
-    const { data: blog = {}, isLoading,refetch } = useQuery({
+    const {
+        data: blog = {},
+        isLoading,
+        refetch,
+    } = useQuery({
         queryKey: ["blog details"],
         queryFn: async () => {
             const res = await axiosPublic.get(`/blogs/${slug}`);
@@ -118,7 +123,12 @@ const BlogDetails = () => {
                         </div>
                     </div>
                     <div className="border-t-2 border-b-2 my-7 py-3">
-                        <InteractionBar likes={blog.likes} comments={blog.comments} id={blog._id} refetch={refetch} />
+                        <InteractionBar
+                            likes={blog.likes}
+                            comments={blog.comments}
+                            id={blog._id}
+                            refetch={refetch}
+                        />
                     </div>
                 </div>
                 <div className="space-y-2">
@@ -129,7 +139,10 @@ const BlogDetails = () => {
                     />
                 </div>
             </div>
-
+            {/* Comments Drawer */}
+            <div>
+                <CommentsDrawer />
+            </div>
         </div>
     );
 };

@@ -5,7 +5,6 @@ import ErrorPage from "../pages/ErrorPage";
 import Courses from "../pages/Courses";
 import CourseDetails from "../pages/CourseDetails";
 import Blog from "../pages/Blog";
-import BlogDetails from "../components/BlogSection/BlogDetails";
 import SignIn from "../pages/auth/SignIn";
 import Register from "../pages/auth/Register";
 import Profile from "../pages/Profile";
@@ -20,6 +19,7 @@ import MembersList from "../pages/Dashboard/MembersList";
 import MyBlogs from "../pages/Dashboard/MyBlogs";
 import CreateBlog from "../pages/Dashboard/CreateBlog";
 import AllBlogs from "../pages/Dashboard/AllBlogs";
+import BlogDetails from '../components/BlogComponents/BlogDetails';
 const router = createBrowserRouter([
     {
         path: "/",

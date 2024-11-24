@@ -1,6 +1,6 @@
-import BlogCard from "../components/BlogSection/BlogCard";
 import Loading from "../components/Loading/Loading";
 import useBlogsData from "../hooks/useBlogsData";
+import BlogCard from '../components/BlogComponents/BlogCard';
 
 const Blog = () => {
     const { blogs, isPending } = useBlogsData();
