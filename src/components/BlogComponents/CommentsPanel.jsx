@@ -1,13 +1,32 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { MdClose } from "react-icons/md";
 import { AuthContext } from "../../context/AuthProvider";
 import { IoSend } from "react-icons/io5";
 import { IoEllipsisHorizontalSharp } from "react-icons/io5";
 import { AiOutlineLike } from "react-icons/ai";
 import PropTypes from "prop-types";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
+import useUser from "../../hooks/useUser";
 
-const CommentsPanel = ({ isCommentsOpen, setIsCommentsOpen }) => {
+const CommentsPanel = ({ isCommentsOpen, setIsCommentsOpen, id }) => {
     const { user } = useContext(AuthContext);
+    const axiosPublic = useAxiosPublic();
+    const { userData } = useUser();
+
+    const [comment, setComment] = useState("");
+
+    const handleSubmitComment = () => {
+        const commentInfo = {
+            userId: userData._id,
+            comment,
+            likes: 0,
+        };
+        axiosPublic
+            .post(`/blogs/comment/${id}`, { comment: commentInfo })
+            .then((result) => {
+                console.log(result.data);
+            });
+    };
     return (
         <aside
             className={`fixed top-14 md:top-0 ${
@@ -44,6 +63,8 @@ const CommentsPanel = ({ isCommentsOpen, setIsCommentsOpen }) => {
                     </div>
                     <div>
                         <textarea
+                            value={comment}
+                            onChange={(e) => setComment(e.target.value)}
                             className="border-0 outline-none resize-none w-full overflow-hidden"
                             onInput={(e) => {
                                 (e.target.style.height = "auto"),
@@ -53,7 +74,14 @@ const CommentsPanel = ({ isCommentsOpen, setIsCommentsOpen }) => {
                         ></textarea>
                     </div>
                     <div className="w-full flex justify-end">
-                        <button title="comment" className="text-secondary">
+                        <button
+                            onClick={handleSubmitComment}
+                            disabled={!comment}
+                            title="comment"
+                            className={
+                                "text-secondary disabled:text-gray-400 disabled:cursor-not-allowed"
+                            }
+                        >
                             <IoSend size={30} />
                         </button>
                     </div>
@@ -102,4 +130,5 @@ export default CommentsPanel;
 CommentsPanel.propTypes = {
     isCommentsOpen: PropTypes.bool,
     setIsCommentsOpen: PropTypes.func,
+    id: PropTypes.string,
 };

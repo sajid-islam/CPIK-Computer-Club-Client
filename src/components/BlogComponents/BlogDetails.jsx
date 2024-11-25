@@ -143,7 +143,7 @@ const BlogDetails = () => {
             </div>
             {/* Comments Drawer */}
             <div>
-                <CommentsPanel isCommentsOpen={isCommentsOpen} setIsCommentsOpen={setIsCommentsOpen} />
+                <CommentsPanel isCommentsOpen={isCommentsOpen} setIsCommentsOpen={setIsCommentsOpen} id={blog._id} />
             </div>
         </div>
     );
