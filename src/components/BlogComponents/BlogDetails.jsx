@@ -143,7 +143,13 @@ const BlogDetails = () => {
             </div>
             {/* Comments Drawer */}
             <div>
-                <CommentsPanel isCommentsOpen={isCommentsOpen} setIsCommentsOpen={setIsCommentsOpen} id={blog._id} />
+                <CommentsPanel
+                    isCommentsOpen={isCommentsOpen}
+                    setIsCommentsOpen={setIsCommentsOpen}
+                    id={blog._id}
+                    commentsWithoutAuthors={blog.comments}
+                    blogRefetch={refetch}
+                />
             </div>
         </div>
     );

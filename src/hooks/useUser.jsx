@@ -7,14 +7,14 @@ const useUser = () => {
     const axiosPrivate = useAxiosPrivate();
     const { user } = useContext(AuthContext);
 
-    const { data: userData = [] } = useQuery({
+    const { data: userData = [], refetch } = useQuery({
         queryKey: ["user data"],
         queryFn: async () => {
             const res = await axiosPrivate.get(`/users?email=${user.email}`);
             return res.data;
         },
     });
-    return { userData };
+    return { userData, userDataRefetch: refetch };
 };
 
 export default useUser;
