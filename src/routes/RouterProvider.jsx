@@ -19,7 +19,8 @@ import MembersList from "../pages/Dashboard/MembersList";
 import MyBlogs from "../pages/Dashboard/MyBlogs";
 import CreateBlog from "../pages/Dashboard/CreateBlog";
 import AllBlogs from "../pages/Dashboard/AllBlogs";
-import BlogDetails from '../components/BlogComponents/BlogDetails';
+import BlogDetails from "../components/BlogComponents/BlogDetails";
+import StudyTour from "../pages/StudyTour";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -79,6 +80,10 @@ const router = createBrowserRouter([
                         </NormalUserRoute>
                     </PrivateRoute>
                 ),
+            },
+            {
+                path: "/studyTour",
+                element: <StudyTour />,
             },
         ],
     },

@@ -28,6 +28,11 @@ const Navbar = () => {
                     Blog
                 </NavLink>
             </li>
+            <li>
+                <NavLink className="nav-link" to="/studyTour">
+                    Study Tour 2025
+                </NavLink>
+            </li>
         </>
     );
     return (
