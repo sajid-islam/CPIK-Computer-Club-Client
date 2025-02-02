@@ -67,7 +67,7 @@ const Courses = () => {
                                 <h4 className="text-[16px] text-[#747474] font-semibold flex items-center gap-2">
                                     {course.name}
                                     <div className="text-xs px-2 bg-primary text-white">
-                                        NEW
+                                        Demo
                                     </div>
                                 </h4>
                                 <h2 className="card-title text-[22px]">

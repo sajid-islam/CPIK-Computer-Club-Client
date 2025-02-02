@@ -44,7 +44,7 @@ const CourseDetails = () => {
 
                     {/* Title */}
                     <div className="space-y-3">
-                        <h1 className="text-4xl font-bold">{course.name}</h1>
+                        <h1 className="text-4xl font-bold">{course.name} {"(Demo)"}</h1>
                         <p className="text-[#747474]">{course.description}</p>
                     </div>
                     {/* Features */}
