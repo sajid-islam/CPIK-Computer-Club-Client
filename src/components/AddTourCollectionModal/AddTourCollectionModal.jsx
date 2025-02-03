@@ -1,11 +1,29 @@
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthProvider";
+import useAxiosPrivate from "../../hooks/useAxiosPrivate";
+
 const AddTourCollectionModal = () => {
+    const axiosPrivate = useAxiosPrivate();
+    const { user } = useContext(AuthContext);
     const handleAddCollection = (e) => {
         e.preventDefault();
         const name = e.target.name.value;
         const roll = e.target.roll.value;
         const semester = e.target.semester.value;
         const amount = e.target.amount.value;
-        console.log(name, roll, semester, amount);
+        const collectedBy = user.email;
+        const collectionDetails = {
+            name,
+            roll,
+            semester,
+            amount,
+            collectedBy,
+        };
+        axiosPrivate
+            .post("/tourscollections/tour2025", collectionDetails)
+            .then((res) => {
+                console.log(res.data);
+            });
     };
     return (
         <div>
