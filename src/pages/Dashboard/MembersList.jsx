@@ -152,6 +152,7 @@ const MembersList = () => {
                                     <option value="president">President</option>
                                     <option value="member">Member</option>
                                     <option value="mentor">Mentor</option>
+                                    <option value="cashier">Cashier</option>
                                 </select>
                                 <button
                                     type="submit"

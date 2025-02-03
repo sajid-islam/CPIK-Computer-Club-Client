@@ -3,8 +3,11 @@ import { FaLocationDot } from "react-icons/fa6";
 import line from "/curvedLine.svg";
 import { FaBangladeshiTakaSign } from "react-icons/fa6";
 import { IoAddCircle } from "react-icons/io5";
+import useUserRole from "../hooks/useUserRole";
+import AddTourCollectionModal from "../components/AddTourCollectionModal";
 
 const StudyTour = () => {
+    const { userRole } = useUserRole();
     return (
         <div className="px-5 md:px-10  mt-10 max-w-7xl mx-auto">
             <section className="flex flex-col md:flex-row items-center justify-center gap-10">
@@ -47,25 +50,25 @@ const StudyTour = () => {
                         <p className="text-2xl font-medium">11 February 2025</p>
                     </div>
                 </div>
-                <div className="relative w-[400px] h-[250px]">
+                <div className="relative w-[300px] h-[150px] lg:h-[250px]">
                     {/* Left Image */}
                     <img
                         src="https://i.postimg.cc/v8PXnPWN/Zuflong.jpg"
-                        className="absolute top-0 left-0 w-[200px] h-[250px] rounded-lg shadow-lg transform rotate-[-10deg] z-10 object-cover"
+                        className="absolute top-0 left-0 w-[100px] lg:w-[200px] h-[150px] lg:h-[250px] rounded-lg shadow-lg transform rotate-[-10deg] z-10 object-cover"
                         alt="Left Image"
                     />
 
                     {/* Center Image */}
                     <img
                         src="https://i.postimg.cc/gj0D5RPs/sylhet-sidebar.jpg"
-                        className="absolute top-0 left-[100px] w-[200px] h-[250px] rounded-lg shadow-xl z-20"
+                        className="absolute top-0 left-[100px] w-[100px] lg:w-[200px] h-[150px] lg:h-[250px] rounded-lg shadow-xl z-20"
                         alt="Center Image"
                     />
 
                     {/* Right Image */}
                     <img
                         src="https://i.postimg.cc/5N6gSwgN/Agun-Pahar.jpg"
-                        className="absolute top-0 left-[200px] w-[200px] h-[250px] rounded-lg shadow-lg transform rotate-[10deg] z-10 object-cover"
+                        className="absolute top-0 left-[200px] w-[100px] lg:w-[200px] h-[150px] lg:h-[250px] rounded-lg shadow-lg transform rotate-[10deg] z-10 object-cover"
                         alt="Right Image"
                     />
                 </div>
@@ -81,14 +84,22 @@ const StudyTour = () => {
                     referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
             </section>
-            <section className="fixed bottom-10 right-16 cursor-pointer">
-                <div className="bg-secondary w-fit p-3 rounded-full text-white relative">
-                    <FaBangladeshiTakaSign size={30}/>
-                    <div className="absolute top-2 left-6 text-white font-bold">
-                        <IoAddCircle size={20}/>
+            {(userRole.role === "cashier" || userRole.role === "admin") && (
+                <section
+                    onClick={() =>
+                        document.getElementById("my_modal_3").showModal()
+                    }
+                    className="fixed bottom-10 right-4 md:right-10 lg:right-16 cursor-pointer z-30"
+                >
+                    <div className="bg-secondary w-fit p-3 rounded-full text-white relative">
+                        <FaBangladeshiTakaSign size={30} />
+                        <div className="absolute top-2 left-6 text-white font-bold">
+                            <IoAddCircle size={20} />
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            )}
+            <AddTourCollectionModal/>
         </div>
     );
 };
