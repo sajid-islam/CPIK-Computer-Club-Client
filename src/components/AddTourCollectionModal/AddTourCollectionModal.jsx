@@ -46,6 +46,7 @@ const AddTourCollectionModal = () => {
                                         type="text"
                                         name="name"
                                         placeholder="Type Name"
+                                        required
                                         className="input input-bordered w-full max-w-xs"
                                     />
                                 </label>
@@ -57,6 +58,7 @@ const AddTourCollectionModal = () => {
                                         type="number"
                                         name="roll"
                                         placeholder="Type Roll"
+                                        required
                                         className="input input-bordered w-full max-w-xs"
                                     />
                                 </label>
@@ -67,10 +69,12 @@ const AddTourCollectionModal = () => {
                                         </span>
                                     </div>
                                     <select
+                                        defaultValue=""
                                         name="semester"
+                                        required
                                         className="select select-bordered"
                                     >
-                                        <option disabled selected>
+                                        <option value="">
                                             select semester
                                         </option>
                                         <option value="1st">1st</option>
@@ -90,12 +94,12 @@ const AddTourCollectionModal = () => {
                                         </span>
                                     </div>
                                     <select
+                                        defaultValue=""
                                         name="amount"
+                                        required
                                         className="select select-bordered"
                                     >
-                                        <option disabled selected>
-                                            select amount
-                                        </option>
+                                        <option value="">select amount</option>
                                         <option value="500">500</option>
                                         <option value="1000">1000</option>
                                         <option value="1500">1500</option>
