@@ -89,24 +89,17 @@ const AddTourCollectionModal = () => {
                                 </label>
                                 <label className="form-control w-full max-w-xs">
                                     <div className="label">
-                                        <span className="label-text">
-                                            Amount
-                                        </span>
+                                        <span className="label-text">Amount</span>
                                     </div>
-                                    <select
-                                        defaultValue=""
+                                    <input
+                                        type="number"
                                         name="amount"
+                                        min={50}
+                                        max={3000}
+                                        placeholder="Type Amount"
                                         required
-                                        className="select select-bordered"
-                                    >
-                                        <option value="">select amount</option>
-                                        <option value="500">500</option>
-                                        <option value="1000">1000</option>
-                                        <option value="1500">1500</option>
-                                        <option value="2000">2000</option>
-                                        <option value="2500">2500</option>
-                                        <option value="3000">3000</option>
-                                    </select>
+                                        className="input input-bordered w-full max-w-xs"
+                                    />
                                 </label>
                             </div>
                             <button
