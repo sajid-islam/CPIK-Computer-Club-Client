@@ -10,7 +10,7 @@ const AddTourCollectionModal = () => {
         const name = e.target.name.value;
         const roll = e.target.roll.value;
         const semester = e.target.semester.value;
-        const amount = e.target.amount.value;
+        const amount = parseInt(e.target.amount.value);
         const collectedBy = user.email;
         const collectionDetails = {
             name,

@@ -4,7 +4,7 @@ import line from "/curvedLine.svg";
 import { FaBangladeshiTakaSign } from "react-icons/fa6";
 import { IoAddCircle } from "react-icons/io5";
 import useUserRole from "../hooks/useUserRole";
-import AddTourCollectionModal from "../components/AddTourCollectionModal";
+import AddTourCollectionModal from "../components/AddTourCollectionModal/AddTourCollectionModal";
 
 const StudyTour = () => {
     const { userRole } = useUserRole();
