@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
+import { toast } from "react-hot-toast";
 
 const AddTourCollectionModal = () => {
     const axiosPrivate = useAxiosPrivate();
@@ -22,6 +23,25 @@ const AddTourCollectionModal = () => {
         axiosPrivate
             .post("/tourscollections/tour2025", collectionDetails)
             .then((res) => {
+                if (res.data.message === "fully_paid") {
+                    document.getElementById("my_modal_3").close();
+                    e.target.reset();
+                    return toast.error(
+                        "Payment not needed! User is already fully paid."
+                    );
+                }
+                if (res.data.message === "overpaid") {
+                    document.getElementById("my_modal_3").close();
+                    e.target.reset();
+                    return toast.error(
+                        `Transaction failed! Overpaid. The total amount cannot exceed 3500. The due amount is ${res.data.due}.`
+                    );
+                }
+                if (res.status === 201) {
+                    e.target.reset()
+                    document.getElementById("my_modal_3").close();
+                    toast.success("Payment successful!")
+                }
                 console.log(res.data);
             });
     };
@@ -89,7 +109,9 @@ const AddTourCollectionModal = () => {
                                 </label>
                                 <label className="form-control w-full max-w-xs">
                                     <div className="label">
-                                        <span className="label-text">Amount</span>
+                                        <span className="label-text">
+                                            Amount
+                                        </span>
                                     </div>
                                     <input
                                         type="number"
