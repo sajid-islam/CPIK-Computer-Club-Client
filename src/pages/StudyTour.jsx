@@ -1,37 +1,9 @@
-import CountUp from "react-countup";
 import { FaLocationDot } from "react-icons/fa6";
 import line from "/curvedLine.svg";
-import { FaBangladeshiTakaSign } from "react-icons/fa6";
-import { IoAddCircle } from "react-icons/io5";
-import useUserRole from "../hooks/useUserRole";
-import AddTourCollectionModal from "../components/AddTourCollectionModal/AddTourCollectionModal";
 
 const StudyTour = () => {
-    const { userRole } = useUserRole();
     return (
         <div className="px-5 md:px-10  mt-10 max-w-7xl mx-auto">
-            <section className="flex flex-col md:flex-row items-center justify-center gap-10">
-                <div className="text-center text-black">
-                    <h3 className="text-4xl font-semibold">
-                        {" "}
-                        Total Collection
-                    </h3>
-                    <p className="text-7xl font-bold mt-2">
-                        <CountUp end={35000} duration={10} />
-                    </p>
-                </div>
-                <div className="divider lg:divider-horizontal">
-                    {Math.round((35000 / 135000) * 100)}%
-                </div>
-
-                <div className="text-center text-black">
-                    <h3 className="text-4xl font-semibold">Goal</h3>
-                    <p className="text-7xl font-bold mt-2 text-green-400">
-                        135,000
-                    </p>
-                </div>
-            </section>
-
             <section className="mt-32 flex flex-col-reverse md:flex-row gap-10 justify-around items-center">
                 <div className="text-center md:text-left">
                     <div className="flex gap-2 text-3xl font-bold items-center justify-center md:justify-start">
@@ -84,22 +56,6 @@ const StudyTour = () => {
                     referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
             </section>
-            {(userRole.role === "cashier" || userRole.role === "admin") && (
-                <section
-                    onClick={() =>
-                        document.getElementById("my_modal_3").showModal()
-                    }
-                    className="fixed bottom-10 right-4 md:right-10 lg:right-16 cursor-pointer z-30"
-                >
-                    <div className="bg-secondary w-fit p-3 rounded-full text-white relative">
-                        <FaBangladeshiTakaSign size={30} />
-                        <div className="absolute top-2 left-6 text-white font-bold">
-                            <IoAddCircle size={20} />
-                        </div>
-                    </div>
-                </section>
-            )}
-            <AddTourCollectionModal/>
         </div>
     );
 };
