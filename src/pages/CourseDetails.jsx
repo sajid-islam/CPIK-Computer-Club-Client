@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import BreadCrumbs from "../components/BreadCrumbs/BreadCrumbs";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "../hooks/useAxiosPublic";
@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 
 const CourseDetails = () => {
     const { id } = useParams();
-    const { pathname } = useLocation();
 
     const breadcrumbData = [
         { path: "/", label: "Home" },
@@ -44,7 +43,9 @@ const CourseDetails = () => {
 
                     {/* Title */}
                     <div className="space-y-3">
-                        <h1 className="text-4xl font-bold">{course.name} {"(Demo)"}</h1>
+                        <h1 className="text-4xl font-bold">
+                            {course.name} {"(Demo)"}
+                        </h1>
                         <p className="text-[#747474]">{course.description}</p>
                     </div>
                     {/* Features */}
@@ -59,43 +60,7 @@ const CourseDetails = () => {
                             </button>
                         ))}
                     </div>
-                    <div className="">
-                        <h6 className="font-bold">Instructors: </h6>
-                        <div className="flex gap-4">
-                            {course?.instructors?.map((instructor, idx) => (
-                                <div key={idx}>
-                                    {instructor.portfolio ? (
-                                        <Link
-                                            to={
-                                                instructor?.portfolio
-                                                    ? instructor.portfolio
-                                                    : pathname
-                                            }
-                                            target="_blank"
-                                            key={idx}
-                                            className="btn  mt-3"
-                                        >
-                                            <img
-                                                className="w-8 h-8 object-cover rounded-full border border-primary"
-                                                src={instructor.image}
-                                                alt=""
-                                            />
-                                            <p>{instructor.name}</p>
-                                        </Link>
-                                    ) : (
-                                        <Link className="btn  mt-3">
-                                            <img
-                                                className="w-8 h-8 object-cover rounded-full border border-primary"
-                                                src={instructor.image}
-                                                alt=""
-                                            />
-                                            <p>{instructor.name}</p>
-                                        </Link>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+
                     {/* Info */}
                     <div className="flex flex-wrap gap-3 md:gap-5">
                         <p>

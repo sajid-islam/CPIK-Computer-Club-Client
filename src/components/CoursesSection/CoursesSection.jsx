@@ -16,7 +16,6 @@ const CoursesSection = () => {
                     <h2 className="responsive-title font-bold mt-4">
                         Beginner-Friendly Course by{" "}
                         <span className="text-primary">Senior Brothers </span>
-                        at an Affordable Price
                     </h2>
                 </div>
                 <div className="w-full lg:w-auto">
