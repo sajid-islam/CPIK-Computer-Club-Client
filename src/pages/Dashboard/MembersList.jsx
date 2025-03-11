@@ -152,6 +152,7 @@ const MembersList = () => {
                                     <option value="president">President</option>
                                     <option value="member">Member</option>
                                     <option value="mentor">Mentor</option>
+                                    <option value="cashier">Cashier</option>
                                 </select>
                                 <button
                                     type="submit"
@@ -270,7 +271,7 @@ const MembersList = () => {
                     </table>
                 </div>
             ) : (
-                <h1 className="text-3xl font-bold text-center">
+                <h1 className="text-3xl mt-20 font-bold text-center">
                     No Members Found
                 </h1>
             )}

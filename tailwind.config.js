@@ -10,10 +10,15 @@ export default {
     extend: {
       fontFamily:{
         "Protest-Guerrilla":"'Protest Guerrilla', sans-serif"
+      },
+      colors:{
+        "primary":"#00a8e8",
+        "secondary":"#002340",
       }
     },
   },
   plugins: [
-    daisyui
+    daisyui,
+    require("tailwind-scrollbar")
   ],
 }

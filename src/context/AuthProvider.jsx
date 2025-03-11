@@ -2,9 +2,13 @@ import { createContext, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import {
     createUserWithEmailAndPassword,
+    FacebookAuthProvider,
     getAuth,
+    GoogleAuthProvider,
     onAuthStateChanged,
+    sendPasswordResetEmail,
     signInWithEmailAndPassword,
+    signInWithPopup,
     signOut,
 } from "firebase/auth";
 import app from "../services/firebase.config";
@@ -19,6 +23,10 @@ const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
     const axiosPublic = useAxiosPublic();
 
+    //Provider
+    const googleProvider = new GoogleAuthProvider();
+    const facebookProvider = new FacebookAuthProvider();
+
     const createUser = (email, password) => {
         setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
@@ -31,8 +39,22 @@ const AuthProvider = ({ children }) => {
 
     const logIn = (email, password) => {
         setLoading(true);
-
         return signInWithEmailAndPassword(auth, email, password);
+    };
+
+    const logInWithGoogle = ()=>{
+        setLoading(true);
+        return signInWithPopup(auth,googleProvider)
+    }
+
+    const logInWithFacebook = ()=>{
+        setLoading(true);
+        return signInWithPopup(auth,facebookProvider)
+    }
+
+    const resetPassword = (email) => {
+        setLoading(true);
+        return sendPasswordResetEmail(auth, email);
     };
 
     useEffect(() => {
@@ -62,6 +84,9 @@ const AuthProvider = ({ children }) => {
         logOut,
         logIn,
         loading,
+        resetPassword,
+        logInWithGoogle,
+        logInWithFacebook
     };
 
     return (

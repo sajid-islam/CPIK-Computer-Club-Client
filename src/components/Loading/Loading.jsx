@@ -1,7 +1,20 @@
+import "./Loading.css";
 const Loading = () => {
     return (
-        <div className="w-full min-h-svh flex justify-center items-center">
-            <span className="loading loading-spinner text-info"></span>
+        /* From Uiverse.io by PriyanshuGupta28 */
+        <div className="w-full h-[calc(100vh-67px)] flex justify-center items-center">
+            <div className="spinner">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
         </div>
     );
 };
