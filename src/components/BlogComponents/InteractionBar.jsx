@@ -7,6 +7,7 @@ import { AiOutlineShareAlt } from "react-icons/ai";
 import PropTypes from "prop-types";
 import useAxiosPublic from "../../hooks/useAxiosPublic";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const InteractionBar = ({
     likes,
@@ -58,10 +59,16 @@ const InteractionBar = ({
                 </div>
             </div>
             <div className="flex gap-5">
-                <div className="text-[#737373] hover:text-black cursor-pointer">
+                <div
+                    onClick={() => toast("Coming Soon...!")}
+                    className="text-[#737373] hover:text-black cursor-pointer"
+                >
                     <MdOutlineBookmarkAdd size={25} />
                 </div>
-                <div className="text-[#737373] hover:text-black cursor-pointer">
+                <div
+                    onClick={() => toast("Coming Soon...!")}
+                    className="text-[#737373] hover:text-black cursor-pointer"
+                >
                     <AiOutlineShareAlt size={25} />
                 </div>
             </div>

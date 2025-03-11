@@ -9,6 +9,8 @@ import useAxiosPublic from "../../hooks/useAxiosPublic";
 import useUser from "../../hooks/useUser";
 import { useQuery } from "@tanstack/react-query";
 import { CiUser } from "react-icons/ci";
+import toast from "react-hot-toast";
+import moment from "moment";
 
 const CommentsPanel = ({
     isCommentsOpen,
@@ -79,7 +81,7 @@ const CommentsPanel = ({
             <div className="h-full w-full md:w-[500px] rounded-t-2xl md:rounded-none border-t-2 md:border-none border-black float-right bg-white shadow-xl p-5 overflow-y-auto">
                 <div className="flex justify-between items-center">
                     <h1 className="text-2xl font-semibold">
-                        Comments {"(10)"}
+                        Comments {`(${comments.length})`}
                     </h1>
                     <span
                         onClick={() => setIsCommentsOpen(false)}
@@ -133,11 +135,8 @@ const CommentsPanel = ({
                 )}
                 <div className="mt-10">
                     <h4 className="font-semibold">All Comments</h4>
-                    {comments.map((comment) => (
-                        <div
-                            key={comment._id}
-                            className="mt-5 border-t px-2 space-y-3"
-                        >
+                    {comments.map((comment, i) => (
+                        <div key={i} className="mt-5 border-t px-2 space-y-3">
                             {/* Commenter */}
                             <div className="flex items-center justify-between ">
                                 <div className="flex items-center gap-3 mt-5">
@@ -151,11 +150,13 @@ const CommentsPanel = ({
                                             {comment.commenter.name}
                                         </h5>
                                         <p className="text-[#737373]">
-                                            5 hours ago
+                                            {moment(comment?.date).fromNow()}
                                         </p>
                                     </div>
                                 </div>
-                                <button>
+                                <button
+                                    onClick={() => toast("Coming Soon...!")}
+                                >
                                     <IoEllipsisHorizontalSharp size={20} />
                                 </button>
                             </div>
@@ -163,11 +164,17 @@ const CommentsPanel = ({
                             <p>{comment.comment}</p>
                             {/* Action */}
                             <div className="flex justify-between items-center">
-                                <div className="flex items-center gap-1 cursor-pointer">
+                                <div
+                                    onClick={() => toast("Coming Soon...!")}
+                                    className="flex items-center gap-1 cursor-pointer"
+                                >
                                     <AiOutlineLike size={20} />
                                     <span>{comment.likes}</span>
                                 </div>
-                                <button className="hover:underline">
+                                <button
+                                    onClick={() => toast("Coming Soon...!")}
+                                    className="hover:underline"
+                                >
                                     Reply
                                 </button>
                             </div>

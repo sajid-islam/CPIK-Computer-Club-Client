@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "../hooks/useAxiosPublic";
 import Loading from "../components/Loading/Loading";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 const CourseDetails = () => {
     const { id } = useParams();
@@ -82,7 +83,10 @@ const CourseDetails = () => {
                     </div>
 
                     <div>
-                        <button className="btn secondary-btn w-full lg:w-auto">
+                        <button
+                            onClick={() => toast("Coming Soon...!")}
+                            className="btn secondary-btn w-full lg:w-auto"
+                        >
                             Enroll To {course.name}
                         </button>
                     </div>
