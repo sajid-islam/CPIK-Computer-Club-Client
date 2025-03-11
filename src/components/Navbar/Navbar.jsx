@@ -28,6 +28,11 @@ const Navbar = () => {
                     Blog
                 </NavLink>
             </li>
+            <li>
+                <NavLink className="nav-link" to="/studyTour">
+                    Study Tour 2025
+                </NavLink>
+            </li>
         </>
     );
     return (
@@ -76,7 +81,7 @@ const Navbar = () => {
                     {user ? (
                         <div className="flex items-center gap-3">
                             {/* If admin join club is not visible */}
-                            {userRole.role === "admin" ? null : (
+                            {userRole.role !== "user" ? null : (
                                 <>
                                     {accessRequest[0] === "member" ? (
                                         <button className="px-2 md:px-4 md:py-2 text-sm md:text-[14px] rounded-full text-white bg-gradient-to-l to-[#029edc] from-[#14305d] hover:cursor-pointer ">

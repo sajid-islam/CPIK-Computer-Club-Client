@@ -5,7 +5,6 @@ import ErrorPage from "../pages/ErrorPage";
 import Courses from "../pages/Courses";
 import CourseDetails from "../pages/CourseDetails";
 import Blog from "../pages/Blog";
-import BlogDescription from "../components/BlogSection/BlogDescription";
 import SignIn from "../pages/auth/SignIn";
 import Register from "../pages/auth/Register";
 import Profile from "../pages/Profile";
@@ -15,9 +14,13 @@ import ClubJoiningForm from "../pages/ClubJoiningForm";
 import Dashboard from "../layout/Dashboard";
 import DashboardHome from "../pages/Dashboard/DashboardHome";
 import JoinRequests from "../pages/Dashboard/JoinRequests";
-import AddNewBlog from "../components/BlogSection/AddNewBlog";
 import NormalUserRoute from "./NormalUserRoute";
 import MembersList from "../pages/Dashboard/MembersList";
+import MyBlogs from "../pages/Dashboard/MyBlogs";
+import CreateBlog from "../pages/Dashboard/CreateBlog";
+import AllBlogs from "../pages/Dashboard/AllBlogs";
+import BlogDetails from "../components/BlogComponents/BlogDetails";
+import StudyTour from "../pages/StudyTour";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -41,12 +44,8 @@ const router = createBrowserRouter([
                 element: <Blog />,
             },
             {
-                path: "/blog/:id",
-                element: <BlogDescription />,
-            },
-            {
-                path: "/add-a-blog",
-                element: <AddNewBlog />,
+                path: "/blog/:slug",
+                element: <BlogDetails />,
             },
             {
                 path: "/signIn",
@@ -82,6 +81,10 @@ const router = createBrowserRouter([
                     </PrivateRoute>
                 ),
             },
+            {
+                path: "/studyTour",
+                element: <StudyTour />,
+            },
         ],
     },
     {
@@ -103,6 +106,18 @@ const router = createBrowserRouter([
             {
                 path: "membersList",
                 element: <MembersList />,
+            },
+            {
+                path: "myBlogs",
+                element: <MyBlogs />,
+            },
+            {
+                path: "create-a-blog",
+                element: <CreateBlog />,
+            },
+            {
+                path: "allBlogs",
+                element: <AllBlogs />,
             },
         ],
     },

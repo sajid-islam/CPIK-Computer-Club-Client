@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Modal = () => {
     const [showModal, setShowModal] = useState(false);
+    const {pathname} = useLocation();
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -14,7 +15,7 @@ const Modal = () => {
     const handleHideModal = () => setShowModal(false);
     return (
         <div>
-            {showModal && (
+            {(showModal && pathname === "/") && (
                 <section>
                     <dialog className="modal modal-open">
                         <div className="modal-box">
@@ -48,7 +49,7 @@ const Modal = () => {
                             <Link
                                 onClick={handleHideModal}
                                 to="/courses"
-                                className="w-full btn mt-5 bg-[#0493d0] text-white hover:bg-[#00a8e8]"
+                                className="w-full btn mt-5 bg-primary text-white hover:bg-primary/90"
                             >
                                 View More
                             </Link>

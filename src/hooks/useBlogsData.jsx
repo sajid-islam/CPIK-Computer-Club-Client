@@ -1,12 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import useAxiosPublic from "./useAxiosPublic";
 
 const useBlogsData = () => {
+    const axiosPublic = useAxiosPublic();
     const { data: blogs = [], isPending } = useQuery({
-        queryKey: ["blogs"],
+        queryKey: ["published blogs"],
         queryFn: async () => {
-            const res = await axios("Blogs.json");
-            return res.data;
+            const res = await axiosPublic("/blogs/published");
+            const blogWithAuthor = await Promise.all(
+                res.data.map(async (blog) => {
+                    const authorRes = await axiosPublic.get(
+                        `/users/findAuthor/${blog.authorId}`
+                    );
+                    return { ...blog, author: authorRes.data };
+                })
+            );
+            return blogWithAuthor;
         },
     });
     return { blogs, isPending };
