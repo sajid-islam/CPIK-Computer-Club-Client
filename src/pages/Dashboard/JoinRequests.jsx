@@ -130,11 +130,16 @@ const JoinRequests = () => {
                     {row.original.socialLinks.map((link) => (
                         <a
                             key={link._id}
-                            href={link.facebook}
+                            href={link.facebook ? link.facebook : ""}
                             className="text-blue-500"
                             target="_blank"
                         >
-                            <FaFacebook size={20} />
+                            <button
+                                disabled={!link.facebook}
+                                className={`${!link.facebook && "grayscale"}`}
+                            >
+                                <FaFacebook size={20} />
+                            </button>
                         </a>
                     ))}
                 </div>
