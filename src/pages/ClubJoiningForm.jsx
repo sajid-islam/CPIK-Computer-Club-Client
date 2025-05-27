@@ -179,16 +179,6 @@ const ClubJoiningForm = () => {
                                             {...register("boardRoll", {
                                                 required:
                                                     "board roll is required",
-                                                minLength: {
-                                                    value: 6,
-                                                    message:
-                                                        "board roll must be 6 digits",
-                                                },
-                                                maxLength: {
-                                                    value: 6,
-                                                    message:
-                                                        "board roll must be 6 digits",
-                                                },
                                             })}
                                         />
                                     </div>
@@ -262,7 +252,9 @@ const ClubJoiningForm = () => {
                                         className="block mb-2 text-sm font-medium text-gray-900"
                                     >
                                         Birthday
-                                        <span className="text-red-500">*</span>{" "}
+                                        <span className="text-red-500">
+                                            *
+                                        </span>{" "}
                                     </label>
                                     <div>
                                         <input
@@ -289,7 +281,9 @@ const ClubJoiningForm = () => {
                                         className="block mb-2 text-sm font-medium text-gray-900"
                                     >
                                         Current Address
-                                        <span className="text-red-500">*</span>{" "}
+                                        <span className="text-red-500">
+                                            *
+                                        </span>{" "}
                                     </label>
                                     <div>
                                         <input
@@ -316,7 +310,9 @@ const ClubJoiningForm = () => {
                                         className="block mb-2 text-sm font-medium text-gray-900"
                                     >
                                         Permanent Address
-                                        <span className="text-red-500">*</span>{" "}
+                                        <span className="text-red-500">
+                                            *
+                                        </span>{" "}
                                     </label>
                                     <div>
                                         <input
